@@ -128,6 +128,70 @@ const getWinRateColorClass = (rate) => {
   if (rate >= 0.5) return 'text-amber';
   return 'text-red';
 };
+
+// Load active E-IPOs from data.json (scraped automatically)
+const scrapedActiveIpos = data.active_ipos || [];
+
+// Historical IPOs mapped to have 'Closed' status
+const historicalIpos = data.ipos.map(ipo => {
+  // Check if we have prospectus and info from the scraped E-IPO data for this closed ticker
+  const eIpoMatch = scrapedActiveIpos.find(e => e.ticker === ipo.ticker);
+
+  return {
+    ...ipo,
+    status: "Closed",
+    sector: ipo.sector || (eIpoMatch && eIpoMatch.sector !== "Other" ? eIpoMatch.sector : "Financials"),
+    priceRange: `Rp ${ipo.price}`,
+    raisedFund: ipo.raised_fund ? `Rp ${ipo.raised_fund} M` : '-',
+    underwriters: ipo.underwriters || [],
+    prospectus: eIpoMatch ? eIpoMatch.prospectus : "",
+    additionalInfo: eIpoMatch ? eIpoMatch.additionalInfo : ""
+  };
+});
+
+// Filter out active IPOs that are closed and already in historicalIpos to avoid duplicates
+const upcomingIpos = scrapedActiveIpos.filter(active => {
+  return !historicalIpos.some(hist => hist.ticker === active.ticker);
+});
+
+const parseIpoDate = (dateStr) => {
+  if (!dateStr || dateStr === '-') return new Date(0);
+  const months = {
+    jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, ags: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11
+  };
+  const parts = dateStr.trim().split(/\s+/);
+  if (parts.length === 3) {
+    const day = parseInt(parts[0], 10);
+    const monthName = parts[1].toLowerCase().substring(0, 3);
+    const year = parseInt(parts[2], 10);
+    const month = months[monthName] !== undefined ? months[monthName] : 0;
+    return new Date(year, month, day);
+  }
+  return new Date(0);
+};
+
+const allIpos = [...upcomingIpos, ...historicalIpos].sort((a, b) => {
+  return parseIpoDate(b.listingDate || b.date) - parseIpoDate(a.listingDate || a.date);
+});
+
+// Calculate overall statistics for IPO Explorer
+const closedIpos = data.ipos.filter(ipo => ipo.d1 !== null && ipo.d1 !== undefined);
+const totalClosed = closedIpos.length;
+let positive1dCount = 0;
+let totalRaisedFundSum = 0;
+
+closedIpos.forEach(ipo => {
+  if (ipo.d1 > 0) {
+    positive1dCount++;
+  }
+  if (ipo.raised_fund) {
+    const val = parseFloat(ipo.raised_fund.replace(/\./g, '').replace(/,/g, '.')) || 0;
+    totalRaisedFundSum += val;
+  }
+});
+
+const winRate1d = totalClosed > 0 ? (positive1dCount / totalClosed) : 0;
+const totalTrillions = totalRaisedFundSum / 1000;
 ---
 
 <!DOCTYPE html>
@@ -1421,6 +1485,332 @@ const getWinRateColorClass = (rate) => {
         font-size: 0.75rem;
       }
     }
+
+    /* --- IPO Explorer Tab Styles --- */
+    .nav-tabs {
+      display: flex;
+      background: rgba(15, 23, 42, 0.04);
+      padding: 0.25rem;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      gap: 0.15rem;
+      align-items: center;
+    }
+    
+    html[data-theme="dark"] .nav-tabs {
+      background: rgba(244, 244, 245, 0.03);
+      border-color: var(--border-color);
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 0.45rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 750;
+      color: var(--text-muted);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .nav-tab:hover {
+      color: var(--fg-primary);
+    }
+
+    .nav-tab.active {
+      background: var(--bg-card);
+      color: var(--fg-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* IPO Explorer Pane Layout */
+    .ipo-pane {
+      grid-column: span 2;
+      padding: 2.25rem;
+      display: none;
+      flex-direction: column;
+      animation: ipoFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes ipoFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ipo-header-section {
+      margin-bottom: 2rem;
+    }
+
+    .ipo-title-area h1 {
+      font-size: 1.85rem;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--fg-primary);
+    }
+
+    .ipo-title-area p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Statistics Grid */
+    .ipo-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .ipo-stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-smooth);
+    }
+
+    .ipo-stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-color);
+    }
+
+    .ipo-stat-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .ipo-stat-val {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .ipo-stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Filters & Search Row */
+    .ipo-filters-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+      background: rgba(15, 23, 42, 0.02);
+      border: 1px solid var(--border-light);
+      padding: 0.75rem;
+      border-radius: 16px;
+    }
+
+    html[data-theme="dark"] .ipo-filters-container {
+      background: rgba(244, 244, 245, 0.01);
+      border-color: var(--border-color);
+    }
+
+    .ipo-status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .status-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      padding: 0.45rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-pill:hover {
+      border-color: var(--border-color);
+      color: var(--fg-primary);
+    }
+
+    .status-pill.active {
+      background: var(--fg-primary);
+      color: var(--bg-card);
+      border-color: var(--fg-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+
+    html[data-theme="dark"] .status-pill.active {
+      box-shadow: 0 4px 12px rgba(244, 244, 245, 0.1);
+    }
+
+    .ipo-search-box {
+      position: relative;
+      flex-shrink: 0;
+      width: 320px;
+    }
+
+    .ipo-search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--fg-primary);
+      padding: 0.55rem 1rem 0.55rem 2.25rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 99px;
+      outline: none;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ipo-search-box input:focus {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-light);
+    }
+
+    /* Master IPO Table */
+    .ipo-table-wrapper {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ipo-master-table {
+      margin-top: 0 !important;
+    }
+
+    .ipo-master-table tbody tr {
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .ipo-master-table tbody tr:hover {
+      background: rgba(15, 23, 42, 0.015);
+    }
+
+    html[data-theme="dark"] .ipo-master-table tbody tr:hover {
+      background: rgba(244, 244, 245, 0.015);
+    }
+
+    /* Interactive Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .status-badge.book-building {
+      background: #faf5ff;
+      color: #7e22ce;
+      border: 1px solid #e9d5ff;
+    }
+    html[data-theme="dark"] .status-badge.book-building {
+      background: rgba(126, 34, 206, 0.1);
+      border-color: rgba(126, 34, 206, 0.25);
+    }
+
+    .status-badge.offering {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    html[data-theme="dark"] .status-badge.offering {
+      background: rgba(180, 83, 9, 0.1);
+      border-color: rgba(180, 83, 9, 0.25);
+    }
+
+    .status-badge.pre-effective {
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+    html[data-theme="dark"] .status-badge.pre-effective {
+      background: rgba(3, 105, 161, 0.1);
+      border-color: rgba(3, 105, 161, 0.25);
+    }
+
+    .status-badge.allotment {
+      background: #f0fdf4;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+    }
+    html[data-theme="dark"] .status-badge.allotment {
+      background: rgba(21, 128, 61, 0.1);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+
+    .status-badge.waiting-for-offering {
+      background: #ecfeff;
+      color: #0e7490;
+      border: 1px solid #c5f2f7;
+    }
+    html[data-theme="dark"] .status-badge.waiting-for-offering {
+      background: rgba(14, 116, 144, 0.1);
+      border-color: rgba(14, 116, 144, 0.25);
+    }
+
+    .status-badge.closed {
+      background: #f4f4f5;
+      color: #71717a;
+      border: 1px solid #e4e4e7;
+    }
+    html[data-theme="dark"] .status-badge.closed {
+      background: rgba(113, 113, 122, 0.1);
+      border-color: rgba(113, 113, 122, 0.25);
+    }
+
+    .status-badge.canceled {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecdd3;
+    }
+    html[data-theme="dark"] .status-badge.canceled {
+      background: rgba(185, 28, 28, 0.1);
+      border-color: rgba(185, 28, 28, 0.25);
+    }
+
+    /* Mobile Adaptability for IPO Explorer */
+    @media (max-width: 960px) {
+      .ipo-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .ipo-filters-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .ipo-search-box {
+        width: 100%;
+      }
+      .ipo-master-table th:nth-child(2),
+      .ipo-master-table td:nth-child(2) {
+        display: none; /* Hide sector on mobile */
+      }
+    }
   </style>
 </head>
 <body>
@@ -1434,6 +1824,13 @@ const getWinRateColorClass = (rate) => {
       </svg>
       <span class="nav-brand-title">IDX Underwriter Monitor</span>
     </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="underwriters">Underwriters</button>
+      <button class="nav-tab" data-tab="ipos">IPO Explorer</button>
+    </div>
+
     <div class="nav-actions">
       <div class="live-status">
         <div class="status-dot"></div>
@@ -1646,6 +2043,93 @@ const getWinRateColorClass = (rate) => {
       </div>
 
     </div>
+
+    <!-- IPO Explorer Pane -->
+    <div class="ipo-pane" id="ipo-pane">
+      <div class="ipo-header-section">
+        <div class="ipo-title-area">
+          <h1>IPO Explorer</h1>
+          <p>Daftar penawaran umum perdana saham (IPO) Indonesia beserta status real-time E-IPO.</p>
+        </div>
+      </div>
+
+      <!-- Overall IPO Statistics Cards -->
+      <div class="ipo-stats-grid">
+        <div class="ipo-stat-card">
+          <span class="ipo-stat-label">Total IPO Saham</span>
+          <span class="ipo-stat-val" id="stat-total-ipos">{allIpos.length}</span>
+          <span class="ipo-stat-sub">Terdiri dari {upcomingIpos.length} E-IPO Aktif & {historicalIpos.length} Historis</span>
+        </div>
+        <div class="ipo-stat-card">
+          <span class="ipo-stat-label">Win Rate Hari Pertama (1D)</span>
+          <span class="ipo-stat-val text-green" id="stat-win-rate">{(winRate1d * 100).toFixed(0)}%</span>
+          <span class="ipo-stat-sub">Rasio IPO penutupan hari pertama positif</span>
+        </div>
+        <div class="ipo-stat-card">
+          <span class="ipo-stat-label">Total Dana Dihimpun</span>
+          <span class="ipo-stat-val text-red" id="stat-total-funds">Rp {totalTrillions.toFixed(2)} T</span>
+          <span class="ipo-stat-sub">Akumulasi kapitalisasi dana IPO</span>
+        </div>
+      </div>
+
+      <!-- Filters & Search Row -->
+      <div class="ipo-filters-container">
+        <!-- Status Filter Pills -->
+        <div class="ipo-status-pills" id="ipo-status-pills">
+          <button class="status-pill active" data-status="all">Semua Status</button>
+          <button class="status-pill" data-status="Pre-Effective">Pre-Effective</button>
+          <button class="status-pill" data-status="Book Building">Book Building</button>
+          <button class="status-pill" data-status="Waiting For Offering">Waiting For Offering</button>
+          <button class="status-pill" data-status="Offering">Offering</button>
+          <button class="status-pill" data-status="Allotment">Allotment</button>
+          <button class="status-pill" data-status="Closed">Closed</button>
+          <button class="status-pill" data-status="Canceled">Canceled</button>
+        </div>
+
+        <div class="ipo-search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-ipo" placeholder="Cari Kode, Nama, Sektor, atau Underwriter...">
+        </div>
+      </div>
+
+      <!-- Master IPO Table Container -->
+      <div class="ipo-table-wrapper">
+        <table class="s-table ipo-master-table">
+          <thead>
+            <tr>
+              <th style="width: 25%;">Perusahaan / Kode</th>
+              <th style="width: 18%;">Sektor</th>
+              <th style="width: 15%;">Status</th>
+              <th style="text-align: right; width: 14%;">Harga Penawaran</th>
+              <th style="text-align: right; width: 14%;">Dana Dihimpun</th>
+              <th style="text-align: right; width: 14%;">Return 1D</th>
+            </tr>
+          </thead>
+          <tbody id="ipo-table-body">
+            <!-- Populated via client JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- IPO Explorer Pagination Controls -->
+      <div class="pagination-container" style="margin-top: 1.75rem; justify-content: center; gap: 1rem;">
+        <button id="btn-ipo-prev" class="pag-btn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Prev
+        </button>
+        <span id="ipo-page-indicator" style="font-weight: 800; font-size: 0.78rem;">Halaman 1 dari 1</span>
+        <button id="btn-ipo-next" class="pag-btn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Premium Global Footer featuring Owner Watermark & Sync Simulation Trigger -->
@@ -1659,6 +2143,26 @@ const getWinRateColorClass = (rate) => {
     </button>
     <span>IDX IPO Analytics Engine v1.2</span>
   </footer>
+
+  <!-- Premium IPO Detail Modal -->
+  <div class="terminal-modal" id="ipo-detail-modal" style="display: none;">
+    <div class="terminal-window" style="max-width: 580px; font-family: inherit;">
+      <div class="terminal-header" style="background: var(--bg-card); border-bottom: 1px solid var(--border-light); padding: 1.15rem 1.5rem;">
+        <div class="terminal-dots">
+          <div class="dot red" id="btn-close-ipo-modal" style="cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.75rem; font-weight: bold; line-height: 1;">&times;</div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <span class="terminal-title" style="color: var(--fg-primary); font-size: 0.88rem; font-weight: 800;" id="modal-ipo-title">Detail Informasi IPO</span>
+        <div style="width: 32px;"></div>
+      </div>
+      <div class="terminal-body" style="background: var(--bg-card); color: var(--fg-primary); padding: 1.75rem; height: auto; max-height: 80vh; overflow-y: auto; font-family: inherit; font-size: 0.88rem; line-height: 1.5;">
+        <div id="modal-ipo-content" style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- VSCode Terminal Simulation Modal -->
   <div class="terminal-modal" id="terminal-modal">
@@ -1691,7 +2195,7 @@ const getWinRateColorClass = (rate) => {
     </div>
   </div>
 
-  <script define:vars={{ data, processedUnderwriters }}>
+  <script define:vars={{ data, processedUnderwriters, allIpos }}>
     // We wrap everything in a DOMContentLoaded listener to guarantee DOM elements are parsed before execution!
     document.addEventListener('DOMContentLoaded', () => {
       const searchInput = document.getElementById('search-underwriter');
@@ -1699,6 +2203,390 @@ const getWinRateColorClass = (rate) => {
       const detailPlaceholder = document.getElementById('detail-placeholder');
       const detailContent = document.getElementById('detail-content');
       const detailPane = document.getElementById('detail-pane');
+      
+      // --- Tab Switching Logic ---
+      const tabButtons = document.querySelectorAll('.nav-tab');
+      const viewUnderwriters = document.querySelector('.list-pane');
+      const viewDetail = document.getElementById('detail-pane');
+      const viewIpo = document.getElementById('ipo-pane');
+
+      // Close IPO Detail Modal
+      const btnCloseIpoModal = document.getElementById('btn-close-ipo-modal');
+      const ipoDetailModal = document.getElementById('ipo-detail-modal');
+      if (btnCloseIpoModal && ipoDetailModal) {
+        btnCloseIpoModal.addEventListener('click', () => {
+          ipoDetailModal.style.display = 'none';
+        });
+        ipoDetailModal.addEventListener('click', (e) => {
+          if (e.target === ipoDetailModal) {
+            ipoDetailModal.style.display = 'none';
+          }
+        });
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const targetTab = btn.getAttribute('data-tab');
+
+          if (targetTab === 'underwriters') {
+            viewUnderwriters.style.display = '';
+            viewDetail.style.display = '';
+            viewIpo.style.display = 'none';
+          } else {
+            viewUnderwriters.style.display = 'none';
+            viewDetail.style.display = 'none';
+            viewIpo.style.display = 'flex';
+            renderIpoTable();
+          }
+        });
+      });
+
+      // --- IPO Explorer Table Filtering & Rendering with Pagination ---
+      const ipoTableBody = document.getElementById('ipo-table-body');
+      const searchIpoInput = document.getElementById('search-ipo');
+      const statusPills = document.querySelectorAll('.status-pill');
+      
+      let selectedStatus = 'all';
+      let currentIpoPage = 1;
+      const itemsPerIpoPage = 10;
+
+      // Status pill clicks
+      statusPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          statusPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          selectedStatus = pill.getAttribute('data-status');
+          currentIpoPage = 1; // Reset to page 1 on filter change
+          renderIpoTable();
+        });
+      });
+
+      // Search input inside IPO tab
+      searchIpoInput.addEventListener('input', () => {
+        currentIpoPage = 1; // Reset to page 1 on search change
+        renderIpoTable();
+      });
+
+      // IPO Pagination Buttons
+      const btnIpoPrev = document.getElementById('btn-ipo-prev');
+      const btnIpoNext = document.getElementById('btn-ipo-next');
+      const ipoPageIndicator = document.getElementById('ipo-page-indicator');
+
+      if (btnIpoPrev) {
+        btnIpoPrev.addEventListener('click', () => {
+          if (currentIpoPage > 1) {
+            currentIpoPage--;
+            renderIpoTable();
+          }
+        });
+      }
+
+      if (btnIpoNext) {
+        btnIpoNext.addEventListener('click', () => {
+          const query = searchIpoInput.value.toLowerCase().trim();
+          const filteredCount = allIpos.filter(ipo => {
+            if (selectedStatus !== 'all' && ipo.status !== selectedStatus) return false;
+            const ticker = ipo.ticker.toLowerCase();
+            const name = ipo.name.toLowerCase();
+            const sector = (ipo.sector || '').toLowerCase();
+            const uws = (ipo.underwriters || []).join(' ').toLowerCase();
+            return ticker.includes(query) || name.includes(query) || sector.includes(query) || uws.includes(query);
+          }).length;
+
+          const totalPages = Math.ceil(filteredCount / itemsPerIpoPage) || 1;
+          if (currentIpoPage < totalPages) {
+            currentIpoPage++;
+            renderIpoTable();
+          }
+        });
+      }
+
+      function renderIpoTable() {
+        const query = searchIpoInput.value.toLowerCase().trim();
+        ipoTableBody.innerHTML = '';
+
+        // 1. Filter all IPOs based on status and search query
+        const filteredIpos = allIpos.filter(ipo => {
+          // Status filter
+          if (selectedStatus !== 'all' && ipo.status !== selectedStatus) {
+            return false;
+          }
+
+          // Search query filter (matches ticker, name, sector, or underwriters)
+          const ticker = ipo.ticker.toLowerCase();
+          const name = ipo.name.toLowerCase();
+          const sector = (ipo.sector || '').toLowerCase();
+          const uws = (ipo.underwriters || []).join(' ').toLowerCase();
+
+          return ticker.includes(query) || name.includes(query) || sector.includes(query) || uws.includes(query);
+        });
+
+        const totalPages = Math.ceil(filteredIpos.length / itemsPerIpoPage) || 1;
+        if (currentIpoPage > totalPages) currentIpoPage = totalPages;
+
+        // Update Pagination controls
+        if (ipoPageIndicator) ipoPageIndicator.textContent = `Halaman ${currentIpoPage} dari ${totalPages}`;
+        if (btnIpoPrev) btnIpoPrev.disabled = (currentIpoPage === 1);
+        if (btnIpoNext) btnIpoNext.disabled = (currentIpoPage === totalPages);
+
+        if (filteredIpos.length === 0) {
+          ipoTableBody.innerHTML = `
+            <tr>
+              <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                Tidak ada data IPO yang cocok dengan pencarian Anda.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        // 2. Slice for current page
+        const startIndex = (currentIpoPage - 1) * itemsPerIpoPage;
+        const endIndex = startIndex + itemsPerIpoPage;
+        const pageItems = filteredIpos.slice(startIndex, endIndex);
+
+        // 3. Render page items
+        pageItems.forEach(ipo => {
+          const tr = document.createElement('tr');
+          const logoLetter = ipo.ticker.substring(0, 1);
+          const statusClass = ipo.status.toLowerCase().replace(/\s+/g, '-');
+
+          // Return 1D formatting
+          let returnHtml = '-';
+          if (ipo.d1 !== null && ipo.d1 !== undefined) {
+            const val = ipo.d1 * 100;
+            const formatted = (val >= 0 ? '+' : '') + val.toFixed(2) + '%';
+            if (ipo.is_ara) {
+              returnHtml = `<span class="perf-badge bg-ara"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:3px; margin-top:-2px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>ARA</span>`;
+            } else if (val > 0) {
+              returnHtml = `<span class="perf-badge bg-green">${formatted}</span>`;
+            } else if (val < 0) {
+              returnHtml = `<span class="perf-badge bg-red">${formatted}</span>`;
+            } else {
+              returnHtml = `<span class="perf-badge bg-neutral">${formatted}</span>`;
+            }
+          } else {
+            returnHtml = `<span class="perf-badge bg-neutral">-</span>`;
+          }
+
+          tr.innerHTML = `
+            <td>
+              <div class="symbol-col">
+                <div class="symbol-logo">
+                  <img 
+                    src="https://assets.stockbit.com/logos/companies/${ipo.ticker}.png" 
+                    alt="${ipo.ticker}" 
+                    class="symbol-logo-img" 
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                  />
+                  <span class="symbol-logo-fallback" style="display: none;">${logoLetter}</span>
+                </div>
+                <div class="symbol-text">
+                  <strong>${ipo.ticker}</strong>
+                  <span class="symbol-name">${ipo.name}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--fg-primary);">${ipo.sector || '-'}</span>
+            </td>
+            <td>
+              <span class="status-badge ${statusClass}">${ipo.status}</span>
+            </td>
+            <td style="text-align: right; font-weight: 700; font-size: 0.82rem;">
+              ${ipo.price ? 'Rp ' + ipo.price : (ipo.priceRange || '-')}
+            </td>
+            <td style="text-align: right; font-weight: 650; font-size: 0.8rem; color: var(--text-muted);">
+              ${ipo.raisedFund || '-'}
+            </td>
+            <td class="perf-cell">${returnHtml}</td>
+          `;
+
+          // Clicking an IPO row opens the modal with detailed information
+          tr.addEventListener('click', () => {
+            const modal = document.getElementById('ipo-detail-modal');
+            const modalContent = document.getElementById('modal-ipo-content');
+            
+            if (!modal || !modalContent) return;
+
+            // Clean list of underwriters
+            const uws = ipo.underwriters || [];
+            const uwBadges = uws.map(uwName => {
+              const matchedUw = processedUnderwriters.find(u => u.name.toLowerCase().includes(uwName.toLowerCase()) || uwName.toLowerCase().includes(u.name.toLowerCase()));
+              const code = matchedUw ? matchedUw.code : '-';
+              return `<span class="perf-badge bg-neutral" style="cursor: pointer; margin-right: 0.5rem; margin-bottom: 0.5rem; display: inline-flex; align-items: center;" data-uw-name="${uwName}">
+                ${code !== '-' ? `<strong style="color: var(--accent-red); margin-right: 4px;">${code}</strong> &middot; ` : ''}${uwName}
+              </span>`;
+            }).join('');
+            // Documents HTML (directed to e-ipo.co.id)
+            let docsHtml = '';
+            if (ipo.prospectus) {
+              docsHtml += `
+                <a href="${ipo.prospectus}" target="_blank" class="pag-btn" style="text-decoration: none; color: var(--fg-primary); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Prospektus PDF
+                </a>
+              `;
+            }
+            if (ipo.additionalInfo) {
+              docsHtml += `
+                <a href="${ipo.additionalInfo}" target="_blank" class="pag-btn" style="text-decoration: none; color: var(--fg-primary); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  Informasi Tambahan
+                </a>
+              `;
+            }
+            if (!docsHtml) {
+              docsHtml = `
+                <a href="https://e-ipo.co.id/id/ipo/index?query=${ipo.ticker}" target="_blank" class="pag-btn" style="text-decoration: none; color: var(--fg-primary); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  Cari Dokumen di e-IPO
+                </a>
+              `;
+            }
+
+            // Timeline Milestone HTML structure (Simplified for historical IPOs)
+            let timelineHtml = '';
+            const isHistorical = ipo.status === 'Closed' && (!ipo.bbDates || ipo.bbDates === '-');
+            
+            if (isHistorical) {
+              timelineHtml = `
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; background: rgba(15, 23, 42, 0.02); border: 1px solid var(--border-light); padding: 1.15rem; border-radius: 14px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Tanggal Pencatatan (Listed)</span>
+                    <strong style="color: var(--accent-red);">${ipo.date || '-'}</strong>
+                  </div>
+                  <div style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; margin-top: 0.25rem;">
+                    *Milestone penawaran awal (Book Building, Penjatahan, dll.) tidak lagi aktif untuk emiten yang sudah lama tercatat.
+                  </div>
+                </div>
+              `;
+            } else {
+              timelineHtml = `
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; background: rgba(15, 23, 42, 0.02); border: 1px solid var(--border-light); padding: 1.15rem; border-radius: 14px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Masa Book Building</span>
+                    <div style="text-align: right;">
+                      <strong style="display: block;">${ipo.bbDates || '-'}</strong>
+                      <span style="font-size: 0.76rem; color: var(--text-muted);">${ipo.bbPrice || '-'}</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Masa Penawaran Umum</span>
+                    <div style="text-align: right;">
+                      <strong style="display: block;">${ipo.offeringDates || '-'}</strong>
+                      <span style="font-size: 0.76rem; color: var(--text-muted);">${ipo.offeringPrice || '-'}</span>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Tanggal Penjatahan</span>
+                    <strong>${ipo.allotmentDate || '-'}</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Tanggal Distribusi</span>
+                    <strong>${ipo.distributionDate || '-'}</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                    <span style="color: var(--text-muted); font-weight: 600;">Tanggal Pencatatan</span>
+                    <strong style="color: var(--accent-red);">${ipo.listingDate || ipo.date || '-'}</strong>
+                  </div>
+                </div>
+              `;
+            }
+
+            modalContent.innerHTML = `
+              <!-- Title & Header -->
+              <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="symbol-logo" style="width: 48px; height: 48px; font-size: 1.2rem;">
+                  <img 
+                    src="https://assets.stockbit.com/logos/companies/${ipo.ticker}.png" 
+                    alt="${ipo.ticker}" 
+                    class="symbol-logo-img" 
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                  />
+                  <span class="symbol-logo-fallback" style="display: none;">${logoLetter}</span>
+                </div>
+                <div>
+                  <h3 style="font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em;">${ipo.name}</h3>
+                  <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                    <span class="status-badge ${statusClass}">${ipo.status}</span>
+                    <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">${ipo.sector || '-'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid var(--border-light); margin: 0.5rem 0;" />
+
+              <!-- Timeline / Jadwal E-IPO -->
+              <div>
+                <h4 style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.75rem;">Jadwal Milestone E-IPO</h4>
+                ${timelineHtml}
+              </div>>
+
+              <!-- General Offering Details -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                  <h4 style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.35rem;">Saham Ditawarkan</h4>
+                  <strong style="font-size: 0.95rem;">${ipo.sharesOffered || ipo.shares || '-'}</strong>
+                </div>
+                <div>
+                  <h4 style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.35rem;">Harga Penawaran</h4>
+                  <strong style="font-size: 0.95rem; color: var(--accent-green);">${ipo.price ? 'Rp ' + ipo.price : (ipo.priceRange || '-')}</strong>
+                </div>
+              </div>
+
+              <!-- Lead Underwriters -->
+              <div>
+                <h4 style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem;">Penjamin Emisi Efek (Underwriter)</h4>
+                <div style="display: flex; flex-wrap: wrap;">
+                  ${uwBadges}
+                </div>
+              </div>
+
+              <!-- Prospectus Documents -->
+              <div>
+                <h4 style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 0.5rem;">Dokumen Pendukung</h4>
+                <div style="display: flex; gap: 0.75rem;">
+                  ${docsHtml}
+                </div>
+              </div>
+            `;
+
+            // Add click events to underwriters inside modal
+            modalContent.querySelectorAll('[data-uw-name]').forEach(badge => {
+              badge.addEventListener('click', () => {
+                const targetUwName = badge.getAttribute('data-uw-name');
+                const targetItem = Array.from(document.querySelectorAll('.uw-item')).find(item => {
+                  const id = item.getAttribute('data-id');
+                  return id.toLowerCase().includes(targetUwName.toLowerCase()) || targetUwName.toLowerCase().includes(id.toLowerCase());
+                });
+
+                if (targetItem) {
+                  // Close modal
+                  modal.style.display = 'none';
+                  // Switch tab
+                  const uwTabBtn = Array.from(document.querySelectorAll('.nav-tab')).find(b => b.getAttribute('data-tab') === 'underwriters');
+                  if (uwTabBtn) uwTabBtn.click();
+                  // Click item
+                  targetItem.click();
+                  // Scroll
+                  const detailPane = document.getElementById('detail-pane');
+                  if (detailPane) {
+                    detailPane.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }
+              });
+            });
+
+            // Open modal
+            modal.style.display = 'flex';
+          });
+
+          ipoTableBody.appendChild(tr);
+        });
+      }
       
       // Pagination & Search States
       let currentPage = 1;
