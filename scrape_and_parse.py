@@ -3,6 +3,8 @@ import re
 from html.parser import HTMLParser
 import json
 import os
+import cloudscraper
+from bs4 import BeautifulSoup
 
 class IDXTableParser(HTMLParser):
     def __init__(self):
@@ -78,18 +80,36 @@ def check_ara(price, d1_change):
 
 def scrape_and_process():
     url = "https://www.idx.co.id/id/perusahaan-tercatat/kinerja-saham-tercatat-baru"
-    req = urllib.request.Request(
-        url, 
-        headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'}
-    )
     
     print("Fetching data from IDX...")
+    html = None
     try:
-        with urllib.request.urlopen(req) as response:
-            html = response.read().decode('utf-8')
+        scraper = cloudscraper.create_scraper()
+        response = scraper.get(url, timeout=15)
+        if response.status_code == 200:
+            html = response.text
+        else:
+            print(f"Error fetching URL: Status {response.status_code}")
     except Exception as e:
         print(f"Error fetching URL: {e}")
-        return False
+
+    if not html:
+        print("Fallback: Loading existing public/data.json to update E-IPO...")
+        try:
+            with open("public/data.json", "r") as f:
+                existing_data = json.load(f)
+            active_ipos = fetch_active_ipos()
+            existing_data["active_ipos"] = active_ipos
+            existing_data["last_updated"] = os.popen("date -u +'%Y-%m-%dT%H:%M:%SZ'").read().strip()
+            
+            os.makedirs("public", exist_ok=True)
+            with open("public/data.json", "w") as f:
+                json.dump(existing_data, f, indent=2)
+            print("Successfully updated active E-IPOs in existing public/data.json.")
+            return True
+        except Exception as ex:
+            print(f"Fallback failed: {ex}")
+            return False
 
     table_match = re.search(r'<table.*?>.*?</table>', html, re.DOTALL | re.IGNORECASE)
     if not table_match:
@@ -208,10 +228,14 @@ def scrape_and_process():
     # Sort underwriters by total ipos desc, then ara rate desc
     underwriter_list.sort(key=lambda x: (x["total_ipos"], x["ara_rate"]), reverse=True)
 
+    # Scrape active E-IPOs
+    active_ipos = fetch_active_ipos()
+
     output_data = {
         "last_updated": os.popen("date -u +'%Y-%m-%dT%H:%M:%SZ'").read().strip(),
         "total_ipos": len(ipo_list),
         "ipos": ipo_list,
+        "active_ipos": active_ipos,
         "underwriters": underwriter_list
     }
 
@@ -223,6 +247,118 @@ def scrape_and_process():
     print(f"Successfully processed {len(ipo_list)} IPOs and {len(underwriter_list)} Underwriters.")
     print("Saved results to public/data.json")
     return True
+
+def fetch_active_ipos():
+    print("Fetching active E-IPOs from e-IPO...")
+    try:
+        scraper = cloudscraper.create_scraper()
+        response = scraper.get("https://e-ipo.co.id/id/ipo/index", timeout=15)
+        if response.status_code != 200:
+            print(f"E-IPO fetch failed with status: {response.status_code}")
+            return []
+            
+        soup = BeautifulSoup(response.text, 'html.parser')
+        cards = soup.select(".pricing-box")
+        active_list = []
+        
+        for card in cards:
+            status_el = card.select_one(".pricing-title h3")
+            status = status_el.text.strip() if status_el else "Unknown"
+            
+            # Skip closed ones
+            if status.lower() == "closed":
+                continue
+                
+            name_el = card.select_one("h5.nobottommargin")
+            if not name_el:
+                continue
+            name_text = name_el.text.strip()
+            
+            # Extract Ticker and Company Name
+            ticker_match = re.search(r'\(([^)]+)\)', name_text)
+            ticker = ticker_match.group(1).strip() if ticker_match else "TBA"
+            company_name = re.sub(r'\([^)]+\)', '', name_text).strip()
+            
+            # Parse detail fields
+            sector = "Other"
+            price_range = "-"
+            date = "-"
+            shares = "-"
+            prospectus = ""
+            additional_info = ""
+            
+            list_items = card.select("div.pricing-features ul li")
+            for item in list_items:
+                title_el = item.select_one("h5")
+                val_el = item.select_one("p")
+                if not title_el or not val_el:
+                    continue
+                title = title_el.text.strip().lower()
+                val = val_el.text.strip()
+                
+                if "sektor" in title:
+                    sector = val
+                elif "harga" in title:
+                    price_range = val
+                elif "tanggal" in title:
+                    date = val
+                elif "saham" in title:
+                    shares = val
+                elif "prospektus" in title:
+                    a_tag = val_el.select_one("a")
+                    if a_tag and a_tag.has_attr('href'):
+                        prospectus = "https://e-ipo.co.id" + a_tag['href']
+                elif "informasi" in title:
+                    a_tag = val_el.select_one("a")
+                    if a_tag and a_tag.has_attr('href'):
+                        additional_info = "https://e-ipo.co.id" + a_tag['href']
+            
+            # Get underwriters from the detail page
+            underwriters = []
+            link_el = card.select_one("div.pricing-action a")
+            if link_el and link_el.has_attr('href'):
+                detail_url = "https://e-ipo.co.id" + link_el['href']
+                try:
+                    det_res = scraper.get(detail_url, timeout=8)
+                    if det_res.status_code == 200:
+                        det_soup = BeautifulSoup(det_res.text, 'html.parser')
+                        
+                        # Locate broker names or underwriter info in tables
+                        # Look for row containing "Penjamin" or look for broker titles
+                        for tr in det_soup.select("tr"):
+                            tr_text = tr.text.lower()
+                            if "penjamin" in tr_text:
+                                td_el = tr.select("td")
+                                if len(td_el) >= 2:
+                                    uw_text = td_el[1].text.strip()
+                                    # Clean up underwriter names
+                                    underwriters = [u.strip() for u in re.split(r'[;\n,]', uw_text) if u.strip()]
+                                    break
+                except Exception as ex:
+                    print(f"Error fetching E-IPO details: {ex}")
+            
+            active_list.append({
+                "ticker": ticker,
+                "name": company_name,
+                "date": date,
+                "priceRange": price_range,
+                "raisedFund": "-",
+                "d1": None,
+                "w1": None,
+                "m1": None,
+                "underwriters": underwriters or ["TBA"],
+                "status": status,
+                "sector": sector,
+                "isAra": False,
+                "prospectus": prospectus,
+                "additionalInfo": additional_info
+            })
+            
+        print(f"Successfully scraped {len(active_list)} active E-IPOs.")
+        return active_list
+    except Exception as e:
+        print(f"Error scraping E-IPOs: {e}")
+        return []
 
 if __name__ == "__main__":
     scrape_and_process()
