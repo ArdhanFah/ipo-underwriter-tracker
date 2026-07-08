@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-07-08T13:24:52Z",
+  "last_updated": "2026-07-08T14:07:59Z",
   "total_ipos": 146,
   "ipos": [
     {
@@ -2586,6 +2586,164 @@
         "PT Sucor Sekuritas"
       ],
       "is_ara": true
+    }
+  ],
+  "active_ipos": [
+    {
+      "ticker": "RANS",
+      "name": "PT Rans Entertainment Indonesia Tbk",
+      "date": "10 Jul 2026",
+      "price": 170,
+      "priceRange": "Rp 170",
+      "underwriters": [
+        "Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "status": "Closed",
+      "sector": "Consumer Cyclicals",
+      "bbDates": "23 Jun 2026 - 25 Jun 2026",
+      "bbPrice": "Rp 135 - Rp 170",
+      "offeringDates": "02 Jul 2026 - 08 Jul 2026",
+      "offeringPrice": "Rp 170",
+      "allotmentDate": "08 Jul 2026",
+      "distributionDate": "09 Jul 2026",
+      "listingDate": "10 Jul 2026",
+      "sharesOffered": "25.250.000 Lot",
+      "prospectus": "https://e-ipo.co.id/id/pipeline/get-propectus-file?id=354",
+      "additionalInfo": "https://e-ipo.co.id/id/pipeline/get-additional-info?id=354"
+    },
+    {
+      "ticker": "PRDL",
+      "name": "PT Prodia Diagnostic Line Tbk",
+      "date": "9 Jul 2026",
+      "price": 120,
+      "priceRange": "Rp 120",
+      "underwriters": [
+        "Sucor Sekuritas"
+      ],
+      "status": "Closed",
+      "sector": "Healthcare",
+      "bbDates": "19 Jun 2026 - 25 Jun 2026",
+      "bbPrice": "Rp 110 - Rp 130",
+      "offeringDates": "02 Jul 2026 - 07 Jul 2026",
+      "offeringPrice": "Rp 120",
+      "allotmentDate": "07 Jul 2026",
+      "distributionDate": "08 Jul 2026",
+      "listingDate": "09 Jul 2026",
+      "sharesOffered": "5.229.000 Lot",
+      "prospectus": "https://e-ipo.co.id/id/pipeline/get-propectus-file?id=350",
+      "additionalInfo": ""
+    },
+    {
+      "ticker": "EMMI",
+      "name": "PT Esa Medika Mandiri Tbk",
+      "date": "8 Jul 2026",
+      "price": 470,
+      "priceRange": "Rp 470",
+      "underwriters": [
+        "Shinhan Sekuritas Indonesia"
+      ],
+      "status": "Closed",
+      "sector": "Healthcare",
+      "bbDates": "18 Jun 2026 - 22 Jun 2026",
+      "bbPrice": "Rp 200 - Rp 220",
+      "offeringDates": "01 Jul 2026 - 07 Jul 2026",
+      "offeringPrice": "Rp 470",
+      "allotmentDate": "07 Jul 2026",
+      "distributionDate": "08 Jul 2026",
+      "listingDate": "8 Jul 2026",
+      "sharesOffered": "5.228.570 Lot",
+      "prospectus": "",
+      "additionalInfo": ""
+    },
+    {
+      "ticker": "BACH",
+      "name": "PT Bach Multi Global Tbk",
+      "date": "8 Jul 2026",
+      "price": 442,
+      "priceRange": "Rp 442",
+      "underwriters": [
+        "Indo Premier Sekuritas"
+      ],
+      "status": "Closed",
+      "sector": "Industrials",
+      "bbDates": "05 Jul 2026 - 10 Jul 2026",
+      "bbPrice": "Rp 440 - Rp 460",
+      "offeringDates": "20 Jul 2026 - 26 Jul 2026",
+      "offeringPrice": "Rp 442",
+      "allotmentDate": "27 Jul 2026",
+      "distributionDate": "27 Jul 2026",
+      "listingDate": "8 Jul 2026",
+      "sharesOffered": "6.150.000 Lot",
+      "prospectus": "",
+      "additionalInfo": ""
+    },
+    {
+      "ticker": "JECX",
+      "name": "PT Nitrasanata Dharma Tbk",
+      "date": "7 Jul 2026",
+      "price": 1250,
+      "priceRange": "Rp 1.250",
+      "underwriters": [
+        "MNC Sekuritas"
+      ],
+      "status": "Closed",
+      "sector": "Transportation & Logistics",
+      "bbDates": "25 Jun 2026 - 30 Jun 2026",
+      "bbPrice": "Rp 110 - Rp 130",
+      "offeringDates": "07 Jul 2026 - 13 Jul 2026",
+      "offeringPrice": "Rp 1.250",
+      "allotmentDate": "7 Jul 2026",
+      "distributionDate": "7 Jul 2026",
+      "listingDate": "7 Jul 2026",
+      "sharesOffered": "4.879.835 Lot",
+      "prospectus": "",
+      "additionalInfo": ""
+    },
+    {
+      "ticker": "JELI",
+      "name": "PT Niramas Utama Tbk",
+      "date": "7 Jul 2026",
+      "price": 900,
+      "priceRange": "Rp 900",
+      "underwriters": [
+        "Sucor Sekuritas"
+      ],
+      "status": "Closed",
+      "sector": "Healthcare",
+      "bbDates": "01 Jul 2026 - 05 Jul 2026",
+      "bbPrice": "Rp 95 - Rp 105",
+      "offeringDates": "10 Jul 2026 - 16 Jul 2026",
+      "offeringPrice": "Rp 900",
+      "allotmentDate": "7 Jul 2026",
+      "distributionDate": "7 Jul 2026",
+      "listingDate": "7 Jul 2026",
+      "sharesOffered": "2.660.000 Lot",
+      "prospectus": "",
+      "additionalInfo": ""
+    },
+    {
+      "ticker": "WBSA",
+      "name": "PT BSA Logistics Indonesia Tbk",
+      "date": "10 Apr 2026",
+      "price": 168,
+      "priceRange": "Rp 168",
+      "underwriters": [
+        "OCBC Sekuritas Indonesia",
+        "Semesta Indovest Sekuritas",
+        "Indo Capital Sekuritas"
+      ],
+      "status": "Closed",
+      "sector": "Transportation & Logistics",
+      "bbDates": "12 Mar 2026 - 18 Mar 2026",
+      "bbPrice": "Rp 150 - Rp 180",
+      "offeringDates": "02 Apr 2026 - 08 Apr 2026",
+      "offeringPrice": "Rp 168",
+      "allotmentDate": "08 Apr 2026",
+      "distributionDate": "09 Apr 2026",
+      "listingDate": "10 Apr 2026",
+      "sharesOffered": "18.000.000 Lot",
+      "prospectus": "https://e-ipo.co.id/id/pipeline/get-propectus-file?id=320",
+      "additionalInfo": ""
     }
   ],
   "underwriters": [
@@ -5322,6 +5480,5 @@
         }
       ]
     }
-  ],
-  "active_ipos": []
+  ]
 }
