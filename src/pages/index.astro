@@ -1,0 +1,2053 @@
+---
+import data from '../../public/data.json';
+
+// Broker code mapping for Indonesian underwriters
+const getBrokerCode = (name) => {
+  const n = name.toUpperCase();
+  if (n.includes('TRIMEGAH')) return 'LG';
+  if (n.includes('INDO PREMIER')) return 'PD';
+  if (n.includes('MANDIRI')) return 'CC';
+  if (n.includes('CIPTADANA')) return 'KI';
+  if (n.includes('MIRAE')) return 'YP';
+  if (n.includes('KGI')) return 'HD';
+  if (n.includes('UOB KAY HIAN')) return 'AI';
+  if (n.includes('NH KORINDO')) return 'XA';
+  if (n.includes('SAMUEL')) return 'IF';
+  if (n.includes('SINARMAS')) return 'DH';
+  if (n.includes('VALBURY')) return 'CP';
+  if (n.includes('SUCOR')) return 'AZ';
+  if (n.includes('BNI SEKURITAS')) return 'NI';
+  if (n.includes('DANAREKSA') || n.includes('BRI DANAREKSA')) return 'OD';
+  if (n.includes('BCA SEKURITAS')) return 'SQ';
+  if (n.includes('PANIN')) return 'GR';
+  if (n.includes('LOTUS')) return 'YJ';
+  if (n.includes('SHINHAN')) return 'AH';
+  if (n.includes('WANTEG')) return 'AN';
+  if (n.includes('RHB SEKURITAS')) return 'DR';
+  if (n.includes('HENAN')) return 'HP';
+  if (n.includes('RELIANCE')) return 'LS';
+  if (n.includes('SURYA FAJAR') || n.includes('SF SEKURITAS')) return 'SF';
+  if (n.includes('VICTORIA')) return 'MI';
+  if (n.includes('SEMESTA')) return 'MG';
+  if (n.includes('ALDIRACITA')) return 'PP';
+  if (n.includes('INVESTINDO')) return 'IN';
+  if (n.includes('ERDIKHA')) return 'AO';
+  if (n.includes('PHILLIP') || n.includes('PHILIP')) return 'KK';
+  if (n.includes('MNC SEKURITAS')) return 'EP';
+  
+  const clean = name.replace('PT ', '').replace(' Sekuritas', '').replace(' Tbk', '').trim();
+  const words = clean.split(' ');
+  if (words.length >= 2) {
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+  return clean.substring(0, 2).toUpperCase();
+};
+
+const cleanUwName = (name) => {
+  return name.replace('PT ', '').replace(' Tbk', '').replace(' Indonesia', '').trim();
+};
+
+const formatPct = (val) => {
+  if (val === null || val === undefined) return '-';
+  const pct = val * 100;
+  return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+};
+
+const totalIPOs = data.total_ipos;
+
+const processedUnderwriters = data.underwriters.map(uw => {
+  const code = getBrokerCode(uw.name);
+  const cleanName = cleanUwName(uw.name);
+  
+  let totalRaised = 0;
+  let winCount = 0;
+  let avg1wSum = 0;
+  let avg1wCount = 0;
+  let avg1mSum = 0;
+  let avg1mCount = 0;
+
+  uw.stocks.forEach(stock => {
+    const orig = data.ipos.find(i => i.ticker === stock.ticker);
+    if (orig) {
+      const fund = parseFloat(orig.raised_fund.replace(/\./g, '').replace(/,/g, '.')) || 0;
+      totalRaised += fund;
+    }
+    if (stock.d1 && stock.d1 > 0) {
+      winCount++;
+    }
+    
+    if (orig) {
+      if (orig.w1 !== null) {
+        avg1wSum += orig.w1;
+        avg1wCount++;
+      }
+      if (orig.m1 !== null) {
+        avg1mSum += orig.m1;
+        avg1mCount++;
+      }
+    }
+  });
+
+  const winRate = uw.total_ipos > 0 ? (winCount / uw.total_ipos) : 0;
+  const avg1w = avg1wCount > 0 ? (avg1wSum / avg1wCount) : null;
+  const avg1m = avg1mCount > 0 ? (avg1mSum / avg1mCount) : null;
+
+  return {
+    ...uw,
+    code,
+    cleanName,
+    winRate,
+    winCount,
+    totalRaised: totalRaised ? `Rp ${(totalRaised / 1000).toFixed(2)} T` : '-',
+    avg_1w: avg1w,
+    avg_1m: avg1m
+  };
+});
+
+const getAvatarStyle = (code) => {
+  const colors = [
+    'background: #fee2e2; color: #ef4444; border: 1px solid #fecdd3;', // Red
+    'background: #eff6ff; color: #3b82f6; border: 1px solid #bfdbfe;', // Blue
+    'background: #ecfdf5; color: #10b981; border: 1px solid #a7f3d0;', // Green
+    'background: #fff7ed; color: #f97316; border: 1px solid #ffedd5;', // Orange
+    'background: #f5f3ff; color: #8b5cf6; border: 1px solid #e9d5ff;', // Purple
+    'background: #fdf2f8; color: #ec4899; border: 1px solid #fbcfe8;', // Pink
+    'background: #f0fdfa; color: #14b8a6; border: 1px solid #99f6e4;', // Teal
+    'background: #fef3c7; color: #d97706; border: 1px solid #fde68a;', // Amber
+  ];
+  
+  let charSum = 0;
+  for (let i = 0; i < code.length; i++) {
+    charSum += code.charCodeAt(i);
+  }
+  return colors[charSum % colors.length];
+};
+
+const getWinRateColorClass = (rate) => {
+  if (rate >= 0.8) return 'text-green';
+  if (rate >= 0.5) return 'text-amber';
+  return 'text-red';
+};
+---
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPO Underwriter Performance Monitor</title>
+  <meta name="description" content="Dashboard premium pemantauan rekam jejak ARA Underwriter Indonesia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style is:global>
+    :root {
+      --bg-canvas: #f4f6f8;        /* Soft silver gray base */
+      --bg-card: #ffffff;
+      --fg-primary: #0f172a;       /* Slate 900 */
+      --accent-red: #e11d48;       /* Crimson Red */
+      --accent-red-hover: #be123c;
+      --accent-red-light: #fff1f2; /* Rose 50 */
+      --accent-green: #059669;     /* Emerald Green */
+      --accent-green-light: #ecfdf5;
+      --accent-amber: #d97706;     /* Warm Amber */
+      --accent-amber-light: #fffbeb;
+      --border-color: #cbd5e1;     /* Slate 300 */
+      --border-light: #e2e8f0;     /* Slate 200 */
+      --text-muted: #64748b;       /* Slate 500 */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+      --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Theme Variables */
+    html[data-theme="dark"] {
+      --bg-canvas: #09090b;       /* Zinc 950 */
+      --bg-card: #18181b;         /* Zinc 900 */
+      --fg-primary: #f4f4f5;      /* Zinc 100 */
+      --accent-red: #f43f5e;      /* Rose 500 */
+      --accent-red-hover: #e11d48;
+      --accent-red-light: rgba(244, 63, 94, 0.08);
+      --accent-green: #10b981;     /* Emerald 500 */
+      --accent-green-light: rgba(16, 185, 129, 0.08);
+      --accent-amber: #f59e0b;     /* Amber 500 */
+      --accent-amber-light: rgba(245, 158, 11, 0.08);
+      --border-color: #27272a;     /* Zinc 800 */
+      --border-light: #202023;     /* Zinc 850 */
+      --text-muted: #a1a1aa;       /* Zinc 400 */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      /* Asymmetrical crimson ambient aura at top right */
+      background: 
+        radial-gradient(circle at 80% 20%, rgba(225, 29, 72, 0.09) 0%, rgba(255, 255, 255, 0) 55%),
+        radial-gradient(circle at 20% 80%, rgba(15, 23, 42, 0.03) 0%, rgba(255, 255, 255, 0) 45%),
+        var(--bg-canvas);
+      background-attachment: fixed;
+      color: var(--fg-primary);
+      line-height: 1.5;
+      padding: 3rem 1.5rem;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    html[data-theme="dark"] body {
+      background: 
+        radial-gradient(circle at 80% 20%, rgba(244, 63, 94, 0.13) 0%, rgba(9, 9, 11, 0) 55%),
+        radial-gradient(circle at 20% 80%, rgba(39, 39, 42, 0.15) 0%, rgba(9, 9, 11, 0) 45%),
+        var(--bg-canvas);
+      background-attachment: fixed;
+    }
+
+    /* Textured premium grid overlay */
+    body::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        radial-gradient(rgba(225, 29, 72, 0.015) 1.5px, transparent 0),
+        radial-gradient(rgba(15, 23, 42, 0.015) 1.5px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Top Sleek Navigation Bar */
+    .top-nav {
+      max-width: 1200px;
+      margin: 0 auto 1.5rem auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.5rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .nav-brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--fg-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .live-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.85rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Theme Switcher Button */
+    .theme-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--fg-primary);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-smooth);
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      transform: scale(1.05);
+    }
+
+    /* Floating Application Container with Embossed/Glassmorphic Border */
+    .app-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      box-shadow: 
+        0 15px 35px -5px rgba(15, 23, 42, 0.04),
+        0 5px 15px -3px rgba(15, 23, 42, 0.02),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.02);
+      min-height: 85vh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      position: relative;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    html[data-theme="dark"] .app-layout {
+      background: var(--bg-card);
+      border-color: var(--border-color);
+      box-shadow: 
+        0 20px 45px -10px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 960px) {
+      body {
+        padding: 1rem;
+      }
+      .app-layout {
+        grid-template-columns: 1fr;
+        border-radius: 16px;
+        min-height: auto;
+      }
+      .detail-pane {
+        display: none;
+      }
+      .detail-pane.mobile-open {
+        display: flex !important;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--bg-card);
+        z-index: 1000;
+        padding: 1.5rem;
+        overflow-y: auto;
+      }
+    }
+
+    /* Left Sidebar */
+    .list-pane {
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      transition: background-color 0.4s ease;
+    }
+
+    html[data-theme="dark"] .list-pane {
+      background: #121214; /* Dark sidebar shade */
+    }
+
+    .list-header-container {
+      padding: 2.25rem 1.75rem 1.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .list-header h1 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--fg-primary);
+    }
+
+    .list-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    .search-container {
+      position: relative;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 0.8rem 1.25rem;
+      padding-left: 2.75rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--fg-primary);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: var(--transition-smooth);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-container input:focus {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.06), var(--shadow-sm);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .uw-list-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.50rem;
+    }
+
+    .uw-list-container::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .uw-list-container::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .uw-list-container::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+
+    /* Underwriter Card */
+    .uw-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      transition: var(--transition-smooth);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.01);
+    }
+
+    .uw-item:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-color);
+      transform: translateY(-1px);
+    }
+
+    .uw-item.active {
+      border-left: 4px solid var(--accent-red);
+      border-top-color: var(--border-color);
+      border-right-color: var(--border-color);
+      border-bottom-color: var(--border-color);
+      box-shadow: var(--shadow-lg);
+      transform: none;
+    }
+
+    .uw-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .broker-avatar {
+      width: 38px;
+      height: 38px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      background: white;
+      position: absolute;
+      top: 0; left: 0;
+      z-index: 2;
+    }
+
+    .avatar-fallback {
+      position: relative;
+      z-index: 1;
+    }
+
+    .uw-item-info {
+      min-width: 0;
+    }
+
+    .uw-item-info h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--fg-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .uw-item-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+      font-weight: 500;
+    }
+
+    .uw-item-right {
+      text-align: right;
+      flex-shrink: 0;
+      padding-left: 0.5rem;
+    }
+
+    .uw-item-right .rate {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .uw-item-right .count {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Premium Pagination Control */
+    .pagination-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.25rem;
+      border-top: 1px solid var(--border-light);
+      background: linear-gradient(180deg, var(--bg-card) 0%, #f8fafc 100%);
+      border-bottom-left-radius: 24px;
+      gap: 0.5rem;
+      transition: background-color 0.4s ease;
+    }
+
+    html[data-theme="dark"] .pagination-container {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #121214 100%);
+    }
+
+    .pag-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--fg-primary);
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .pag-btn:hover:not(:disabled) {
+      border-color: var(--accent-red);
+      background: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .pag-btn:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(225, 29, 72, 0.15);
+    }
+
+    .pag-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      background: var(--border-light);
+      border-color: var(--border-light);
+      color: var(--text-muted);
+    }
+
+    #page-indicator {
+      font-size: 0.78rem;
+      color: var(--fg-primary);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: rgba(15, 23, 42, 0.03);
+      padding: 0.4rem 0.85rem;
+      border-radius: 99px;
+      border: 1px solid var(--border-light);
+      font-family: inherit;
+    }
+
+    html[data-theme="dark"] #page-indicator {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Premium Tooltip System */
+    .tooltip-container {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: help;
+    }
+
+    .tooltip-icon {
+      color: var(--text-muted);
+      opacity: 0.55;
+      transition: var(--transition-smooth);
+      margin-left: 0.25rem;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .tooltip-container:hover .tooltip-icon {
+      color: var(--accent-red);
+      opacity: 1;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      width: 230px;
+      background: var(--fg-primary);
+      color: var(--bg-card);
+      text-align: left;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      position: absolute;
+      z-index: 100;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.45;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+      pointer-events: none;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+
+    .tooltip-text::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: var(--fg-primary) transparent transparent transparent;
+    }
+
+    .tooltip-container:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Right Main Panel */
+    .detail-pane {
+      background: var(--bg-card);
+      padding: 2.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 960px) {
+      .detail-pane {
+        padding: 1.5rem;
+      }
+    }
+
+    .detail-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .detail-placeholder svg {
+      color: var(--border-color);
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-back-btn {
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      background: none;
+      border: 1px solid var(--border-color);
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+      font-family: inherit;
+      color: var(--fg-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-back-btn:hover {
+      background: var(--border-light);
+    }
+
+    @media (max-width: 960px) {
+      .mobile-back-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* Elevated Details Card */
+    .detail-card {
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.25rem;
+      background: linear-gradient(145deg, var(--bg-card) 0%, #fafbfc 100%);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    html[data-theme="dark"] .detail-card {
+      background: linear-gradient(145deg, #1f1f23 0%, #18181b 100%);
+    }
+
+    /* Card Background Watermark Broker Logo */
+    .detail-card-bg-logo {
+      position: absolute;
+      right: -30px;
+      bottom: -40px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.15;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 0;
+      filter: none;
+      transition: var(--transition-smooth);
+    }
+
+    html[data-theme="dark"] .detail-card-bg-logo {
+      opacity: 0.08; /* Slightly dimmer in dark mode */
+      filter: brightness(0.9);
+    }
+
+    .detail-card-header, .detail-metrics-grid, .mini-chart-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .detail-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      gap: 1.5rem;
+    }
+
+    .detail-card-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .detail-card-title h2 {
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--fg-primary);
+    }
+
+    .detail-card-title h2 span.code {
+      color: var(--accent-red);
+      background: var(--accent-red-light);
+      padding: 0.1rem 0.6rem;
+      border-radius: 8px;
+      font-size: 1.2rem;
+    }
+
+    .detail-card-title h2 span.sep {
+      color: var(--border-color);
+      font-weight: 300;
+    }
+
+    .detail-card-title p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .avg-ara-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-red-light);
+      color: var(--accent-red);
+      border: 1px solid rgba(225, 29, 72, 0.15);
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.05);
+    }
+
+    .detail-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 2rem;
+    }
+
+    .detail-metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-metric-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-metric-value {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+
+    .detail-metric-subtext {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    /* Mini Bar Chart styles */
+    .mini-chart-section {
+      margin-top: 1.75rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+    }
+
+    .mini-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .mini-chart-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .mini-chart-container {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      height: 90px;
+      gap: 0.5rem;
+      padding: 0 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .chart-bar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      height: 100%;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .chart-bar {
+      width: 32px;
+      border-radius: 6px 6px 0 0;
+      transition: height 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      min-height: 4px;
+      position: relative;
+    }
+
+    .chart-bar.positive {
+      background: linear-gradient(180deg, var(--accent-green) 0%, rgba(16, 185, 129, 0.4) 100%);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+    }
+
+    .chart-bar.negative {
+      background: linear-gradient(180deg, var(--accent-red) 0%, rgba(244, 63, 94, 0.4) 100%);
+      box-shadow: 0 2px 8px rgba(244, 63, 94, 0.15);
+    }
+
+    .chart-bar.neutral {
+      background: var(--border-color);
+    }
+
+    .chart-bar-value {
+      font-size: 0.7rem;
+      font-weight: 850;
+      margin-bottom: 0.25rem;
+    }
+
+    .chart-bar-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--fg-primary);
+      margin-top: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Premium Table Layout */
+    .stocks-table-container {
+      margin-top: 0.5rem;
+    }
+
+    .table-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      color: var(--fg-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .table-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    .s-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .s-table th {
+      background: transparent;
+      border-bottom: 2px solid var(--border-color);
+      padding: 0.85rem 0;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .s-table td {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    .s-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .s-table tr:not(.average-row) {
+      transition: var(--transition-smooth);
+    }
+
+    .s-table tr:not(.average-row):hover {
+      background-color: var(--border-light);
+    }
+
+    .symbol-col {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 800;
+      color: var(--fg-primary);
+      flex-wrap: nowrap;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .symbol-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--border-light);
+      color: var(--fg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .symbol-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      background: white;
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    .symbol-logo-fallback {
+      position: relative;
+      z-index: 1;
+    }
+
+    .symbol-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .symbol-text strong {
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .symbol-name {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: block;
+      margin-top: 0.1rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      width: 100%;
+      max-width: 220px;
+    }
+
+    .perf-cell {
+      font-weight: 800;
+      text-align: right;
+    }
+
+    /* Pill Badges */
+    .perf-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      min-width: 80px;
+      text-align: right;
+      letter-spacing: -0.01em;
+      transition: var(--transition-smooth);
+    }
+
+    .perf-badge.bg-green {
+      background-color: var(--accent-green-light);
+      color: var(--accent-green);
+    }
+
+    .perf-badge.bg-red {
+      background-color: var(--accent-red-light);
+      color: var(--accent-red);
+    }
+
+    .perf-badge.bg-ara {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(225, 29, 72, 0.2);
+    }
+
+    .perf-badge.bg-neutral {
+      background-color: var(--border-light);
+      color: var(--text-muted);
+    }
+
+    .text-green {
+      color: var(--accent-green) !important;
+    }
+
+    .text-red {
+      color: var(--accent-red) !important;
+    }
+
+    .text-amber {
+      color: var(--accent-amber) !important;
+    }
+
+    /* Average Row */
+    .average-row td {
+      border-top: 2px solid var(--fg-primary);
+      border-bottom: none;
+      padding-top: 1.5rem;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    
+    .fade-in-slide {
+      animation: fadeInSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Premium Global Footer */
+    .app-footer {
+      max-width: 1200px;
+      margin: 1.5rem auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.5rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .app-footer strong {
+      color: var(--fg-primary);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .footer-sep {
+      color: var(--border-color);
+      margin: 0 0.5rem;
+    }
+
+    /* VSCode-style terminal simulation modal */
+    .terminal-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 1.5rem;
+    }
+
+    .terminal-window {
+      width: 100%;
+      max-width: 600px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .terminal-header {
+      background: #202023;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .terminal-title {
+      color: #a1a1aa;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .terminal-body {
+      padding: 1.25rem;
+      height: 280px;
+      overflow-y: auto;
+      color: #38bdf8; /* Light blue terminal style */
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    .terminal-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .terminal-body::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 99px;
+    }
+
+    .sim-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sim-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      background: var(--accent-red-light);
+    }
+
+    /* Premium Toast Alert */
+    .toast-notification {
+      position: fixed;
+      top: -100px; /* Hidden initially */
+      right: 2rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent-green);
+      border-radius: 16px;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      box-shadow: 
+        0 20px 25px -5px rgba(15, 23, 42, 0.1), 
+        0 10px 10px -5px rgba(15, 23, 42, 0.04);
+      z-index: 100000;
+      transition: top 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease, border-color 0.4s ease;
+      opacity: 0;
+      pointer-events: none;
+      max-width: 380px;
+    }
+
+    .toast-notification.show {
+      top: 2rem;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-icon-wrapper {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-green-light);
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+      transition: background-color 0.4s ease;
+    }
+
+    .toast-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .toast-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--fg-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .toast-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Mobile Breakpoints & Spacing Tuning (< 640px) */
+    @media (max-width: 640px) {
+      .top-nav {
+        margin-bottom: 1rem;
+      }
+      .nav-brand-title {
+        font-size: 0.8rem;
+      }
+      .live-status {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+      }
+      .detail-card {
+        padding: 1.25rem;
+      }
+      .detail-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .detail-card-title h2 {
+        font-size: 1.3rem;
+      }
+      .detail-metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+        padding-top: 1.5rem;
+      }
+      .detail-metric-value {
+        font-size: 1.5rem;
+      }
+      .mini-chart-container {
+        height: 80px;
+        gap: 0.3rem;
+      }
+      .chart-bar {
+        width: 24px;
+      }
+      .chart-bar-value {
+        font-size: 0.65rem;
+      }
+      .chart-bar-label {
+        font-size: 0.65rem;
+      }
+      .s-table th, .s-table td {
+        font-size: 0.8rem;
+        padding: 0.8rem 0.2rem;
+      }
+      .symbol-col {
+        gap: 0.5rem;
+      }
+      .symbol-logo {
+        width: 28px;
+        height: 28px;
+      }
+      .symbol-text strong {
+        font-size: 0.85rem;
+      }
+      .symbol-name {
+        max-width: 110px;
+        font-size: 0.7rem;
+      }
+      .perf-badge {
+        min-width: 60px;
+        font-size: 0.72rem;
+        padding: 0.3rem 0.5rem;
+      }
+      .app-footer {
+        flex-direction: column;
+        gap: 0.75rem;
+        text-align: center;
+        margin-top: 1rem;
+      }
+      .footer-sep {
+        display: none;
+      }
+      .terminal-window {
+        max-width: 100%;
+      }
+      .terminal-body {
+        height: 220px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sleek Top Navigation -->
+  <div class="top-nav">
+    <div class="nav-brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(225, 29, 72, 0.2));">
+        <path d="M3 3v18h18"/>
+        <path d="m18.7 8-5.1 5.2-2.8-2.7L7 14.3"/>
+      </svg>
+      <span class="nav-brand-title">IDX Underwriter Monitor</span>
+    </div>
+    <div class="nav-actions">
+      <div class="live-status">
+        <div class="status-dot"></div>
+        <span>Data Real-time</span>
+      </div>
+      <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Theme">
+        <!-- Sun Icon -->
+        <svg id="theme-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <!-- Moon Icon -->
+        <svg id="theme-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <div class="list-pane">
+      <div class="list-header-container">
+        <div class="list-header">
+          <h1>Underwriter</h1>
+          <p>Daftar penjamin emisi efek saham IPO Indonesia.</p>
+        </div>
+        
+        <div class="search-container">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-underwriter" placeholder="Cari Underwriter...">
+        </div>
+      </div>
+
+      <div class="uw-list-container" id="underwriter-list">
+        {processedUnderwriters.map((uw) => (
+          <div class="uw-item" data-id={uw.name} data-search-name={uw.name.toLowerCase()}>
+            <div class="uw-item-left">
+              <div class="broker-avatar" style={getAvatarStyle(uw.code)}>
+                <img 
+                  src={`https://www.idx.co.id/StaticData/Brokers/Logo/${uw.code}.jpg`} 
+                  alt={uw.code} 
+                  class="avatar-img" 
+                  onerror="this.style.display='none';"
+                />
+                <span class="avatar-fallback">{uw.code}</span>
+              </div>
+              <div class="uw-item-info">
+                <h3>{uw.cleanName}</h3>
+                <p>{uw.total_ipos} IPO Terkawal</p>
+              </div>
+            </div>
+            <div class="uw-item-right">
+              <div class={`rate ${getWinRateColorClass(uw.winRate)}`}>{(uw.winRate * 100).toFixed(0)}%</div>
+              <div class="count">Win Rate</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Premium Pagination Controls inside Sidebar -->
+      <div class="pagination-container">
+        <button id="btn-prev" class="pag-btn" disabled>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Prev
+        </button>
+        <span id="page-indicator">Halaman 1 dari 1</span>
+        <button id="btn-next" class="pag-btn">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Pane -->
+    <div class="detail-pane" id="detail-pane">
+      <div class="detail-placeholder" id="detail-placeholder">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+        <p style="font-weight: 700; font-size: 1.1rem; color: var(--fg-primary);">Pilih Underwriter</p>
+        <p style="font-size: 0.88rem; margin-top: 0.35rem; max-width: 280px; line-height: 1.4;">Klik salah satu underwriter di panel kiri untuk memuat rekam jejak performa emisi efek secara detail.</p>
+      </div>
+
+      <!-- Detail content -->
+      <div id="detail-content" style="display: none;">
+        <button class="mobile-back-btn" id="mobile-back-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Kembali ke Daftar
+        </button>
+
+        <!-- Top Premium Card with Background Logo Watermark -->
+        <div class="detail-card">
+          <img 
+            id="det-card-bg-logo" 
+            class="detail-card-bg-logo" 
+            src="" 
+            alt="Watermark Logo" 
+            onerror="this.style.display='none';"
+          />
+          <div class="detail-card-header">
+            <div class="detail-card-title">
+              <h2>
+                <span class="code" id="det-code">LG</span>
+                <span class="sep">·</span>
+                <span id="det-name">Trimegah Sekuritas Indonesia Tbk</span>
+              </h2>
+              <p id="det-full-name">PT Trimegah Sekuritas Indonesia Tbk</p>
+            </div>
+            <div class="avg-ara-badge tooltip-container">
+              <span id="det-ara-rate">Rasio ARA: 95%</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent-red); margin-left: 0.15rem;">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+              </svg>
+              <span class="tooltip-text">Rasio saham IPO yang berhasil menyentuh ARA (Auto Reject Atas) pada hari pertama penutupan perdagangan.</span>
+            </div>
+          </div>
+
+          <div class="detail-metrics-grid">
+            <div class="detail-metric-item">
+              <span class="detail-metric-label tooltip-container">
+                Total IPOs
+                <span class="tooltip-icon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </span>
+                <span class="tooltip-text">Jumlah penawaran umum perdana saham (IPO) yang dikawal oleh underwriter ini.</span>
+              </span>
+              <span class="detail-metric-value" id="det-total-ipos">22</span>
+              <span class="detail-metric-subtext" id="det-funds">Rp 71.13 T</span>
+            </div>
+            <div class="detail-metric-item">
+              <span class="detail-metric-label tooltip-container">
+                Win Rate 1D
+                <span class="tooltip-icon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </span>
+                <span class="tooltip-text">Persentase saham IPO yang ditutup dengan return positif (di zona hijau) pada hari pertama perdagangan.</span>
+              </span>
+              <span class="detail-metric-value text-green" id="det-win-rate">95%</span>
+              <span class="detail-metric-subtext" id="det-win-fraction">21 dari 22</span>
+            </div>
+            <div class="detail-metric-item">
+              <span class="detail-metric-label tooltip-container">
+                Avg Gain
+                <span class="tooltip-icon">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </span>
+                <span class="tooltip-text">Rata-rata persentase pergerakan harga saham pada penutupan hari pertama perdagangan.</span>
+              </span>
+              <span class="detail-metric-value text-green" id="det-avg-gain">+24.81%</span>
+              <span class="detail-metric-subtext">Hari Pertama</span>
+            </div>
+          </div>
+
+          <!-- Premium Mini Chart Section (Visualizing last 5 IPO gains) -->
+          <div class="mini-chart-section">
+            <div class="mini-chart-header">
+              <h4 class="mini-chart-title">Tren Performa 5 IPO Terakhir (Hari 1)</h4>
+            </div>
+            <div class="mini-chart-container" id="det-mini-chart">
+              <!-- Dynamically populated bars -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="stocks-table-container">
+          <h3 class="table-title">Daftar IPO Saham</h3>
+          <table class="s-table" style="table-layout: fixed; width: 100%;">
+            <thead>
+              <tr>
+                <th style="text-align: left; width: 52%;">Symbol</th>
+                <th style="text-align: right; width: 16%;">
+                  <span class="tooltip-container">
+                    1D
+                    <span class="tooltip-text">Performa harga saham pada penutupan hari pertama perdagangan (Day 1).</span>
+                  </span>
+                </th>
+                <th style="text-align: right; width: 16%;">
+                  <span class="tooltip-container">
+                    1W
+                    <span class="tooltip-text">Performa harga saham pada akhir minggu pertama penutupan perdagangan (Week 1).</span>
+                  </span>
+                </th>
+                <th style="text-align: right; width: 16%;">
+                  <span class="tooltip-container">
+                    1M
+                    <span class="tooltip-text">Performa harga saham pada akhir bulan pertama penutupan perdagangan (Month 1).</span>
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="det-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+            <tfoot>
+              <tr class="average-row" id="det-average-row">
+                <!-- Dynamically populated -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Premium Global Footer featuring Owner Watermark & Sync Simulation Trigger -->
+  <footer class="app-footer">
+    <span>Platform engineered by <a href="https://github.com/ardhanfah" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none; transition: var(--transition-smooth);" onmouseover="this.style.color='var(--accent-red)'; this.style.textDecoration='underline';" onmouseout="this.style.color='inherit'; this.style.textDecoration='none';"><strong>ardhanfah</strong></a></span>
+    <button class="sim-btn" id="btn-sync-sim" aria-label="Trigger Sync Simulation">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+      </svg>
+      Simulasi Sync
+    </button>
+    <span>IDX IPO Analytics Engine v1.2</span>
+  </footer>
+
+  <!-- VSCode Terminal Simulation Modal -->
+  <div class="terminal-modal" id="terminal-modal">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+        <div class="terminal-title">bash - scrape_and_parse.py</div>
+        <div style="width: 32px;"></div> <!-- Spacer -->
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <!-- Lines appended dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Toast Alert -->
+  <div class="toast-notification" id="toast-alert">
+    <div class="toast-icon-wrapper">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <div class="toast-content">
+      <span class="toast-title">Sync Berhasil</span>
+      <span class="toast-desc">Dashboard berhasil disinkronkan secara realtime dengan data IDX terbaru!</span>
+    </div>
+  </div>
+
+  <script define:vars={{ data, processedUnderwriters }}>
+    // We wrap everything in a DOMContentLoaded listener to guarantee DOM elements are parsed before execution!
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('search-underwriter');
+      const uwItems = document.querySelectorAll('.uw-item');
+      const detailPlaceholder = document.getElementById('detail-placeholder');
+      const detailContent = document.getElementById('detail-content');
+      const detailPane = document.getElementById('detail-pane');
+      
+      // Pagination & Search States
+      let currentPage = 1;
+      const itemsPerPage = 10;
+      const uwItemsArr = Array.from(uwItems);
+
+      function updateList() {
+        const q = searchInput.value.toLowerCase().trim();
+        
+        // 1. Filter items based on search query
+        const matches = uwItemsArr.filter(item => {
+          const searchName = item.getAttribute('data-search-name') || '';
+          const id = item.getAttribute('data-id').toLowerCase();
+          return searchName.includes(q) || id.includes(q);
+        });
+
+        // 2. Hide all items first
+        uwItemsArr.forEach(item => {
+          item.style.display = 'none';
+        });
+
+        // 3. Paginate the matches
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        const paginatedMatches = matches.slice(startIndex, endIndex);
+
+        // 4. Show only the paginated matches
+        paginatedMatches.forEach(item => {
+          item.style.display = 'flex';
+        });
+
+        // 5. Update pagination UI controls
+        const totalPages = Math.ceil(matches.length / itemsPerPage) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+        
+        const pageIndicator = document.getElementById('page-indicator');
+        if (pageIndicator) pageIndicator.textContent = `Halaman ${currentPage} dari ${totalPages}`;
+        
+        const btnPrev = document.getElementById('btn-prev');
+        if (btnPrev) btnPrev.disabled = (currentPage === 1);
+        
+        const btnNext = document.getElementById('btn-next');
+        if (btnNext) btnNext.disabled = (currentPage === totalPages);
+      }
+
+      // Connect search
+      searchInput.addEventListener('input', () => {
+        currentPage = 1; // Reset to page 1 on new search
+        updateList();
+      });
+
+      // Pagination Click Events
+      const btnPrev = document.getElementById('btn-prev');
+      if (btnPrev) {
+        btnPrev.addEventListener('click', () => {
+          if (currentPage > 1) {
+            currentPage--;
+            updateList();
+          }
+        });
+      }
+
+      const btnNext = document.getElementById('btn-next');
+      if (btnNext) {
+        btnNext.addEventListener('click', () => {
+          const q = searchInput.value.toLowerCase().trim();
+          const matchesCount = uwItemsArr.filter(item => {
+            const searchName = item.getAttribute('data-search-name') || '';
+            const id = item.getAttribute('data-id').toLowerCase();
+            return searchName.includes(q) || id.includes(q);
+          }).length;
+          
+          const totalPages = Math.ceil(matchesCount / itemsPerPage) || 1;
+          if (currentPage < totalPages) {
+            currentPage++;
+            updateList();
+          }
+        });
+      }
+
+      // Handle clicks
+      uwItemsArr.forEach(item => {
+        item.addEventListener('click', () => {
+          uwItemsArr.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+
+          const uwId = item.getAttribute('data-id');
+          const uw = processedUnderwriters.find(u => u.name === uwId);
+          if (uw) {
+            showUnderwriterDetails(uw);
+          }
+        });
+      });
+
+      // Initialize list display
+      updateList();
+
+      function showUnderwriterDetails(uw) {
+        // Add smooth transition slide-in class
+        detailContent.classList.remove('fade-in-slide');
+        void detailContent.offsetWidth; // Trigger reflow to restart animation
+        
+        detailPlaceholder.style.display = 'none';
+        detailContent.style.display = 'block';
+        detailContent.classList.add('fade-in-slide');
+        detailPane.classList.add('mobile-open');
+
+        document.getElementById('det-code').textContent = uw.code;
+        document.getElementById('det-name').textContent = uw.cleanName;
+        document.getElementById('det-full-name').textContent = uw.name;
+        
+        // Update Watermark Background Logo
+        const bgLogoImg = document.getElementById('det-card-bg-logo');
+        bgLogoImg.src = `https://www.idx.co.id/StaticData/Brokers/Logo/${uw.code}.jpg`;
+        bgLogoImg.style.display = 'block'; // Reset display state
+        
+        // Update ARA Rasio text & Inject Crisp SVG Flame
+        const badgeContainer = document.querySelector('.avg-ara-badge');
+        badgeContainer.innerHTML = `
+          <span id="det-ara-rate">Rasio ARA 1D: ${(uw.ara_rate * 100).toFixed(0)}%</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent-red); margin-left: 0.15rem;">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+        `;
+        
+        document.getElementById('det-total-ipos').textContent = uw.total_ipos;
+        document.getElementById('det-funds').textContent = uw.totalRaised;
+        
+        const winRatePct = (uw.winRate * 100).toFixed(0);
+        const winRateEl = document.getElementById('det-win-rate');
+        winRateEl.textContent = `${winRatePct}%`;
+        
+        winRateEl.className = 'detail-metric-value';
+        if (uw.winRate >= 0.8) winRateEl.classList.add('text-green');
+        else if (uw.winRate >= 0.5) winRateEl.classList.add('text-amber');
+        else winRateEl.classList.add('text-red');
+
+        document.getElementById('det-win-fraction').textContent = `${uw.winCount} dari ${uw.total_ipos}`;
+        
+        const formatPctVal = (val) => {
+          if (val === null || val === undefined) return '-';
+          const pct = val * 100;
+          return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        };
+
+        const avgGainEl = document.getElementById('det-avg-gain');
+        avgGainEl.textContent = formatPctVal(uw.avg_1d);
+        avgGainEl.className = 'detail-metric-value';
+        if (uw.avg_1d > 0) avgGainEl.classList.add('text-green');
+        else if (uw.avg_1d < 0) avgGainEl.classList.add('text-red');
+
+        // Render Dynamic Mini Bar Chart (5 Last IPOs)
+        const miniChart = document.getElementById('det-mini-chart');
+        miniChart.innerHTML = '';
+        const recentStocks = uw.stocks.slice(0, 5); // Take last 5 stocks
+        
+        recentStocks.forEach(stock => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'chart-bar-wrapper';
+          
+          const rawReturn = stock.d1 || 0;
+          const displayReturn = (rawReturn * 100).toFixed(1) + '%';
+          
+          // Calculate visual height (max 65px for aesthetic spacing)
+          // Scale it: if it is ARA (e.g. 0.35 return), height is near max.
+          const maxScaleVal = 0.35; 
+          const visualHeight = Math.max(8, Math.min(65, (Math.abs(rawReturn) / maxScaleVal) * 65));
+          
+          let barClass = 'neutral';
+          if (stock.is_ara) barClass = 'positive'; // ARA glows positive green
+          else if (rawReturn > 0) barClass = 'positive';
+          else if (rawReturn < 0) barClass = 'negative';
+          
+          wrapper.innerHTML = `
+            <span class="chart-bar-value ${rawReturn > 0 ? 'text-green' : rawReturn < 0 ? 'text-red' : ''}">${displayReturn}</span>
+            <div class="chart-bar ${barClass}" style="height: ${visualHeight}px;" title="${stock.ticker} - Return 1D: ${displayReturn}"></div>
+            <span class="chart-bar-label">${stock.ticker}</span>
+          `;
+          miniChart.appendChild(wrapper);
+        });
+
+        // Populate stocks table
+        const tbody = document.getElementById('det-table-body');
+        tbody.innerHTML = '';
+
+        uw.stocks.forEach(stock => {
+          const tr = document.createElement('tr');
+          const logoLetter = stock.ticker.substring(0, 1);
+          
+          const fullIpo = data.ipos.find(i => i.ticker === stock.ticker);
+          const w1Val = fullIpo ? fullIpo.w1 : null;
+          const m1Val = fullIpo ? fullIpo.m1 : null;
+          
+          const getCellHTML = (val, isAra = false) => {
+            if (isAra) return `<span class="perf-badge bg-ara"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:3px; margin-top:-2px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>ARA</span>`;
+            if (val === null || val === undefined) return `<span class="perf-badge bg-neutral">-</span>`;
+            const formatted = formatPctVal(val);
+            if (val > 0) return `<span class="perf-badge bg-green">${formatted}</span>`;
+            if (val < 0) return `<span class="perf-badge bg-red">${formatted}</span>`;
+            return `<span class="perf-badge bg-neutral">${formatted}</span>`;
+          };
+
+          tr.innerHTML = `
+            <td>
+              <div class="symbol-col">
+                <div class="symbol-logo">
+                  <img 
+                    src="https://assets.stockbit.com/logos/companies/${stock.ticker}.png" 
+                    alt="${stock.ticker}" 
+                    class="symbol-logo-img" 
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                  />
+                  <span class="symbol-logo-fallback" style="display: none;">${logoLetter}</span>
+                </div>
+                <div class="symbol-text">
+                  <strong>${stock.ticker}</strong>
+                  <span class="symbol-name">${stock.name}</span>
+                </div>
+              </div>
+            </td>
+            <td class="perf-cell">${getCellHTML(stock.d1, stock.is_ara)}</td>
+            <td class="perf-cell">${getCellHTML(w1Val)}</td>
+            <td class="perf-cell">${getCellHTML(m1Val)}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        // Populate average row
+        const avgRow = document.getElementById('det-average-row');
+        const getAvgHTML = (val) => {
+          if (val === null || val === undefined) return '-';
+          const formatted = formatPctVal(val);
+          if (val > 0) return `<span class="perf-badge bg-green">${formatted}</span>`;
+          if (val < 0) return `<span class="perf-badge bg-red">${formatted}</span>`;
+          return `<span class="perf-badge bg-neutral">${formatted}</span>`;
+        };
+        
+        avgRow.innerHTML = `
+          <td style="font-weight: 800; padding: 1.25rem 0;">Rata-rata</td>
+          <td style="text-align: right; padding: 1.25rem 0;">${getAvgHTML(uw.avg_1d)}</td>
+          <td style="text-align: right; padding: 1.25rem 0;">${getAvgHTML(uw.avg_1w)}</td>
+          <td style="text-align: right; padding: 1.25rem 0;">${getAvgHTML(uw.avg_1m)}</td>
+        `;
+      }
+
+      // --- Dark Theme Toggle Logic ---
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeSun = document.getElementById('theme-sun');
+      const themeMoon = document.getElementById('theme-moon');
+
+      // Check for saved theme preference, default to light
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcons(savedTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcons(newTheme);
+      });
+
+      function updateThemeIcons(theme) {
+        if (theme === 'dark') {
+          themeSun.style.display = 'block';
+          themeMoon.style.display = 'none';
+        } else {
+          themeSun.style.display = 'none';
+          themeMoon.style.display = 'block';
+        }
+      }
+
+      // --- Terminal Sync Simulation Logic ---
+      const btnSyncSim = document.getElementById('btn-sync-sim');
+      const terminalModal = document.getElementById('terminal-modal');
+      const terminalBody = document.getElementById('terminal-body');
+
+      const logLines = [
+        "$ python scrape_and_parse.py",
+        "[INFO] Menginisialisasi modul Parser IDX IPO Engine...",
+        "[INFO] Menghubungi server Bursa Efek Indonesia (IDX)...",
+        "[INFO] Koneksi sukses! Mengunduh daftar emisi efek terbaru...",
+        "[INFO] Ditemukan 114 IPO terdaftar di database.",
+        "[INFO] Mengambil data historis Hari Pertama (Day 1) penutupan...",
+        "[INFO] Mengambil histori penutupan mingguan (W1) & bulanan (M1)...",
+        "[PARSER] Menganalisis total dana dihimpun di pasar modal...",
+        "[PARSER] Menyusun rekam jejak underwriting KGI Sekuritas (HD)...",
+        "[PARSER] Menyusun rekam jejak underwriting Indo Premier (PD)...",
+        "[PARSER] Menyusun rekam jejak underwriting Mandiri Sekuritas (CC)...",
+        "[SUCCESS] Rekam jejak performa emisi selesai dianalisis.",
+        "[SUCCESS] 28 Underwriter Indonesia diperbarui dengan histori ARA terbaru.",
+        "[SYNC] Menuliskan ulang dataset public/data.json...",
+        "[SYNC] Sinkronisasi dashboard selesai secara realtime!",
+        "[REFRESH] Memuat ulang komponen grafik..."
+      ];
+
+      btnSyncSim.addEventListener('click', () => {
+        terminalBody.innerHTML = '';
+        terminalModal.style.display = 'flex';
+        let lineIdx = 0;
+
+        function printLogLine() {
+          if (lineIdx < logLines.length) {
+            const p = document.createElement('p');
+            p.textContent = logLines[lineIdx];
+            
+            // Stylize warnings or success messages in terminal
+            if (logLines[lineIdx].includes('[SUCCESS]')) {
+              p.style.color = '#10b981'; // Green
+            } else if (logLines[lineIdx].includes('[INFO]')) {
+              p.style.color = '#a1a1aa'; // Gray
+            } else if (logLines[lineIdx].includes('[REFRESH]')) {
+              p.style.color = '#f59e0b'; // Amber
+            } else if (logLines[lineIdx].includes('$')) {
+              p.style.color = '#ffffff'; // White prompt
+            }
+            
+            terminalBody.appendChild(p);
+            terminalBody.scrollTop = terminalBody.scrollHeight; // Auto scroll
+            lineIdx++;
+            setTimeout(printLogLine, 250); // Delay per line
+          } else {
+            // Close modal after log finishes with delay
+            setTimeout(() => {
+              terminalModal.style.display = 'none';
+              
+              // Trigger the premium toast alert
+              const toast = document.getElementById('toast-alert');
+              if (toast) {
+                toast.classList.add('show');
+                
+                // Automatically hide after 4.5 seconds
+                setTimeout(() => {
+                  toast.classList.remove('show');
+                }, 4500);
+              }
+            }, 1200);
+          }
+        }
+
+        printLogLine();
+      });
+
+      document.getElementById('mobile-back-btn').addEventListener('click', () => {
+        detailPane.classList.remove('mobile-open');
+      });
+    });
+  </script>
+</body>
+</html>

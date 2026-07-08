@@ -1,0 +1,5326 @@
+{
+  "last_updated": "2026-07-08T08:36:54Z",
+  "total_ipos": 146,
+  "ipos": [
+    {
+      "no": "1",
+      "ticker": "BEER",
+      "name": "PT Jobubu Jarum Minahasa Tbk",
+      "date": "6 Jan 2023",
+      "price": 220,
+      "raised_fund": "176.000",
+      "d1": 0.17,
+      "w1": 0.25,
+      "m1": 0.66,
+      "m6": 0.54,
+      "y1": 0.3,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "2",
+      "ticker": "SOUL",
+      "name": "PT Mitra Tirta Buwana Tbk",
+      "date": "6 Jan 2023",
+      "price": 110,
+      "raised_fund": "29.700",
+      "d1": -0.1,
+      "w1": -0.36,
+      "m1": -0.59,
+      "m6": -0.78,
+      "y1": -0.8,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia",
+        "PT Wanteg Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "3",
+      "ticker": "ELIT",
+      "name": "PT Data Sinergitama Jaya Tbk",
+      "date": "6 Jan 2023",
+      "price": 120,
+      "raised_fund": "60.000",
+      "d1": -0.07,
+      "w1": 0.41,
+      "m1": 0.13,
+      "m6": 0.1,
+      "y1": -0.24,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "4",
+      "ticker": "CBPE",
+      "name": "PT Citra Buana Prasida Tbk",
+      "date": "6 Jan 2023",
+      "price": 150,
+      "raised_fund": "40.688",
+      "d1": -0.01,
+      "w1": 0.19,
+      "m1": -0.01,
+      "m6": -0.11,
+      "y1": -0.14,
+      "underwriters": [
+        "PT Panin Sekuritas Tbk"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "5",
+      "ticker": "SUNI",
+      "name": "PT Sunindo Pratama Tbk",
+      "date": "9 Jan 2023",
+      "price": 300,
+      "raised_fund": "180.000",
+      "d1": 0.0,
+      "w1": 0.01,
+      "m1": -0.01,
+      "m6": -0.07,
+      "y1": 0.23,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "6",
+      "ticker": "CBRE",
+      "name": "PT Cakra Buana Resources Energi Tbk",
+      "date": "9 Jan 2023",
+      "price": 108,
+      "raised_fund": "79.704",
+      "d1": 0.34,
+      "w1": 0.47,
+      "m1": -0.17,
+      "m6": -0.54,
+      "y1": -0.54,
+      "underwriters": [
+        "PT RHB Sekuritas Indonesia",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "7",
+      "ticker": "WINE",
+      "name": "PT Hatten Bali Tbk",
+      "date": "10 Jan 2023",
+      "price": 129,
+      "raised_fund": "87.462",
+      "d1": 0.35,
+      "w1": 1.34,
+      "m1": 1.85,
+      "m6": 3.57,
+      "y1": 2.13,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "8",
+      "ticker": "BMBL",
+      "name": "PT Lavender Bina Cendikia Tbk",
+      "date": "11 Jan 2023",
+      "price": 188,
+      "raised_fund": "52.640",
+      "d1": -0.1,
+      "w1": -0.4,
+      "m1": -0.65,
+      "m6": -0.7,
+      "y1": -0.88,
+      "underwriters": [
+        "PT Mirae Asset Sekuritas Indonesia",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "9",
+      "ticker": "PEVE",
+      "name": "PT Penta Valent Tbk",
+      "date": "24 Jan 2023",
+      "price": 149,
+      "raised_fund": "52.616",
+      "d1": 0.34,
+      "w1": 0.48,
+      "m1": 0.32,
+      "m6": 0.16,
+      "y1": 0.17,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "10",
+      "ticker": "LAJU",
+      "name": "PT Jasa Berdikari Logistics Tbk",
+      "date": "27 Jan 2023",
+      "price": 100,
+      "raised_fund": "70.000",
+      "d1": 0.35,
+      "w1": 0.41,
+      "m1": 1.44,
+      "m6": -0.36,
+      "y1": -0.45,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "11",
+      "ticker": "FWCT",
+      "name": "PT Wijaya Cahaya Timber Tbk",
+      "date": "1 Feb 2023",
+      "price": 118,
+      "raised_fund": "44.250",
+      "d1": 0.35,
+      "w1": 0.02,
+      "m1": -0.07,
+      "m6": -0.56,
+      "y1": -0.4,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "12",
+      "ticker": "NAYZ",
+      "name": "PT Hassana Boga Sejahtera Tbk",
+      "date": "6 Feb 2023",
+      "price": 100,
+      "raised_fund": "51.000",
+      "d1": -0.1,
+      "w1": -0.28,
+      "m1": -0.03,
+      "m6": -0.74,
+      "y1": -0.83,
+      "underwriters": [
+        "PT Surya Fajar Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "13",
+      "ticker": "IRSX",
+      "name": "PT Aviana Sinar Abadi Tbk",
+      "date": "7 Feb 2023",
+      "price": 101,
+      "raised_fund": "101.000",
+      "d1": 0.02,
+      "w1": -0.07,
+      "m1": -0.09,
+      "m6": 0.04,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "14",
+      "ticker": "VAST",
+      "name": "PT Vastland Indonesia Tbk",
+      "date": "8 Feb 2023",
+      "price": 108,
+      "raised_fund": "70.200",
+      "d1": -0.06,
+      "w1": 0.0,
+      "m1": -0.08,
+      "m6": -0.36,
+      "y1": -0.41,
+      "underwriters": [
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "15",
+      "ticker": "HALO",
+      "name": "PT Haloni Jane Tbk",
+      "date": "8 Feb 2023",
+      "price": 100,
+      "raised_fund": "113.000",
+      "d1": 0.17,
+      "w1": 0.19,
+      "m1": 0.17,
+      "m6": -0.2,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Danatama Makmur Sekuritas",
+        "PT KB Valbury Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "16",
+      "ticker": "PACK",
+      "name": "PT Solusi Kemasan Digital Tbk",
+      "date": "8 Feb 2023",
+      "price": 162,
+      "raised_fund": "49.896",
+      "d1": -0.1,
+      "w1": -0.37,
+      "m1": -0.33,
+      "m6": 0.04,
+      "y1": -0.75,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "17",
+      "ticker": "CHIP",
+      "name": "PT Pelita Teknologi Global Tbk",
+      "date": "8 Feb 2023",
+      "price": 160,
+      "raised_fund": "32.000",
+      "d1": 0.1,
+      "w1": 0.44,
+      "m1": 3.22,
+      "m6": 8.88,
+      "y1": 13.06,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "18",
+      "ticker": "KING",
+      "name": "PT Hoffmen Cleanindo Tbk",
+      "date": "16 Feb 2023",
+      "price": 130,
+      "raised_fund": "67.600",
+      "d1": -0.1,
+      "w1": -0.12,
+      "m1": 0.32,
+      "m6": 0.04,
+      "y1": 0.35,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "19",
+      "ticker": "PGEO",
+      "name": "PT Pertamina Geothermal Energy Tbk",
+      "date": "24 Feb 2023",
+      "price": 875,
+      "raised_fund": "9.056.250",
+      "d1": 0.0,
+      "w1": -0.01,
+      "m1": -0.09,
+      "m6": 0.19,
+      "y1": 0.4,
+      "underwriters": [
+        "PT CLSA Sekuritas Indonesia",
+        "PT Credit Suisse Sekuritas Indonesia",
+        "PT Mandiri Sekuritas",
+        "PT HSBC Sekuritas Indonesia",
+        "PT Bahana Sekuritas",
+        "PT Danasakti Sekuritas Indonesia",
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "20",
+      "ticker": "FUTR",
+      "name": "PT Lini Imaji Kreasi Ekosistem Tbk",
+      "date": "27 Feb 2023",
+      "price": 100,
+      "raised_fund": "127.800",
+      "d1": 0.0,
+      "w1": 0.42,
+      "m1": 0.21,
+      "m6": -0.5,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Indo Capital Sekuritas",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "21",
+      "ticker": "HILL",
+      "name": "PT Hillcon Tbk",
+      "date": "1 Mar 2023",
+      "price": 1250,
+      "raised_fund": "552.875",
+      "d1": 0.06,
+      "w1": 0.26,
+      "m1": 0.62,
+      "m6": 1.32,
+      "y1": 0.93,
+      "underwriters": [
+        "PT Mirae Asset Sekuritas Indonesia",
+        "PT Sucor Sekuritas",
+        "PT Macquarie Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "22",
+      "ticker": "BDKR",
+      "name": "PT Berdikari Pondasi Perkasa Tbk",
+      "date": "3 Mar 2023",
+      "price": 200,
+      "raised_fund": "141.220",
+      "d1": 0.15,
+      "w1": 0.29,
+      "m1": 0.28,
+      "m6": 1.53,
+      "y1": 1.6,
+      "underwriters": [
+        "PT Semesta Indovest Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "23",
+      "ticker": "PTMP",
+      "name": "PT Mitra Pack Tbk",
+      "date": "6 Mar 2023",
+      "price": 120,
+      "raised_fund": "96.000",
+      "d1": 0.19,
+      "w1": 0.13,
+      "m1": 0.77,
+      "m6": 0.14,
+      "y1": 1.45,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "24",
+      "ticker": "CUAN",
+      "name": "PT Petrindo Jaya Kreasi Tbk",
+      "date": "8 Mar 2023",
+      "price": 220,
+      "raised_fund": "371.800",
+      "d1": 0.25,
+      "w1": 2.0,
+      "m1": 3.09,
+      "m6": 9.91,
+      "y1": 30.14,
+      "underwriters": [
+        "PT Henan Putihrai Sekuritas",
+        "PT BRI Danareksa Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "25",
+      "ticker": "SAGE",
+      "name": "PT Saptausaha Gemilangindah Tbk",
+      "date": "8 Mar 2023",
+      "price": 100,
+      "raised_fund": "161.000",
+      "d1": 0.35,
+      "w1": 0.4,
+      "m1": 2.72,
+      "m6": -0.5,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Danatama Makmur Sekuritas",
+        "PT Aartha Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "26",
+      "ticker": "TRON",
+      "name": "PT Teknologi Karya Digital Nusa Tbk",
+      "date": "8 Mar 2023",
+      "price": 180,
+      "raised_fund": "135.000",
+      "d1": 0.31,
+      "w1": 0.5,
+      "m1": 0.53,
+      "m6": 0.64,
+      "y1": 0.42,
+      "underwriters": [
+        "PT Surya Fajar Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "27",
+      "ticker": "NSSS",
+      "name": "PT Nusantara Sawit Sejahtera Tbk",
+      "date": "10 Mar 2023",
+      "price": 127,
+      "raised_fund": "453.166",
+      "d1": 0.06,
+      "w1": 0.03,
+      "m1": 0.14,
+      "m6": 0.52,
+      "y1": 0.38,
+      "underwriters": [
+        "PT Samuel Sekuritas Indonesia",
+        "PT BRI Danareksa Sekuritas",
+        "PT Sucor Sekuritas",
+        "PT Mirae Asset Sekuritas Indonesia",
+        "PT Yulie Sekuritas Indonesia Tbk",
+        "PT Phillip Sekuritas Indonesia",
+        "PT Danasakti Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "28",
+      "ticker": "GTRA",
+      "name": "PT Grahaprima Suksesmandiri Tbk",
+      "date": "30 Mar 2023",
+      "price": 150,
+      "raised_fund": "56.831",
+      "d1": 0.35,
+      "w1": 0.85,
+      "m1": 0.77,
+      "m6": 0.39,
+      "y1": 0.09,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "29",
+      "ticker": "HAJJ",
+      "name": "PT Arsy Buana Travelindo Tbk",
+      "date": "5 Apr 2023",
+      "price": 140,
+      "raised_fund": "96.194",
+      "d1": 0.1,
+      "w1": 0.25,
+      "m1": 2.11,
+      "m6": 0.09,
+      "y1": -0.07,
+      "underwriters": [
+        "PT Surya Fajar Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "30",
+      "ticker": "PIPA",
+      "name": "PT Multi Makmur Lemindo Tbk",
+      "date": "10 Apr 2023",
+      "price": 105,
+      "raised_fund": "97.125",
+      "d1": 0.34,
+      "w1": 0.6,
+      "m1": 0.01,
+      "m6": -0.52,
+      "y1": -0.52,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "31",
+      "ticker": "NCKL",
+      "name": "PT Trimegah Bangun Persada Tbk",
+      "date": "12 Apr 2023",
+      "price": 1250,
+      "raised_fund": "9.997.000",
+      "d1": 0.04,
+      "w1": 0.16,
+      "m1": -0.1,
+      "m6": -0.21,
+      "y1": -0.28,
+      "underwriters": [
+        "PT BNP Paribas Securities Indonesia",
+        "PT Citigroup Sekuritas Indonesia",
+        "PT Credit Suisse Sekuritas Indonesia",
+        "PT Mandiri Sekuritas",
+        "PT DBS Vickers Sekuritas Indonesia",
+        "PT OCBC Sekuritas Indonesia",
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "32",
+      "ticker": "AWAN",
+      "name": "PT Era Digital Media Tbk",
+      "date": "18 Apr 2023",
+      "price": 100,
+      "raised_fund": "75.000",
+      "d1": 0.35,
+      "w1": 2.12,
+      "m1": 1.52,
+      "m6": 1.34,
+      "y1": 2.18,
+      "underwriters": [
+        "PT Samuel Sekuritas Indonesia",
+        "PT Sucor Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "33",
+      "ticker": "MENN",
+      "name": "PT Menn Teknologi Indonesia Tbk",
+      "date": "18 Apr 2023",
+      "price": 78,
+      "raised_fund": "33.556",
+      "d1": -0.09,
+      "w1": -0.31,
+      "m1": -0.45,
+      "m6": 0.42,
+      "y1": -0.87,
+      "underwriters": [
+        "PT Indo Capital Sekuritas",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "34",
+      "ticker": "MBMA",
+      "name": "PT Merdeka Battery Materials Tbk",
+      "date": "18 Apr 2023",
+      "price": 795,
+      "raised_fund": "9.182.250",
+      "d1": 0.11,
+      "w1": 0.01,
+      "m1": -0.01,
+      "m6": -0.1,
+      "y1": -0.32,
+      "underwriters": [
+        "PT Indo Premier Sekuritas",
+        "PT Trimegah Sekuritas Indonesia Tbk",
+        "PT UBS Sekuritas Indonesia",
+        "PT Macquarie Sekuritas Indonesia",
+        "PT Sucor Sekuritas",
+        "PT Aldiracita Sekuritas Indonesia",
+        "PT Ciptadana Sekuritas Asia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "35",
+      "ticker": "TYRE",
+      "name": "PT King Tire Indonesia Tbk",
+      "date": "8 May 2023",
+      "price": 138,
+      "raised_fund": "96.600",
+      "d1": 0.35,
+      "w1": 0.02,
+      "m1": -0.11,
+      "m6": -0.12,
+      "y1": -0.01,
+      "underwriters": [
+        "PT Victoria Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "36",
+      "ticker": "DOOH",
+      "name": "PT Era Media Sejahtera Tbk",
+      "date": "8 May 2023",
+      "price": 100,
+      "raised_fund": "154.750",
+      "d1": 0.05,
+      "w1": -0.01,
+      "m1": -0.48,
+      "m6": 0.6,
+      "y1": -0.45,
+      "underwriters": [
+        "PT Indo Capital Sekuritas",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "37",
+      "ticker": "JATI",
+      "name": "PT Informasi Teknologi Indonesia Tbk",
+      "date": "8 May 2023",
+      "price": 100,
+      "raised_fund": "65.250",
+      "d1": 0.35,
+      "w1": 1.14,
+      "m1": 0.45,
+      "m6": -0.28,
+      "y1": -0.5,
+      "underwriters": [
+        "PT KGI Sekuritas Indonesia",
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "38",
+      "ticker": "RAAM",
+      "name": "PT Tripar Multivision Plus Tbk",
+      "date": "8 May 2023",
+      "price": 234,
+      "raised_fund": "217.433",
+      "d1": 0.25,
+      "w1": 2.01,
+      "m1": 2.25,
+      "m6": 1.05,
+      "y1": 1.22,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas",
+        "PT Sucor Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "39",
+      "ticker": "MPXL",
+      "name": "PT MPX Logistics International Tbk",
+      "date": "9 May 2023",
+      "price": 108,
+      "raised_fund": "43.200",
+      "d1": 0.34,
+      "w1": 0.14,
+      "m1": 0.15,
+      "m6": 0.59,
+      "y1": 0.36,
+      "underwriters": [
+        "PT Panin Sekuritas Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "40",
+      "ticker": "SMIL",
+      "name": "PT Sarana Mitra Luas Tbk",
+      "date": "12 May 2023",
+      "price": 100,
+      "raised_fund": "175.000",
+      "d1": 0.35,
+      "w1": 0.48,
+      "m1": 0.43,
+      "m6": 0.26,
+      "y1": 0.41,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT KB Valbury Sekuritas",
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "41",
+      "ticker": "MAXI",
+      "name": "PT Maxindo Karya Anugerah Tbk",
+      "date": "12 Jun 2023",
+      "price": 100,
+      "raised_fund": "100.000",
+      "d1": -0.15,
+      "w1": -0.42,
+      "m1": -0.39,
+      "m6": -0.5,
+      "y1": -0.51,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "42",
+      "ticker": "KLAS",
+      "name": "PT Pelayaran Kurnia Lautan Semesta Tbk",
+      "date": "12 Jun 2023",
+      "price": 146,
+      "raised_fund": "78.840",
+      "d1": 0.35,
+      "w1": -0.09,
+      "m1": -0.29,
+      "m6": -0.39,
+      "y1": -0.17,
+      "underwriters": [
+        "PT Panin Sekuritas Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "43",
+      "ticker": "VKTR",
+      "name": "PT VKTR Teknologi Mobilitas Tbk",
+      "date": "19 Jun 2023",
+      "price": 100,
+      "raised_fund": "875.000",
+      "d1": 0.11,
+      "w1": 0.15,
+      "m1": 0.3,
+      "m6": 0.15,
+      "y1": 0.0,
+      "underwriters": [
+        "PT Samuel Sekuritas Indonesia",
+        "PT Ciptadana Sekuritas Asia",
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "44",
+      "ticker": "RELF",
+      "name": "PT Graha Mitra Asia Tbk",
+      "date": "22 Jun 2023",
+      "price": 90,
+      "raised_fund": "108.000",
+      "d1": 0.1,
+      "w1": 0.57,
+      "m1": 0.53,
+      "m6": -0.71,
+      "y1": -0.83,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "45",
+      "ticker": "AMMN",
+      "name": "PT Amman Mineral Internasional Tbk",
+      "date": "7 Jul 2023",
+      "price": 1695,
+      "raised_fund": "10.726.314",
+      "d1": 0.04,
+      "w1": 0.04,
+      "m1": 0.69,
+      "m6": 2.82,
+      "y1": 5.81,
+      "underwriters": [
+        "PT BNI Sekuritas",
+        "PT Mandiri Sekuritas",
+        "PT CLSA Sekuritas Indonesia",
+        "PT DBS Vickers Sekuritas Indonesia",
+        "PT BRI Danareksa Sekuritas",
+        "PT Maybank Sekuritas Indonesia",
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "46",
+      "ticker": "CRSN",
+      "name": "PT Carsurin Tbk",
+      "date": "10 Jul 2023",
+      "price": 125,
+      "raised_fund": "75.000",
+      "d1": 0.14,
+      "w1": -0.1,
+      "m1": -0.07,
+      "m6": -0.02,
+      "y1": -0.2,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "47",
+      "ticker": "GRPM",
+      "name": "PT Graha Prima Mentari Tbk",
+      "date": "10 Jul 2023",
+      "price": 120,
+      "raised_fund": "37.080",
+      "d1": -0.1,
+      "w1": -0.3,
+      "m1": -0.38,
+      "m6": -0.6,
+      "y1": -0.63,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "48",
+      "ticker": "TGUK",
+      "name": "PT Platinum Wahab Nusantara Tbk",
+      "date": "10 Jul 2023",
+      "price": 110,
+      "raised_fund": "117.851",
+      "d1": 0.35,
+      "w1": 0.26,
+      "m1": -0.1,
+      "m6": -0.15,
+      "y1": -0.55,
+      "underwriters": [
+        "PT Semesta Indovest Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "49",
+      "ticker": "WIDI",
+      "name": "PT Widiant Jaya Krenindo Tbk",
+      "date": "10 Jul 2023",
+      "price": 100,
+      "raised_fund": "40.000",
+      "d1": 0.1,
+      "w1": 0.08,
+      "m1": 0.4,
+      "m6": -0.56,
+      "y1": -0.92,
+      "underwriters": [
+        "PT Aartha Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "50",
+      "ticker": "INET",
+      "name": "PT Sinergi Inti Andalan Prima Tbk",
+      "date": "24 Jul 2023",
+      "price": 101,
+      "raised_fund": "151.500",
+      "d1": 0.35,
+      "w1": 1.0,
+      "m1": 0.84,
+      "m6": -0.31,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "51",
+      "ticker": "MAHA",
+      "name": "PT Mandiri Herindo Adiperkasa Tbk",
+      "date": "25 Jul 2023",
+      "price": 118,
+      "raised_fund": "491.588",
+      "d1": 0.35,
+      "w1": 1.32,
+      "m1": 1.14,
+      "m6": 0.58,
+      "y1": 0.65,
+      "underwriters": [
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "52",
+      "ticker": "RMKO",
+      "name": "PT Royaltama Mulia Kontraktorindo Tbk",
+      "date": "31 Jul 2023",
+      "price": 450,
+      "raised_fund": "112.500",
+      "d1": 0.24,
+      "w1": 0.21,
+      "m1": -0.17,
+      "m6": -0.43,
+      "y1": -0.53,
+      "underwriters": [
+        "PT Victoria Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "53",
+      "ticker": "CNMA",
+      "name": "PT Nusantara Sejahtera Raya Tbk",
+      "date": "2 Aug 2023",
+      "price": 270,
+      "raised_fund": "2.250.450",
+      "d1": 0.17,
+      "w1": 0.14,
+      "m1": 0.01,
+      "m6": -0.04,
+      "y1": -0.16,
+      "underwriters": [
+        "PT Indo Premier Sekuritas",
+        "PT J.P. Morgan Sekuritas Indonesia",
+        "PT Mandiri Sekuritas",
+        "PT UBS Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "54",
+      "ticker": "HBAT",
+      "name": "PT Minahasa Membangun Hebat Tbk",
+      "date": "7 Aug 2023",
+      "price": 108,
+      "raised_fund": "26.000",
+      "d1": -0.09,
+      "w1": -0.38,
+      "m1": -0.49,
+      "m6": -0.64,
+      "y1": -0.76,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "55",
+      "ticker": "FOLK",
+      "name": "PT Multi Garam Utama Tbk",
+      "date": "7 Aug 2023",
+      "price": 100,
+      "raised_fund": "57.000",
+      "d1": 0.13,
+      "w1": -0.15,
+      "m1": -0.27,
+      "m6": -0.41,
+      "y1": -0.45,
+      "underwriters": [
+        "PT KGI Sekuritas Indonesia",
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "56",
+      "ticker": "PPRI",
+      "name": "PT Paperocks Indonesia Tbk",
+      "date": "8 Aug 2023",
+      "price": 140,
+      "raised_fund": "38.500",
+      "d1": -0.15,
+      "w1": -0.45,
+      "m1": -0.41,
+      "m6": -0.43,
+      "y1": -0.14,
+      "underwriters": [
+        "PT Indo Capital Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "57",
+      "ticker": "GRIA",
+      "name": "PT Ingria Pratama Capitalindo Tbk",
+      "date": "8 Aug 2023",
+      "price": 120,
+      "raised_fund": "207.000",
+      "d1": -0.02,
+      "w1": -0.02,
+      "m1": -0.05,
+      "m6": 0.0,
+      "y1": 0.65,
+      "underwriters": [
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "58",
+      "ticker": "ERAL",
+      "name": "PT Sinar Eka Selaras Tbk",
+      "date": "8 Aug 2023",
+      "price": 390,
+      "raised_fund": "404.625",
+      "d1": 0.03,
+      "w1": -0.06,
+      "m1": -0.05,
+      "m6": -0.22,
+      "y1": -0.39,
+      "underwriters": [
+        "PT Mirae Asset Sekuritas Indonesia",
+        "PT BNI Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "59",
+      "ticker": "CYBR",
+      "name": "PT ITSEC Asia Tbk",
+      "date": "8 Aug 2023",
+      "price": 100,
+      "raised_fund": "100.873",
+      "d1": 0.35,
+      "w1": 1.32,
+      "m1": 0.66,
+      "m6": 1.18,
+      "y1": 1.98,
+      "underwriters": [
+        "PT Mirae Asset Sekuritas Indonesia",
+        "PT Sucor Sekuritas",
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "60",
+      "ticker": "MUTU",
+      "name": "PT Mutuagung Lestari Tbk",
+      "date": "9 Aug 2023",
+      "price": 108,
+      "raised_fund": "101.829",
+      "d1": 0.34,
+      "w1": 0.23,
+      "m1": 0.69,
+      "m6": -0.17,
+      "y1": -0.26,
+      "underwriters": [
+        "PT Trimegah Sekuritas Indonesia Tbk",
+        "PT Indo Premier Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "61",
+      "ticker": "HUMI",
+      "name": "PT Humpuss Maritim Internasional Tbk",
+      "date": "9 Aug 2023",
+      "price": 100,
+      "raised_fund": "270.700",
+      "d1": 0.02,
+      "w1": 0.51,
+      "m1": 0.89,
+      "m6": -0.43,
+      "y1": -0.28,
+      "underwriters": [
+        "PT Reliance Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "62",
+      "ticker": "LMAX",
+      "name": "PT Lupromax Pelumas Indonesia Tbk",
+      "date": "9 Aug 2023",
+      "price": 200,
+      "raised_fund": "39.000",
+      "d1": 0.1,
+      "w1": 0.46,
+      "m1": 0.0,
+      "m6": -0.36,
+      "y1": -0.86,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "63",
+      "ticker": "MSIE",
+      "name": "PT Multisarana Intan Eduka Tbk",
+      "date": "10 Aug 2023",
+      "price": 100,
+      "raised_fund": "36.000",
+      "d1": -0.1,
+      "w1": -0.4,
+      "m1": -0.58,
+      "m6": -0.76,
+      "y1": -0.85,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT KB Valbury Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "64",
+      "ticker": "RSCH",
+      "name": "PT Charlie Hospital Semarang Tbk",
+      "date": "28 Aug 2023",
+      "price": 115,
+      "raised_fund": "60.950",
+      "d1": 0.14,
+      "w1": 0.16,
+      "m1": 0.05,
+      "m6": 0.3,
+      "y1": 1.78,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia",
+        "PT Elit Sukses Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "65",
+      "ticker": "BABY",
+      "name": "PT Multitrend Indo Tbk",
+      "date": "7 Sep 2023",
+      "price": 266,
+      "raised_fund": "142.044",
+      "d1": 0.09,
+      "w1": -0.02,
+      "m1": 0.02,
+      "m6": -0.43,
+      "y1": -0.22,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "66",
+      "ticker": "AEGS",
+      "name": "PT Anugerah Spareparts Sejahtera Tbk",
+      "date": "11 Sep 2023",
+      "price": 100,
+      "raised_fund": "40.000",
+      "d1": -0.05,
+      "w1": -0.32,
+      "m1": -0.41,
+      "m6": -0.1,
+      "y1": -0.62,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "67",
+      "ticker": "KOCI",
+      "name": "PT Kokoh Exa Nusantara Tbk",
+      "date": "6 Oct 2023",
+      "price": 120,
+      "raised_fund": "54.000",
+      "d1": -0.3,
+      "w1": -0.43,
+      "m1": -0.58,
+      "m6": -0.52,
+      "y1": -0.57,
+      "underwriters": [
+        "PT Panca Global Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "68",
+      "ticker": "IOTF",
+      "name": "PT Sumber Sinergi Makmur Tbk",
+      "date": "6 Oct 2023",
+      "price": 100,
+      "raised_fund": "110.000",
+      "d1": 0.35,
+      "w1": 0.05,
+      "m1": 0.09,
+      "m6": 0.37,
+      "y1": 0.35,
+      "underwriters": [
+        "PT KB Valbury Sekuritas",
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "69",
+      "ticker": "BREN",
+      "name": "PT Barito Renewables Energy Tbk",
+      "date": "9 Oct 2023",
+      "price": 780,
+      "raised_fund": "3.131.700",
+      "d1": 0.25,
+      "w1": 2.03,
+      "m1": 4.64,
+      "m6": 7.88,
+      "y1": 7.59,
+      "underwriters": [
+        "PT BNI Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "70",
+      "ticker": "PTPS",
+      "name": "PT Pulau Subur Tbk",
+      "date": "9 Oct 2023",
+      "price": 198,
+      "raised_fund": "89.100",
+      "d1": -0.35,
+      "w1": -0.47,
+      "m1": -0.3,
+      "m6": -0.1,
+      "y1": -0.59,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "71",
+      "ticker": "STRK",
+      "name": "PT Lovina Beach Brewery Tbk",
+      "date": "10 Oct 2023",
+      "price": 100,
+      "raised_fund": "118.000",
+      "d1": 0.35,
+      "w1": 1.28,
+      "m1": 2.1,
+      "m6": -0.5,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Aartha Sekuritas Indonesia",
+        "PT Panca Global Sekuritas",
+        "PT KGI Sekuritas Indonesia",
+        "PT Waterfront Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "72",
+      "ticker": "KOKA",
+      "name": "PT Koka Indonesia Tbk",
+      "date": "11 Oct 2023",
+      "price": 128,
+      "raised_fund": "91.563",
+      "d1": 0.33,
+      "w1": -0.13,
+      "m1": -0.52,
+      "m6": -0.47,
+      "y1": -0.52,
+      "underwriters": [
+        "PT KGI Sekuritas Indonesia",
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "73",
+      "ticker": "LOPI",
+      "name": "PT Logisticsplus International Tbk",
+      "date": "11 Oct 2023",
+      "price": 100,
+      "raised_fund": "30.000",
+      "d1": -0.1,
+      "w1": -0.14,
+      "m1": -0.3,
+      "m6": -0.47,
+      "y1": -0.76,
+      "underwriters": [
+        "PT Elit Sukses Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "74",
+      "ticker": "UDNG",
+      "name": "PT Agro Bahari Nusantara Tbk",
+      "date": "31 Oct 2023",
+      "price": 100,
+      "raised_fund": "50.000",
+      "d1": 0.1,
+      "w1": -0.05,
+      "m1": 0.2,
+      "m6": -0.36,
+      "y1": -0.5,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT Korea Investment and Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "75",
+      "ticker": "RGAS",
+      "name": "PT Kian Santang Muliatama Tbk",
+      "date": "8 Nov 2023",
+      "price": 120,
+      "raised_fund": "40.104",
+      "d1": 0.04,
+      "w1": -0.08,
+      "m1": -0.13,
+      "m6": -0.21,
+      "y1": -0.13,
+      "underwriters": [
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "76",
+      "ticker": "MSTI",
+      "name": "PT Mastersystem Infotama Tbk",
+      "date": "8 Nov 2023",
+      "price": 1355,
+      "raised_fund": "637.966",
+      "d1": 0.07,
+      "w1": 0.02,
+      "m1": 0.0,
+      "m6": 0.11,
+      "y1": 0.14,
+      "underwriters": [
+        "PT Indo Premier Sekuritas",
+        "PT Maybank Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "77",
+      "ticker": "IKPM",
+      "name": "PT Ikapharmindo Putramas Tbk",
+      "date": "8 Nov 2023",
+      "price": 165,
+      "raised_fund": "55.594",
+      "d1": 0.1,
+      "w1": 0.05,
+      "m1": 0.16,
+      "m6": 0.52,
+      "y1": 0.67,
+      "underwriters": [
+        "PT OCBC Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "78",
+      "ticker": "AYAM",
+      "name": "PT Janu Putra Sejahtera Tbk",
+      "date": "30 Nov 2023",
+      "price": 100,
+      "raised_fund": "80.000",
+      "d1": 0.35,
+      "w1": 0.11,
+      "m1": 0.1,
+      "m6": 0.07,
+      "y1": 0.49,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "79",
+      "ticker": "SURI",
+      "name": "PT Maja Agung Latexindo Tbk",
+      "date": "7 Dec 2023",
+      "price": 170,
+      "raised_fund": "215.369",
+      "d1": -0.05,
+      "w1": -0.04,
+      "m1": -0.01,
+      "m6": -0.18,
+      "y1": -0.71,
+      "underwriters": [
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "80",
+      "ticker": "ASLI",
+      "name": "PT Asri Karya Lestari Tbk",
+      "date": "5 Jan 2024",
+      "price": 100,
+      "raised_fund": "125.000",
+      "d1": -0.11,
+      "w1": -0.39,
+      "m1": -0.49,
+      "m6": -0.5,
+      "y1": -0.5,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "81",
+      "ticker": "CGAS",
+      "name": "PT Citra Nusantara Gemilang Tbk",
+      "date": "8 Jan 2024",
+      "price": 338,
+      "raised_fund": "179.623",
+      "d1": 0.25,
+      "w1": 0.46,
+      "m1": -0.46,
+      "m6": -0.61,
+      "y1": -0.7,
+      "underwriters": [
+        "PT Pilarmas Investindo Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "82",
+      "ticker": "NICE",
+      "name": "PT Adhi Kartiko Pratama Tbk",
+      "date": "9 Jan 2024",
+      "price": 438,
+      "raised_fund": "532.785",
+      "d1": 0.2,
+      "w1": 0.31,
+      "m1": 0.19,
+      "m6": 0.47,
+      "y1": -0.19,
+      "underwriters": [
+        "PT KB Valbury Sekuritas",
+        "PT Trimegah Sekuritas Indonesia Tbk",
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "83",
+      "ticker": "MSJA",
+      "name": "PT Multi Spunindo Jaya Tbk",
+      "date": "10 Jan 2024",
+      "price": 300,
+      "raised_fund": "264.706",
+      "d1": 0.15,
+      "w1": 0.25,
+      "m1": 0.13,
+      "m6": -0.03,
+      "y1": 0.13,
+      "underwriters": [
+        "PT BRI Danareksa Sekuritas",
+        "PT Reliance Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "84",
+      "ticker": "SMLE",
+      "name": "PT Sinergi Multi Lestarindo Tbk",
+      "date": "10 Jan 2024",
+      "price": 175,
+      "raised_fund": "81.484",
+      "d1": 0.35,
+      "w1": 0.05,
+      "m1": -0.32,
+      "m6": -0.61,
+      "y1": -0.35,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "85",
+      "ticker": "ACRO",
+      "name": "PT Samcro Hyosung Adilestari Tbk",
+      "date": "11 Jan 2024",
+      "price": 108,
+      "raised_fund": "74.933",
+      "d1": 0.34,
+      "w1": -0.01,
+      "m1": -0.15,
+      "m6": -0.22,
+      "y1": -0.32,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "86",
+      "ticker": "MANG",
+      "name": "PT Manggung Polahraya Tbk",
+      "date": "11 Jan 2024",
+      "price": 100,
+      "raised_fund": "76.250",
+      "d1": -0.1,
+      "w1": -0.28,
+      "m1": 0.07,
+      "m6": 0.3,
+      "y1": -0.03,
+      "underwriters": [
+        "PT Panca Global Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "87",
+      "ticker": "GRPH",
+      "name": "PT Griptha Putra Persada Tbk",
+      "date": "18 Jan 2024",
+      "price": 103,
+      "raised_fund": "20.600",
+      "d1": 0.15,
+      "w1": -0.17,
+      "m1": -0.45,
+      "m6": -0.51,
+      "y1": -0.51,
+      "underwriters": [
+        "PT Elit Sukses Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "88",
+      "ticker": "SMGA",
+      "name": "PT Sumber Mineral Global Abadi Tbk",
+      "date": "30 Jan 2024",
+      "price": 105,
+      "raised_fund": "183.750",
+      "d1": 0.34,
+      "w1": 0.1,
+      "m1": -0.03,
+      "m6": -0.12,
+      "y1": -0.43,
+      "underwriters": [
+        "PT Victoria Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "89",
+      "ticker": "TOSK",
+      "name": "PT Topindo Solusi Komunika Tbk",
+      "date": "7 Feb 2024",
+      "price": 125,
+      "raised_fund": "109.375",
+      "d1": 0.04,
+      "w1": -0.23,
+      "m1": -0.19,
+      "m6": -0.6,
+      "y1": -0.6,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "90",
+      "ticker": "UNTD",
+      "name": "PT Terang Dunia Internusa Tbk",
+      "date": "7 Feb 2024",
+      "price": 240,
+      "raised_fund": "400.000",
+      "d1": -0.03,
+      "w1": -0.27,
+      "m1": -0.28,
+      "m6": -0.5,
+      "y1": -0.63,
+      "underwriters": [
+        "PT Mirae Asset Sekuritas Indonesia",
+        "PT BRI Danareksa Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "91",
+      "ticker": "MPIX",
+      "name": "PT Mitra Pedagang Indonesia Tbk",
+      "date": "7 Feb 2024",
+      "price": 268,
+      "raised_fund": "83.750",
+      "d1": 0.25,
+      "w1": -0.5,
+      "m1": -0.35,
+      "m6": -0.78,
+      "y1": -0.77,
+      "underwriters": [
+        "PT RHB Sekuritas Indonesia",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "92",
+      "ticker": "ALII",
+      "name": "PT Ancara Logistics Indonesia Tbk",
+      "date": "7 Feb 2024",
+      "price": 272,
+      "raised_fund": "860.924",
+      "d1": 0.25,
+      "w1": 0.45,
+      "m1": 0.8,
+      "m6": 0.17,
+      "y1": 0.44,
+      "underwriters": [
+        "PT Ciptadana Sekuritas Asia",
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "93",
+      "ticker": "MEJA",
+      "name": "PT Harta Djaya Karya Tbk",
+      "date": "12 Feb 2024",
+      "price": 103,
+      "raised_fund": "49.440",
+      "d1": 0.1,
+      "w1": -0.02,
+      "m1": 0.59,
+      "m6": 0.83,
+      "y1": 2.9,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT Erdikha Elit Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "94",
+      "ticker": "MKAP",
+      "name": "PT Multikarya Asia Pasifik Raya Tbk",
+      "date": "12 Feb 2024",
+      "price": 115,
+      "raised_fund": "74.750",
+      "d1": 0.35,
+      "w1": 1.14,
+      "m1": 1.07,
+      "m6": 2.41,
+      "y1": 1.57,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "95",
+      "ticker": "LIVE",
+      "name": "PT Homeco Victoria Makmur Tbk",
+      "date": "12 Feb 2024",
+      "price": 148,
+      "raised_fund": "119.636",
+      "d1": 0.18,
+      "w1": 0.16,
+      "m1": 0.04,
+      "m6": 0.36,
+      "y1": 0.35,
+      "underwriters": [
+        "PT Binaartha Sekuritas",
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "96",
+      "ticker": "HYGN",
+      "name": "PT Ecocare Indo Pasifik Tbk",
+      "date": "13 Feb 2024",
+      "price": 145,
+      "raised_fund": "76.125",
+      "d1": 0.14,
+      "w1": 0.17,
+      "m1": 0.03,
+      "m6": -0.08,
+      "y1": -0.11,
+      "underwriters": [
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "97",
+      "ticker": "BAIK",
+      "name": "PT Bersama Mencapai Puncak Tbk",
+      "date": "15 Feb 2024",
+      "price": 278,
+      "raised_fund": "62.550",
+      "d1": -0.24,
+      "w1": -0.56,
+      "m1": -0.65,
+      "m6": -0.77,
+      "y1": -0.78,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "98",
+      "ticker": "VISI",
+      "name": "PT Satu Visi Putra Tbk",
+      "date": "27 Feb 2024",
+      "price": 120,
+      "raised_fund": "73.800",
+      "d1": 0.28,
+      "w1": 0.02,
+      "m1": 0.42,
+      "m6": 0.98,
+      "y1": 0.52,
+      "underwriters": [
+        "PT Surya Fajar Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "99",
+      "ticker": "AREA",
+      "name": "PT Dunia Virtual Online Tbk",
+      "date": "1 Apr 2024",
+      "price": 131,
+      "raised_fund": "66.810",
+      "d1": 0.06,
+      "w1": -0.14,
+      "m1": -0.14,
+      "m6": 0.63,
+      "y1": 2.47,
+      "underwriters": [
+        "PT Panin Sekuritas Tbk"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "100",
+      "ticker": "ATLA",
+      "name": "PT Atlantis Subsea Indonesia Tbk",
+      "date": "16 Apr 2024",
+      "price": 100,
+      "raised_fund": "120.000",
+      "d1": 0.35,
+      "w1": 1.64,
+      "m1": 0.46,
+      "m6": -0.5,
+      "y1": -0.5,
+      "underwriters": [
+        "PT Aartha Sekuritas Indonesia",
+        "PT Panca Global Sekuritas",
+        "PT KGI Sekuritas Indonesia",
+        "PT Waterfront Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "101",
+      "ticker": "MHKI",
+      "name": "PT Multi Hanna Kreasindo Tbk",
+      "date": "16 Apr 2024",
+      "price": 160,
+      "raised_fund": "120.000",
+      "d1": 0.35,
+      "w1": 0.91,
+      "m1": 1.56,
+      "m6": -0.21,
+      "y1": -0.43,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "102",
+      "ticker": "DATA",
+      "name": "PT Remala Abadi Tbk",
+      "date": "7 May 2024",
+      "price": 188,
+      "raised_fund": "51.700",
+      "d1": 0.34,
+      "w1": 1.32,
+      "m1": 0.63,
+      "m6": 2.14,
+      "y1": 6.71,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "103",
+      "ticker": "SOLA",
+      "name": "PT Xolare RCR Energy Tbk",
+      "date": "8 May 2024",
+      "price": 110,
+      "raised_fund": "72.188",
+      "d1": 0.35,
+      "w1": 0.72,
+      "m1": -0.55,
+      "m6": -0.55,
+      "y1": -0.04,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "104",
+      "ticker": "BATR",
+      "name": "PT Benteng Api Technic Tbk",
+      "date": "10 Jun 2024",
+      "price": 110,
+      "raised_fund": "68.200",
+      "d1": 0.09,
+      "w1": -0.19,
+      "m1": -0.22,
+      "m6": -0.25,
+      "y1": -0.25,
+      "underwriters": [
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "105",
+      "ticker": "SPRE",
+      "name": "PT Soraya Berjaya Indonesia Tbk",
+      "date": "3 Jul 2024",
+      "price": 125,
+      "raised_fund": "30.000",
+      "d1": 0.1,
+      "w1": 0.41,
+      "m1": 1.82,
+      "m6": 0.31,
+      "y1": -0.28,
+      "underwriters": [
+        "PT MNC Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "106",
+      "ticker": "PART",
+      "name": "PT Cipta Perdana Lancar Tbk",
+      "date": "5 Jul 2024",
+      "price": 105,
+      "raised_fund": "71.400",
+      "d1": 0.25,
+      "w1": 0.23,
+      "m1": 0.64,
+      "m6": -0.08,
+      "y1": 0.15,
+      "underwriters": [
+        "PT MNC Sekuritas",
+        "PT Erdikha Elit Sekuritas",
+        "PT KB Valbury Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "107",
+      "ticker": "BLES",
+      "name": "PT Superior Prima Sukses Tbk",
+      "date": "8 Jul 2024",
+      "price": 183,
+      "raised_fund": "264.473",
+      "d1": 0.34,
+      "w1": 0.41,
+      "m1": 0.15,
+      "m6": 0.33,
+      "y1": -0.02,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "108",
+      "ticker": "ISEA",
+      "name": "PT Indo American Seafoods Tbk",
+      "date": "8 Jul 2024",
+      "price": 250,
+      "raised_fund": "72.500",
+      "d1": 0.25,
+      "w1": 0.41,
+      "m1": -0.54,
+      "m6": -0.71,
+      "y1": -0.74,
+      "underwriters": [
+        "PT KB Valbury Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "109",
+      "ticker": "GOLF",
+      "name": "PT Intra Golflink Resorts Tbk",
+      "date": "8 Jul 2024",
+      "price": 200,
+      "raised_fund": "390.000",
+      "d1": 0.35,
+      "w1": 0.15,
+      "m1": 0.08,
+      "m6": 0.04,
+      "y1": 0.14,
+      "underwriters": [
+        "PT KB Valbury Sekuritas",
+        "PT Samuel Sekuritas Indonesia",
+        "PT Semesta Indovest Sekuritas",
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "110",
+      "ticker": "GUNA",
+      "name": "PT Gunanusa Eramandiri Tbk",
+      "date": "9 Jul 2024",
+      "price": 150,
+      "raised_fund": "75.000",
+      "d1": 0.35,
+      "w1": 0.95,
+      "m1": 1.04,
+      "m6": 1.05,
+      "y1": 0.83,
+      "underwriters": [
+        "PT Panin Sekuritas Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "111",
+      "ticker": "LABS",
+      "name": "PT UBC Medical Indonesia Tbk",
+      "date": "10 Jul 2024",
+      "price": 135,
+      "raised_fund": "71.400",
+      "d1": 0.01,
+      "w1": 0.33,
+      "m1": -0.07,
+      "m6": 0.01,
+      "y1": 0.09,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "112",
+      "ticker": "DOSS",
+      "name": "PT Global Sukses Digital Tbk",
+      "date": "7 Aug 2024",
+      "price": 135,
+      "raised_fund": "60.750",
+      "d1": 0.35,
+      "w1": 0.73,
+      "m1": 0.44,
+      "m6": 0.3,
+      "y1": 0.04,
+      "underwriters": [
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "113",
+      "ticker": "NEST",
+      "name": "PT Esta Indonesia Tbk",
+      "date": "8 Aug 2024",
+      "price": 200,
+      "raised_fund": "164.500",
+      "d1": 0.35,
+      "w1": 0.31,
+      "m1": 0.51,
+      "m6": 1.63,
+      "y1": 0.47,
+      "underwriters": [
+        "PT KGI Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "114",
+      "ticker": "VERN",
+      "name": "PT Verona Indah Pictures Tbk",
+      "date": "8 Oct 2024",
+      "price": 195,
+      "raised_fund": "218.722",
+      "d1": 0.03,
+      "w1": 0.04,
+      "m1": 0.01,
+      "m6": -0.54,
+      "y1": -0.32,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas",
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "115",
+      "ticker": "PTMR",
+      "name": "PT Master Print Tbk",
+      "date": "8 Oct 2024",
+      "price": 128,
+      "raised_fund": "55.680",
+      "d1": 0.07,
+      "w1": 0.02,
+      "m1": 0.0,
+      "m6": 0.02,
+      "y1": 1.92,
+      "underwriters": [
+        "PT Profindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "116",
+      "ticker": "DAAZ",
+      "name": "PT Daaz Bara Lestari Tbk",
+      "date": "11 Nov 2024",
+      "price": 880,
+      "raised_fund": "264.000",
+      "d1": 0.25,
+      "w1": 2.03,
+      "m1": 5.7,
+      "m6": 3.7,
+      "y1": 1.7,
+      "underwriters": [
+        "PT Henan Putihrai Sekuritas",
+        "PT CGS International Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "117",
+      "ticker": "BOAT",
+      "name": "PT Newport Marine Services Tbk",
+      "date": "12 Nov 2024",
+      "price": 100,
+      "raised_fund": "100.048",
+      "d1": 0.35,
+      "w1": 0.33,
+      "m1": 1.6,
+      "m6": 0.1,
+      "y1": 0.32,
+      "underwriters": [
+        "PT BRI Danareksa Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "118",
+      "ticker": "NAIK",
+      "name": "PT Adiwarna Anugerah Abadi Tbk",
+      "date": "13 Nov 2024",
+      "price": 107,
+      "raised_fund": "80.250",
+      "d1": 0.35,
+      "w1": 1.47,
+      "m1": 1.22,
+      "m6": 2.25,
+      "y1": 0.23,
+      "underwriters": [
+        "PT MNC Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "119",
+      "ticker": "AADI",
+      "name": "PT Adaro Andalan Indonesia Tbk",
+      "date": "5 Dec 2024",
+      "price": 5550,
+      "raised_fund": "4.321.725",
+      "d1": 0.2,
+      "w1": 0.73,
+      "m1": 0.41,
+      "m6": 0.26,
+      "y1": 0.36,
+      "underwriters": [
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "120",
+      "ticker": "MDIY",
+      "name": "PT Daya Intiguna Yasa Tbk",
+      "date": "19 Dec 2024",
+      "price": 1650,
+      "raised_fund": "4.156.415",
+      "d1": 0.02,
+      "w1": 0.08,
+      "m1": 0.01,
+      "m6": -0.06,
+      "y1": -0.4,
+      "underwriters": [
+        "PT CIMB Niaga Sekuritas",
+        "PT Mandiri Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "121",
+      "ticker": "YOII",
+      "name": "PT Asuransi Digital Bersama Tbk",
+      "date": "8 Jan 2025",
+      "price": 100,
+      "raised_fund": "41.209",
+      "d1": 0.35,
+      "w1": 0.09,
+      "m1": -0.12,
+      "m6": -0.07,
+      "y1": 0.11,
+      "underwriters": [
+        "PT Reliance Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "122",
+      "ticker": "KSIX",
+      "name": "PT Kentanix Supra International Tbk",
+      "date": "8 Jan 2025",
+      "price": 452,
+      "raised_fund": "144.945",
+      "d1": 0.25,
+      "w1": -0.31,
+      "m1": -0.52,
+      "m6": -0.57,
+      "y1": -0.03,
+      "underwriters": [
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "123",
+      "ticker": "RATU",
+      "name": "PT Raharja Energi Cepu Tbk",
+      "date": "8 Jan 2025",
+      "price": 1150,
+      "raised_fund": "624.462",
+      "d1": 0.25,
+      "w1": 2.02,
+      "m1": 5.57,
+      "m6": 5.09,
+      "y1": 7.72,
+      "underwriters": [
+        "PT Sucor Sekuritas",
+        "PT Henan Putihrai Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "124",
+      "ticker": "BRRC",
+      "name": "PT Raja Roti Cemerlang Tbk",
+      "date": "9 Jan 2025",
+      "price": 210,
+      "raised_fund": "61.215",
+      "d1": 0.25,
+      "w1": -0.2,
+      "m1": -0.72,
+      "m6": -0.72,
+      "y1": -0.32,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "125",
+      "ticker": "HGII",
+      "name": "PT Hero Global Investment Tbk",
+      "date": "9 Jan 2025",
+      "price": 200,
+      "raised_fund": "260.000",
+      "d1": 0.06,
+      "w1": -0.03,
+      "m1": -0.06,
+      "m6": -0.2,
+      "y1": -0.19,
+      "underwriters": [
+        "PT OCBC Sekuritas Indonesia",
+        "PT UOB Kay Hian Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "126",
+      "ticker": "CBDK",
+      "name": "PT Bangun Kosambi Sukses Tbk",
+      "date": "13 Jan 2025",
+      "price": 4060,
+      "raised_fund": "2.301.592",
+      "d1": 0.25,
+      "w1": 1.57,
+      "m1": 0.83,
+      "m6": 0.48,
+      "y1": 0.75,
+      "underwriters": [
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "127",
+      "ticker": "OBAT",
+      "name": "PT Brigit Biofarmaka Teknologi Tbk",
+      "date": "13 Jan 2025",
+      "price": 350,
+      "raised_fund": "59.500",
+      "d1": 0.25,
+      "w1": 0.7,
+      "m1": 0.77,
+      "m6": 0.03,
+      "y1": 0.12,
+      "underwriters": [
+        "PT OSO Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "128",
+      "ticker": "DGWG",
+      "name": "PT Delta Giri Wacana Tbk",
+      "date": "13 Jan 2025",
+      "price": 230,
+      "raised_fund": "202.941",
+      "d1": 0.24,
+      "w1": 0.26,
+      "m1": 0.89,
+      "m6": 0.84,
+      "y1": 0.67,
+      "underwriters": [
+        "PT BRI Danareksa Sekuritas",
+        "PT Samuel Sekuritas Indonesia",
+        "PT Shinhan Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "129",
+      "ticker": "MINE",
+      "name": "PT Sinar Terang Mandiri Tbk",
+      "date": "10 Mar 2025",
+      "price": 216,
+      "raised_fund": "132.336",
+      "d1": 0.25,
+      "w1": 1.26,
+      "m1": 1.12,
+      "m6": 1.62,
+      "y1": 0.53,
+      "underwriters": [
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "130",
+      "ticker": "KAQI",
+      "name": "PT Jantra Grupo Indonesia Tbk",
+      "date": "10 Mar 2025",
+      "price": 118,
+      "raised_fund": "53.100",
+      "d1": -0.1,
+      "w1": -0.47,
+      "m1": -0.58,
+      "m6": -0.42,
+      "y1": -0.04,
+      "underwriters": [
+        "PT RHB Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "131",
+      "ticker": "YUPI",
+      "name": "PT Yupi Indo Jelly Gum Tbk",
+      "date": "25 Mar 2025",
+      "price": 2390,
+      "raised_fund": "2.042.133",
+      "d1": 0.0,
+      "w1": -0.26,
+      "m1": -0.33,
+      "m6": -0.33,
+      "y1": -0.38,
+      "underwriters": [
+        "PT CIMB Niaga Sekuritas",
+        "PT Mandiri Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "132",
+      "ticker": "FORE",
+      "name": "PT Fore Kopi Indonesia Tbk",
+      "date": "14 Apr 2025",
+      "price": 188,
+      "raised_fund": "353.440",
+      "d1": 0.34,
+      "w1": 0.97,
+      "m1": 0.91,
+      "m6": 1.74,
+      "y1": null,
+      "underwriters": [
+        "PT Mandiri Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "133",
+      "ticker": "MDLA",
+      "name": "PT Medela Potentia Tbk",
+      "date": "15 Apr 2025",
+      "price": 188,
+      "raised_fund": "660.411",
+      "d1": -0.01,
+      "w1": 0.0,
+      "m1": 0.05,
+      "m6": 0.28,
+      "y1": null,
+      "underwriters": [
+        "PT Mandiri Sekuritas",
+        "PT Indo Premier Sekuritas"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "134",
+      "ticker": "DKHH",
+      "name": "PT Cipta Sarana Medika Tbk",
+      "date": "8 May 2025",
+      "price": 132,
+      "raised_fund": "69.960",
+      "d1": 0.35,
+      "w1": -0.28,
+      "m1": -0.45,
+      "m6": -0.31,
+      "y1": null,
+      "underwriters": [
+        "PT MNC Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "135",
+      "ticker": "PSAT",
+      "name": "PT Pancaran Samudera Transport Tbk",
+      "date": "8 Jul 2025",
+      "price": 900,
+      "raised_fund": "200.118",
+      "d1": 0.25,
+      "w1": 2.03,
+      "m1": 0.73,
+      "m6": 0.44,
+      "y1": null,
+      "underwriters": [
+        "PT TRIMEGAH SEKURITAS INDONESIA Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "136",
+      "ticker": "ASPR",
+      "name": "PT Asia Pramulia Tbk",
+      "date": "8 Jul 2025",
+      "price": 124,
+      "raised_fund": "100.688",
+      "d1": 0.32,
+      "w1": -0.12,
+      "m1": -0.23,
+      "m6": -0.21,
+      "y1": null,
+      "underwriters": [
+        "PT NH Korindo Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "137",
+      "ticker": "CDIA",
+      "name": "PT Chandra Daya Investasi Tbk",
+      "date": "9 Jul 2025",
+      "price": 190,
+      "raised_fund": "2.371.758",
+      "d1": 0.35,
+      "w1": 2.29,
+      "m1": 7.32,
+      "m6": 7.74,
+      "y1": null,
+      "underwriters": [
+        "PT BCA Sekuritas",
+        "PT BNI Sekuritas",
+        "PT DBS Vickers Sekuritas Indonesia",
+        "PT Henan Putihrai Sekuritas",
+        "PT OCBC Sekuritas Indonesia",
+        "PT Trimegah Sekuritas Indonesia Tbk"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "138",
+      "ticker": "COIN",
+      "name": "PT Indokripto Koin Semesta Tbk",
+      "date": "9 Jul 2025",
+      "price": 100,
+      "raised_fund": "220.588",
+      "d1": 0.35,
+      "w1": 2.8,
+      "m1": 15.0,
+      "m6": 32.2,
+      "y1": null,
+      "underwriters": [
+        "PT Ciptadana Sekuritas Asia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "139",
+      "ticker": "CHEK",
+      "name": "PT Diastika Biotekindo Tbk",
+      "date": "10 Jul 2025",
+      "price": 128,
+      "raised_fund": "110.391",
+      "d1": 0.34,
+      "w1": 0.47,
+      "m1": 0.55,
+      "m6": 0.29,
+      "y1": null,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "140",
+      "ticker": "BLOG",
+      "name": "PT Trimitra Trans Persada Tbk",
+      "date": "10 Jul 2025",
+      "price": 250,
+      "raised_fund": "140.812",
+      "d1": 0.25,
+      "w1": 2.02,
+      "m1": 0.91,
+      "m6": 0.8,
+      "y1": null,
+      "underwriters": [
+        "PT BCA Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "141",
+      "ticker": "MERI",
+      "name": "PT Merry Riana Edukasi Tbk",
+      "date": "10 Jul 2025",
+      "price": 128,
+      "raised_fund": "30.097",
+      "d1": 0.34,
+      "w1": 2.53,
+      "m1": 1.17,
+      "m6": 0.38,
+      "y1": null,
+      "underwriters": [
+        "PT Lotus Andalan Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "142",
+      "ticker": "PMUI",
+      "name": "PT Prima Multi Usaha Indonesia Tbk",
+      "date": "10 Jul 2025",
+      "price": 180,
+      "raised_fund": "208.800",
+      "d1": -0.15,
+      "w1": -0.28,
+      "m1": -0.37,
+      "m6": -0.14,
+      "y1": null,
+      "underwriters": [
+        "PT Korea Investment and Sekuritas Indonesia"
+      ],
+      "is_ara": false
+    },
+    {
+      "no": "143",
+      "ticker": "EMAS",
+      "name": "PT Merdeka Gold Resources Tbk",
+      "date": "23 Sep 2025",
+      "price": 2880,
+      "raised_fund": "4.659.907",
+      "d1": 0.25,
+      "w1": 0.26,
+      "m1": 0.44,
+      "m6": 2.3,
+      "y1": null,
+      "underwriters": [
+        "PT Indo Premier Sekuritas",
+        "PT Trimegah Sekuritas Indonesia Tbk",
+        "PT Sinarmas Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "144",
+      "ticker": "PJHB",
+      "name": "PT Pelayaran Jaya Hidup Baru Tbk",
+      "date": "6 Nov 2025",
+      "price": 330,
+      "raised_fund": "158.400",
+      "d1": 0.25,
+      "w1": 2.03,
+      "m1": 0.79,
+      "m6": null,
+      "y1": null,
+      "underwriters": [
+        "PT Pilarmas Investindo Sekuritas"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "145",
+      "ticker": "RLCO",
+      "name": "PT Abadi Lestari Indonesia Tbk",
+      "date": "8 Dec 2025",
+      "price": 168,
+      "raised_fund": "105.000",
+      "d1": 0.35,
+      "w1": 2.27,
+      "m1": 14.3,
+      "m6": null,
+      "y1": null,
+      "underwriters": [
+        "PT Samuel Sekuritas Indonesia"
+      ],
+      "is_ara": true
+    },
+    {
+      "no": "146",
+      "ticker": "SUPA",
+      "name": "PT Super Bank Indonesia Tbk",
+      "date": "17 Dec 2025",
+      "price": 635,
+      "raised_fund": "2.798.199",
+      "d1": 0.24,
+      "w1": 0.41,
+      "m1": 0.78,
+      "m6": null,
+      "y1": null,
+      "underwriters": [
+        "PT Mandiri Sekuritas",
+        "PT CLSA Sekuritas Indonesia",
+        "PT Trimegah Sekuritas Indonesia Tbk",
+        "PT Sucor Sekuritas"
+      ],
+      "is_ara": true
+    }
+  ],
+  "underwriters": [
+    {
+      "name": "PT UOB Kay Hian Sekuritas",
+      "total_ipos": 17,
+      "ara_count": 7,
+      "ara_rate": 0.4117647058823529,
+      "avg_1d": 0.19294117647058823,
+      "avg_1w": 0.3464705882352941,
+      "avg_1m": 0.19176470588235295,
+      "avg_6m": 0.008823529411764716,
+      "avg_1y": 0.34,
+      "stocks": [
+        {
+          "ticker": "BEER",
+          "name": "PT Jobubu Jarum Minahasa Tbk",
+          "date": "6 Jan 2023",
+          "price": 220,
+          "d1": 0.17,
+          "is_ara": false
+        },
+        {
+          "ticker": "SUNI",
+          "name": "PT Sunindo Pratama Tbk",
+          "date": "9 Jan 2023",
+          "price": 300,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "GTRA",
+          "name": "PT Grahaprima Suksesmandiri Tbk",
+          "date": "30 Mar 2023",
+          "price": 150,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "RAAM",
+          "name": "PT Tripar Multivision Plus Tbk",
+          "date": "8 May 2023",
+          "price": 234,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "RELF",
+          "name": "PT Graha Mitra Asia Tbk",
+          "date": "22 Jun 2023",
+          "price": 90,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "BABY",
+          "name": "PT Multitrend Indo Tbk",
+          "date": "7 Sep 2023",
+          "price": 266,
+          "d1": 0.09,
+          "is_ara": false
+        },
+        {
+          "ticker": "KOKA",
+          "name": "PT Koka Indonesia Tbk",
+          "date": "11 Oct 2023",
+          "price": 128,
+          "d1": 0.33,
+          "is_ara": false
+        },
+        {
+          "ticker": "AYAM",
+          "name": "PT Janu Putra Sejahtera Tbk",
+          "date": "30 Nov 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "NICE",
+          "name": "PT Adhi Kartiko Pratama Tbk",
+          "date": "9 Jan 2024",
+          "price": 438,
+          "d1": 0.2,
+          "is_ara": false
+        },
+        {
+          "ticker": "ACRO",
+          "name": "PT Samcro Hyosung Adilestari Tbk",
+          "date": "11 Jan 2024",
+          "price": 108,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "DATA",
+          "name": "PT Remala Abadi Tbk",
+          "date": "7 May 2024",
+          "price": 188,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "SOLA",
+          "name": "PT Xolare RCR Energy Tbk",
+          "date": "8 May 2024",
+          "price": 110,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "VERN",
+          "name": "PT Verona Indah Pictures Tbk",
+          "date": "8 Oct 2024",
+          "price": 195,
+          "d1": 0.03,
+          "is_ara": false
+        },
+        {
+          "ticker": "VERN",
+          "name": "PT Verona Indah Pictures Tbk",
+          "date": "8 Oct 2024",
+          "price": 195,
+          "d1": 0.03,
+          "is_ara": false
+        },
+        {
+          "ticker": "KSIX",
+          "name": "PT Kentanix Supra International Tbk",
+          "date": "8 Jan 2025",
+          "price": 452,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "HGII",
+          "name": "PT Hero Global Investment Tbk",
+          "date": "9 Jan 2025",
+          "price": 200,
+          "d1": 0.06,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT KGI Sekuritas Indonesia",
+      "total_ipos": 15,
+      "ara_count": 6,
+      "ara_rate": 0.4,
+      "avg_1d": 0.15333333333333332,
+      "avg_1w": 0.212,
+      "avg_1m": 3.7007434154171884e-18,
+      "avg_6m": -0.2086666666666667,
+      "avg_1y": -0.4766666666666667,
+      "stocks": [
+        {
+          "ticker": "CBRE",
+          "name": "PT Cakra Buana Resources Energi Tbk",
+          "date": "9 Jan 2023",
+          "price": 108,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "BMBL",
+          "name": "PT Lavender Bina Cendikia Tbk",
+          "date": "11 Jan 2023",
+          "price": 188,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "FUTR",
+          "name": "PT Lini Imaji Kreasi Ekosistem Tbk",
+          "date": "27 Feb 2023",
+          "price": 100,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "MENN",
+          "name": "PT Menn Teknologi Indonesia Tbk",
+          "date": "18 Apr 2023",
+          "price": 78,
+          "d1": -0.09,
+          "is_ara": false
+        },
+        {
+          "ticker": "DOOH",
+          "name": "PT Era Media Sejahtera Tbk",
+          "date": "8 May 2023",
+          "price": 100,
+          "d1": 0.05,
+          "is_ara": false
+        },
+        {
+          "ticker": "JATI",
+          "name": "PT Informasi Teknologi Indonesia Tbk",
+          "date": "8 May 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "FOLK",
+          "name": "PT Multi Garam Utama Tbk",
+          "date": "7 Aug 2023",
+          "price": 100,
+          "d1": 0.13,
+          "is_ara": false
+        },
+        {
+          "ticker": "STRK",
+          "name": "PT Lovina Beach Brewery Tbk",
+          "date": "10 Oct 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "KOKA",
+          "name": "PT Koka Indonesia Tbk",
+          "date": "11 Oct 2023",
+          "price": 128,
+          "d1": 0.33,
+          "is_ara": false
+        },
+        {
+          "ticker": "MPIX",
+          "name": "PT Mitra Pedagang Indonesia Tbk",
+          "date": "7 Feb 2024",
+          "price": 268,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "HYGN",
+          "name": "PT Ecocare Indo Pasifik Tbk",
+          "date": "13 Feb 2024",
+          "price": 145,
+          "d1": 0.14,
+          "is_ara": false
+        },
+        {
+          "ticker": "BAIK",
+          "name": "PT Bersama Mencapai Puncak Tbk",
+          "date": "15 Feb 2024",
+          "price": 278,
+          "d1": -0.24,
+          "is_ara": false
+        },
+        {
+          "ticker": "ATLA",
+          "name": "PT Atlantis Subsea Indonesia Tbk",
+          "date": "16 Apr 2024",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "BATR",
+          "name": "PT Benteng Api Technic Tbk",
+          "date": "10 Jun 2024",
+          "price": 110,
+          "d1": 0.09,
+          "is_ara": false
+        },
+        {
+          "ticker": "NEST",
+          "name": "PT Esta Indonesia Tbk",
+          "date": "8 Aug 2024",
+          "price": 200,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Trimegah Sekuritas Indonesia Tbk",
+      "total_ipos": 13,
+      "ara_count": 10,
+      "ara_rate": 0.7692307692307693,
+      "avg_1d": 0.2576923076923077,
+      "avg_1w": 0.77,
+      "avg_1m": 1.0730769230769233,
+      "avg_6m": 1.2125000000000001,
+      "avg_1y": 0.364,
+      "stocks": [
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "VKTR",
+          "name": "PT VKTR Teknologi Mobilitas Tbk",
+          "date": "19 Jun 2023",
+          "price": 100,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "MAHA",
+          "name": "PT Mandiri Herindo Adiperkasa Tbk",
+          "date": "25 Jul 2023",
+          "price": 118,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "CYBR",
+          "name": "PT ITSEC Asia Tbk",
+          "date": "8 Aug 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "MUTU",
+          "name": "PT Mutuagung Lestari Tbk",
+          "date": "9 Aug 2023",
+          "price": 108,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "NICE",
+          "name": "PT Adhi Kartiko Pratama Tbk",
+          "date": "9 Jan 2024",
+          "price": 438,
+          "d1": 0.2,
+          "is_ara": false
+        },
+        {
+          "ticker": "GOLF",
+          "name": "PT Intra Golflink Resorts Tbk",
+          "date": "8 Jul 2024",
+          "price": 200,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "AADI",
+          "name": "PT Adaro Andalan Indonesia Tbk",
+          "date": "5 Dec 2024",
+          "price": 5550,
+          "d1": 0.2,
+          "is_ara": true
+        },
+        {
+          "ticker": "CBDK",
+          "name": "PT Bangun Kosambi Sukses Tbk",
+          "date": "13 Jan 2025",
+          "price": 4060,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "MINE",
+          "name": "PT Sinar Terang Mandiri Tbk",
+          "date": "10 Mar 2025",
+          "price": 216,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "CDIA",
+          "name": "PT Chandra Daya Investasi Tbk",
+          "date": "9 Jul 2025",
+          "price": 190,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "EMAS",
+          "name": "PT Merdeka Gold Resources Tbk",
+          "date": "23 Sep 2025",
+          "price": 2880,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "SUPA",
+          "name": "PT Super Bank Indonesia Tbk",
+          "date": "17 Dec 2025",
+          "price": 635,
+          "d1": 0.24,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT NH Korindo Sekuritas Indonesia",
+      "total_ipos": 13,
+      "ara_count": 4,
+      "ara_rate": 0.3076923076923077,
+      "avg_1d": 0.08615384615384615,
+      "avg_1w": 0.08692307692307694,
+      "avg_1m": 0.2730769230769231,
+      "avg_6m": 0.09,
+      "avg_1y": -0.015000000000000013,
+      "stocks": [
+        {
+          "ticker": "ELIT",
+          "name": "PT Data Sinergitama Jaya Tbk",
+          "date": "6 Jan 2023",
+          "price": 120,
+          "d1": -0.07,
+          "is_ara": false
+        },
+        {
+          "ticker": "WINE",
+          "name": "PT Hatten Bali Tbk",
+          "date": "10 Jan 2023",
+          "price": 129,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "LAJU",
+          "name": "PT Jasa Berdikari Logistics Tbk",
+          "date": "27 Jan 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "PACK",
+          "name": "PT Solusi Kemasan Digital Tbk",
+          "date": "8 Feb 2023",
+          "price": 162,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "KING",
+          "name": "PT Hoffmen Cleanindo Tbk",
+          "date": "16 Feb 2023",
+          "price": 130,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "PTMP",
+          "name": "PT Mitra Pack Tbk",
+          "date": "6 Mar 2023",
+          "price": 120,
+          "d1": 0.19,
+          "is_ara": false
+        },
+        {
+          "ticker": "CRSN",
+          "name": "PT Carsurin Tbk",
+          "date": "10 Jul 2023",
+          "price": 125,
+          "d1": 0.14,
+          "is_ara": false
+        },
+        {
+          "ticker": "GRPM",
+          "name": "PT Graha Prima Mentari Tbk",
+          "date": "10 Jul 2023",
+          "price": 120,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "PTPS",
+          "name": "PT Pulau Subur Tbk",
+          "date": "9 Oct 2023",
+          "price": 198,
+          "d1": -0.35,
+          "is_ara": false
+        },
+        {
+          "ticker": "ASLI",
+          "name": "PT Asri Karya Lestari Tbk",
+          "date": "5 Jan 2024",
+          "price": 100,
+          "d1": -0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "MHKI",
+          "name": "PT Multi Hanna Kreasindo Tbk",
+          "date": "16 Apr 2024",
+          "price": 160,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "BRRC",
+          "name": "PT Raja Roti Cemerlang Tbk",
+          "date": "9 Jan 2025",
+          "price": 210,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "ASPR",
+          "name": "PT Asia Pramulia Tbk",
+          "date": "8 Jul 2025",
+          "price": 124,
+          "d1": 0.32,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Samuel Sekuritas Indonesia",
+      "total_ipos": 12,
+      "ara_count": 6,
+      "ara_rate": 0.5,
+      "avg_1d": 0.2008333333333333,
+      "avg_1w": 0.5166666666666667,
+      "avg_1m": 1.57,
+      "avg_6m": 0.5745454545454546,
+      "avg_1y": 0.9054545454545454,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "AWAN",
+          "name": "PT Era Digital Media Tbk",
+          "date": "18 Apr 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "VKTR",
+          "name": "PT VKTR Teknologi Mobilitas Tbk",
+          "date": "19 Jun 2023",
+          "price": 100,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "FOLK",
+          "name": "PT Multi Garam Utama Tbk",
+          "date": "7 Aug 2023",
+          "price": 100,
+          "d1": 0.13,
+          "is_ara": false
+        },
+        {
+          "ticker": "ALII",
+          "name": "PT Ancara Logistics Indonesia Tbk",
+          "date": "7 Feb 2024",
+          "price": 272,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "LIVE",
+          "name": "PT Homeco Victoria Makmur Tbk",
+          "date": "12 Feb 2024",
+          "price": 148,
+          "d1": 0.18,
+          "is_ara": false
+        },
+        {
+          "ticker": "GOLF",
+          "name": "PT Intra Golflink Resorts Tbk",
+          "date": "8 Jul 2024",
+          "price": 200,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "DOSS",
+          "name": "PT Global Sukses Digital Tbk",
+          "date": "7 Aug 2024",
+          "price": 135,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "DGWG",
+          "name": "PT Delta Giri Wacana Tbk",
+          "date": "13 Jan 2025",
+          "price": 230,
+          "d1": 0.24,
+          "is_ara": true
+        },
+        {
+          "ticker": "RLCO",
+          "name": "PT Abadi Lestari Indonesia Tbk",
+          "date": "8 Dec 2025",
+          "price": 168,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Shinhan Sekuritas Indonesia",
+      "total_ipos": 12,
+      "ara_count": 5,
+      "ara_rate": 0.4166666666666667,
+      "avg_1d": 0.12833333333333333,
+      "avg_1w": 0.205,
+      "avg_1m": 0.07,
+      "avg_6m": -0.12333333333333335,
+      "avg_1y": -0.22666666666666666,
+      "stocks": [
+        {
+          "ticker": "SOUL",
+          "name": "PT Mitra Tirta Buwana Tbk",
+          "date": "6 Jan 2023",
+          "price": 110,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "IRSX",
+          "name": "PT Aviana Sinar Abadi Tbk",
+          "date": "7 Feb 2023",
+          "price": 101,
+          "d1": 0.02,
+          "is_ara": false
+        },
+        {
+          "ticker": "PIPA",
+          "name": "PT Multi Makmur Lemindo Tbk",
+          "date": "10 Apr 2023",
+          "price": 105,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "JATI",
+          "name": "PT Informasi Teknologi Indonesia Tbk",
+          "date": "8 May 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "MAXI",
+          "name": "PT Maxindo Karya Anugerah Tbk",
+          "date": "12 Jun 2023",
+          "price": 100,
+          "d1": -0.15,
+          "is_ara": false
+        },
+        {
+          "ticker": "INET",
+          "name": "PT Sinergi Inti Andalan Prima Tbk",
+          "date": "24 Jul 2023",
+          "price": 101,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "LMAX",
+          "name": "PT Lupromax Pelumas Indonesia Tbk",
+          "date": "9 Aug 2023",
+          "price": 200,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "RSCH",
+          "name": "PT Charlie Hospital Semarang Tbk",
+          "date": "28 Aug 2023",
+          "price": 115,
+          "d1": 0.14,
+          "is_ara": false
+        },
+        {
+          "ticker": "AEGS",
+          "name": "PT Anugerah Spareparts Sejahtera Tbk",
+          "date": "11 Sep 2023",
+          "price": 100,
+          "d1": -0.05,
+          "is_ara": false
+        },
+        {
+          "ticker": "IOTF",
+          "name": "PT Sumber Sinergi Makmur Tbk",
+          "date": "6 Oct 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "SURI",
+          "name": "PT Maja Agung Latexindo Tbk",
+          "date": "7 Dec 2023",
+          "price": 170,
+          "d1": -0.05,
+          "is_ara": false
+        },
+        {
+          "ticker": "DGWG",
+          "name": "PT Delta Giri Wacana Tbk",
+          "date": "13 Jan 2025",
+          "price": 230,
+          "d1": 0.24,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT MNC Sekuritas",
+      "total_ipos": 11,
+      "ara_count": 4,
+      "ara_rate": 0.36363636363636365,
+      "avg_1d": 0.15,
+      "avg_1w": 0.09999999999999999,
+      "avg_1m": 0.24636363636363637,
+      "avg_6m": 0.014545454545454544,
+      "avg_1y": 0.03299999999999999,
+      "stocks": [
+        {
+          "ticker": "SMIL",
+          "name": "PT Sarana Mitra Luas Tbk",
+          "date": "12 May 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "MSIE",
+          "name": "PT Multisarana Intan Eduka Tbk",
+          "date": "10 Aug 2023",
+          "price": 100,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "UDNG",
+          "name": "PT Agro Bahari Nusantara Tbk",
+          "date": "31 Oct 2023",
+          "price": 100,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "SMLE",
+          "name": "PT Sinergi Multi Lestarindo Tbk",
+          "date": "10 Jan 2024",
+          "price": 175,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "TOSK",
+          "name": "PT Topindo Solusi Komunika Tbk",
+          "date": "7 Feb 2024",
+          "price": 125,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "MEJA",
+          "name": "PT Harta Djaya Karya Tbk",
+          "date": "12 Feb 2024",
+          "price": 103,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "BAIK",
+          "name": "PT Bersama Mencapai Puncak Tbk",
+          "date": "15 Feb 2024",
+          "price": 278,
+          "d1": -0.24,
+          "is_ara": false
+        },
+        {
+          "ticker": "SPRE",
+          "name": "PT Soraya Berjaya Indonesia Tbk",
+          "date": "3 Jul 2024",
+          "price": 125,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "PART",
+          "name": "PT Cipta Perdana Lancar Tbk",
+          "date": "5 Jul 2024",
+          "price": 105,
+          "d1": 0.25,
+          "is_ara": false
+        },
+        {
+          "ticker": "NAIK",
+          "name": "PT Adiwarna Anugerah Abadi Tbk",
+          "date": "13 Nov 2024",
+          "price": 107,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "DKHH",
+          "name": "PT Cipta Sarana Medika Tbk",
+          "date": "8 May 2025",
+          "price": 132,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Lotus Andalan Sekuritas",
+      "total_ipos": 9,
+      "ara_count": 6,
+      "ara_rate": 0.6666666666666666,
+      "avg_1d": 0.23111111111111113,
+      "avg_1w": 0.6044444444444443,
+      "avg_1m": 0.65,
+      "avg_6m": 1.2511111111111113,
+      "avg_1y": 1.9585714285714286,
+      "stocks": [
+        {
+          "ticker": "PEVE",
+          "name": "PT Penta Valent Tbk",
+          "date": "24 Jan 2023",
+          "price": 149,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "FWCT",
+          "name": "PT Wijaya Cahaya Timber Tbk",
+          "date": "1 Feb 2023",
+          "price": 118,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "CHIP",
+          "name": "PT Pelita Teknologi Global Tbk",
+          "date": "8 Feb 2023",
+          "price": 160,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "HBAT",
+          "name": "PT Minahasa Membangun Hebat Tbk",
+          "date": "7 Aug 2023",
+          "price": 108,
+          "d1": -0.09,
+          "is_ara": false
+        },
+        {
+          "ticker": "MKAP",
+          "name": "PT Multikarya Asia Pasifik Raya Tbk",
+          "date": "12 Feb 2024",
+          "price": 115,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "BLES",
+          "name": "PT Superior Prima Sukses Tbk",
+          "date": "8 Jul 2024",
+          "price": 183,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "LABS",
+          "name": "PT UBC Medical Indonesia Tbk",
+          "date": "10 Jul 2024",
+          "price": 135,
+          "d1": 0.01,
+          "is_ara": false
+        },
+        {
+          "ticker": "CHEK",
+          "name": "PT Diastika Biotekindo Tbk",
+          "date": "10 Jul 2025",
+          "price": 128,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "MERI",
+          "name": "PT Merry Riana Edukasi Tbk",
+          "date": "10 Jul 2025",
+          "price": 128,
+          "d1": 0.34,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Mandiri Sekuritas",
+      "total_ipos": 9,
+      "ara_count": 2,
+      "ara_rate": 0.2222222222222222,
+      "avg_1d": 0.09333333333333334,
+      "avg_1w": 0.17,
+      "avg_1m": 0.21444444444444444,
+      "avg_6m": 0.54875,
+      "avg_1y": 0.8316666666666666,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "CNMA",
+          "name": "PT Nusantara Sejahtera Raya Tbk",
+          "date": "2 Aug 2023",
+          "price": 270,
+          "d1": 0.17,
+          "is_ara": false
+        },
+        {
+          "ticker": "MDIY",
+          "name": "PT Daya Intiguna Yasa Tbk",
+          "date": "19 Dec 2024",
+          "price": 1650,
+          "d1": 0.02,
+          "is_ara": false
+        },
+        {
+          "ticker": "YUPI",
+          "name": "PT Yupi Indo Jelly Gum Tbk",
+          "date": "25 Mar 2025",
+          "price": 2390,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "FORE",
+          "name": "PT Fore Kopi Indonesia Tbk",
+          "date": "14 Apr 2025",
+          "price": 188,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "MDLA",
+          "name": "PT Medela Potentia Tbk",
+          "date": "15 Apr 2025",
+          "price": 188,
+          "d1": -0.01,
+          "is_ara": false
+        },
+        {
+          "ticker": "SUPA",
+          "name": "PT Super Bank Indonesia Tbk",
+          "date": "17 Dec 2025",
+          "price": 635,
+          "d1": 0.24,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Sucor Sekuritas",
+      "total_ipos": 8,
+      "ara_count": 5,
+      "ara_rate": 0.625,
+      "avg_1d": 0.20875,
+      "avg_1w": 1.0225,
+      "avg_1m": 1.4412500000000001,
+      "avg_6m": 1.4857142857142858,
+      "avg_1y": 2.012857142857143,
+      "stocks": [
+        {
+          "ticker": "HILL",
+          "name": "PT Hillcon Tbk",
+          "date": "1 Mar 2023",
+          "price": 1250,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "AWAN",
+          "name": "PT Era Digital Media Tbk",
+          "date": "18 Apr 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "RAAM",
+          "name": "PT Tripar Multivision Plus Tbk",
+          "date": "8 May 2023",
+          "price": 234,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "CYBR",
+          "name": "PT ITSEC Asia Tbk",
+          "date": "8 Aug 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "RATU",
+          "name": "PT Raharja Energi Cepu Tbk",
+          "date": "8 Jan 2025",
+          "price": 1150,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "SUPA",
+          "name": "PT Super Bank Indonesia Tbk",
+          "date": "17 Dec 2025",
+          "price": 635,
+          "d1": 0.24,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT KB Valbury Sekuritas",
+      "total_ipos": 8,
+      "ara_count": 4,
+      "ara_rate": 0.5,
+      "avg_1d": 0.22749999999999998,
+      "avg_1w": 0.1775,
+      "avg_1m": 0.060000000000000005,
+      "avg_6m": -0.07625,
+      "avg_1y": -0.15375,
+      "stocks": [
+        {
+          "ticker": "HALO",
+          "name": "PT Haloni Jane Tbk",
+          "date": "8 Feb 2023",
+          "price": 100,
+          "d1": 0.17,
+          "is_ara": false
+        },
+        {
+          "ticker": "SMIL",
+          "name": "PT Sarana Mitra Luas Tbk",
+          "date": "12 May 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "MSIE",
+          "name": "PT Multisarana Intan Eduka Tbk",
+          "date": "10 Aug 2023",
+          "price": 100,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "IOTF",
+          "name": "PT Sumber Sinergi Makmur Tbk",
+          "date": "6 Oct 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "NICE",
+          "name": "PT Adhi Kartiko Pratama Tbk",
+          "date": "9 Jan 2024",
+          "price": 438,
+          "d1": 0.2,
+          "is_ara": false
+        },
+        {
+          "ticker": "PART",
+          "name": "PT Cipta Perdana Lancar Tbk",
+          "date": "5 Jul 2024",
+          "price": 105,
+          "d1": 0.25,
+          "is_ara": false
+        },
+        {
+          "ticker": "ISEA",
+          "name": "PT Indo American Seafoods Tbk",
+          "date": "8 Jul 2024",
+          "price": 250,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "GOLF",
+          "name": "PT Intra Golflink Resorts Tbk",
+          "date": "8 Jul 2024",
+          "price": 200,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Erdikha Elit Sekuritas",
+      "total_ipos": 8,
+      "ara_count": 2,
+      "ara_rate": 0.25,
+      "avg_1d": 0.13125,
+      "avg_1w": 0.05125,
+      "avg_1m": 0.11124999999999999,
+      "avg_6m": -0.09625,
+      "avg_1y": 0.3275,
+      "stocks": [
+        {
+          "ticker": "VAST",
+          "name": "PT Vastland Indonesia Tbk",
+          "date": "8 Feb 2023",
+          "price": 108,
+          "d1": -0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "SMIL",
+          "name": "PT Sarana Mitra Luas Tbk",
+          "date": "12 May 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "GRIA",
+          "name": "PT Ingria Pratama Capitalindo Tbk",
+          "date": "8 Aug 2023",
+          "price": 120,
+          "d1": -0.02,
+          "is_ara": false
+        },
+        {
+          "ticker": "RGAS",
+          "name": "PT Kian Santang Muliatama Tbk",
+          "date": "8 Nov 2023",
+          "price": 120,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "SMLE",
+          "name": "PT Sinergi Multi Lestarindo Tbk",
+          "date": "10 Jan 2024",
+          "price": 175,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "TOSK",
+          "name": "PT Topindo Solusi Komunika Tbk",
+          "date": "7 Feb 2024",
+          "price": 125,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "MEJA",
+          "name": "PT Harta Djaya Karya Tbk",
+          "date": "12 Feb 2024",
+          "price": 103,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "PART",
+          "name": "PT Cipta Perdana Lancar Tbk",
+          "date": "5 Jul 2024",
+          "price": 105,
+          "d1": 0.25,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT BRI Danareksa Sekuritas",
+      "total_ipos": 7,
+      "ara_count": 3,
+      "ara_rate": 0.42857142857142855,
+      "avg_1d": 0.15142857142857144,
+      "avg_1w": 0.37714285714285717,
+      "avg_1m": 0.8942857142857142,
+      "avg_6m": 1.9514285714285715,
+      "avg_1y": 5.26,
+      "stocks": [
+        {
+          "ticker": "CUAN",
+          "name": "PT Petrindo Jaya Kreasi Tbk",
+          "date": "8 Mar 2023",
+          "price": 220,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "MSJA",
+          "name": "PT Multi Spunindo Jaya Tbk",
+          "date": "10 Jan 2024",
+          "price": 300,
+          "d1": 0.15,
+          "is_ara": false
+        },
+        {
+          "ticker": "UNTD",
+          "name": "PT Terang Dunia Internusa Tbk",
+          "date": "7 Feb 2024",
+          "price": 240,
+          "d1": -0.03,
+          "is_ara": false
+        },
+        {
+          "ticker": "BOAT",
+          "name": "PT Newport Marine Services Tbk",
+          "date": "12 Nov 2024",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "DGWG",
+          "name": "PT Delta Giri Wacana Tbk",
+          "date": "13 Jan 2025",
+          "price": 230,
+          "d1": 0.24,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Indo Premier Sekuritas",
+      "total_ipos": 6,
+      "ara_count": 2,
+      "ara_rate": 0.3333333333333333,
+      "avg_1d": 0.155,
+      "avg_1w": 0.11,
+      "avg_1m": 0.19666666666666666,
+      "avg_6m": 0.39666666666666667,
+      "avg_1y": -0.15,
+      "stocks": [
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "CNMA",
+          "name": "PT Nusantara Sejahtera Raya Tbk",
+          "date": "2 Aug 2023",
+          "price": 270,
+          "d1": 0.17,
+          "is_ara": false
+        },
+        {
+          "ticker": "MUTU",
+          "name": "PT Mutuagung Lestari Tbk",
+          "date": "9 Aug 2023",
+          "price": 108,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "MSTI",
+          "name": "PT Mastersystem Infotama Tbk",
+          "date": "8 Nov 2023",
+          "price": 1355,
+          "d1": 0.07,
+          "is_ara": false
+        },
+        {
+          "ticker": "MDLA",
+          "name": "PT Medela Potentia Tbk",
+          "date": "15 Apr 2025",
+          "price": 188,
+          "d1": -0.01,
+          "is_ara": false
+        },
+        {
+          "ticker": "EMAS",
+          "name": "PT Merdeka Gold Resources Tbk",
+          "date": "23 Sep 2025",
+          "price": 2880,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Mirae Asset Sekuritas Indonesia",
+      "total_ipos": 6,
+      "ara_count": 1,
+      "ara_rate": 0.16666666666666666,
+      "avg_1d": 0.06166666666666667,
+      "avg_1w": 0.14666666666666667,
+      "avg_1m": 0.07333333333333333,
+      "avg_6m": 0.26666666666666666,
+      "avg_1y": 0.2316666666666667,
+      "stocks": [
+        {
+          "ticker": "BMBL",
+          "name": "PT Lavender Bina Cendikia Tbk",
+          "date": "11 Jan 2023",
+          "price": 188,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "HILL",
+          "name": "PT Hillcon Tbk",
+          "date": "1 Mar 2023",
+          "price": 1250,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "ERAL",
+          "name": "PT Sinar Eka Selaras Tbk",
+          "date": "8 Aug 2023",
+          "price": 390,
+          "d1": 0.03,
+          "is_ara": false
+        },
+        {
+          "ticker": "CYBR",
+          "name": "PT ITSEC Asia Tbk",
+          "date": "8 Aug 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "UNTD",
+          "name": "PT Terang Dunia Internusa Tbk",
+          "date": "7 Feb 2024",
+          "price": 240,
+          "d1": -0.03,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Panin Sekuritas Tbk",
+      "total_ipos": 5,
+      "ara_count": 3,
+      "ara_rate": 0.6,
+      "avg_1d": 0.21800000000000003,
+      "avg_1w": 0.21000000000000002,
+      "avg_1m": 0.15,
+      "avg_6m": 0.354,
+      "avg_1y": 0.67,
+      "stocks": [
+        {
+          "ticker": "CBPE",
+          "name": "PT Citra Buana Prasida Tbk",
+          "date": "6 Jan 2023",
+          "price": 150,
+          "d1": -0.01,
+          "is_ara": false
+        },
+        {
+          "ticker": "MPXL",
+          "name": "PT MPX Logistics International Tbk",
+          "date": "9 May 2023",
+          "price": 108,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "KLAS",
+          "name": "PT Pelayaran Kurnia Lautan Semesta Tbk",
+          "date": "12 Jun 2023",
+          "price": 146,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "AREA",
+          "name": "PT Dunia Virtual Online Tbk",
+          "date": "1 Apr 2024",
+          "price": 131,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "GUNA",
+          "name": "PT Gunanusa Eramandiri Tbk",
+          "date": "9 Jul 2024",
+          "price": 150,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Henan Putihrai Sekuritas",
+      "total_ipos": 4,
+      "ara_count": 4,
+      "ara_rate": 1.0,
+      "avg_1d": 0.275,
+      "avg_1w": 2.085,
+      "avg_1m": 5.42,
+      "avg_6m": 6.61,
+      "avg_1y": 13.186666666666667,
+      "stocks": [
+        {
+          "ticker": "CUAN",
+          "name": "PT Petrindo Jaya Kreasi Tbk",
+          "date": "8 Mar 2023",
+          "price": 220,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "DAAZ",
+          "name": "PT Daaz Bara Lestari Tbk",
+          "date": "11 Nov 2024",
+          "price": 880,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "RATU",
+          "name": "PT Raharja Energi Cepu Tbk",
+          "date": "8 Jan 2025",
+          "price": 1150,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "CDIA",
+          "name": "PT Chandra Daya Investasi Tbk",
+          "date": "9 Jul 2025",
+          "price": 190,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Aartha Sekuritas Indonesia",
+      "total_ipos": 4,
+      "ara_count": 3,
+      "ara_rate": 0.75,
+      "avg_1d": 0.2875,
+      "avg_1w": 0.85,
+      "avg_1m": 1.4200000000000002,
+      "avg_6m": -0.515,
+      "avg_1y": -0.605,
+      "stocks": [
+        {
+          "ticker": "SAGE",
+          "name": "PT Saptausaha Gemilangindah Tbk",
+          "date": "8 Mar 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "WIDI",
+          "name": "PT Widiant Jaya Krenindo Tbk",
+          "date": "10 Jul 2023",
+          "price": 100,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "STRK",
+          "name": "PT Lovina Beach Brewery Tbk",
+          "date": "10 Oct 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "ATLA",
+          "name": "PT Atlantis Subsea Indonesia Tbk",
+          "date": "16 Apr 2024",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Ciptadana Sekuritas Asia",
+      "total_ipos": 4,
+      "ara_count": 2,
+      "ara_rate": 0.5,
+      "avg_1d": 0.205,
+      "avg_1w": 0.8524999999999999,
+      "avg_1m": 4.0225,
+      "avg_6m": 8.105,
+      "avg_1y": 0.04,
+      "stocks": [
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "VKTR",
+          "name": "PT VKTR Teknologi Mobilitas Tbk",
+          "date": "19 Jun 2023",
+          "price": 100,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "ALII",
+          "name": "PT Ancara Logistics Indonesia Tbk",
+          "date": "7 Feb 2024",
+          "price": 272,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "COIN",
+          "name": "PT Indokripto Koin Semesta Tbk",
+          "date": "9 Jul 2025",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT BNI Sekuritas",
+      "total_ipos": 4,
+      "ara_count": 2,
+      "ara_rate": 0.5,
+      "avg_1d": 0.16749999999999998,
+      "avg_1w": 1.075,
+      "avg_1m": 3.15,
+      "avg_6m": 4.555,
+      "avg_1y": 4.336666666666667,
+      "stocks": [
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "ERAL",
+          "name": "PT Sinar Eka Selaras Tbk",
+          "date": "8 Aug 2023",
+          "price": 390,
+          "d1": 0.03,
+          "is_ara": false
+        },
+        {
+          "ticker": "BREN",
+          "name": "PT Barito Renewables Energy Tbk",
+          "date": "9 Oct 2023",
+          "price": 780,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "CDIA",
+          "name": "PT Chandra Daya Investasi Tbk",
+          "date": "9 Jul 2025",
+          "price": 190,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Panca Global Sekuritas",
+      "total_ipos": 4,
+      "ara_count": 2,
+      "ara_rate": 0.5,
+      "avg_1d": 0.07499999999999998,
+      "avg_1w": 0.5525,
+      "avg_1m": 0.5125000000000001,
+      "avg_6m": -0.305,
+      "avg_1y": -0.39999999999999997,
+      "stocks": [
+        {
+          "ticker": "KOCI",
+          "name": "PT Kokoh Exa Nusantara Tbk",
+          "date": "6 Oct 2023",
+          "price": 120,
+          "d1": -0.3,
+          "is_ara": false
+        },
+        {
+          "ticker": "STRK",
+          "name": "PT Lovina Beach Brewery Tbk",
+          "date": "10 Oct 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "MANG",
+          "name": "PT Manggung Polahraya Tbk",
+          "date": "11 Jan 2024",
+          "price": 100,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "ATLA",
+          "name": "PT Atlantis Subsea Indonesia Tbk",
+          "date": "16 Apr 2024",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT OCBC Sekuritas Indonesia",
+      "total_ipos": 4,
+      "ara_count": 1,
+      "ara_rate": 0.25,
+      "avg_1d": 0.13749999999999998,
+      "avg_1w": 0.6175,
+      "avg_1m": 1.83,
+      "avg_6m": 1.9625000000000001,
+      "avg_1y": 0.06666666666666667,
+      "stocks": [
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "IKPM",
+          "name": "PT Ikapharmindo Putramas Tbk",
+          "date": "8 Nov 2023",
+          "price": 165,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "HGII",
+          "name": "PT Hero Global Investment Tbk",
+          "date": "9 Jan 2025",
+          "price": 200,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "CDIA",
+          "name": "PT Chandra Daya Investasi Tbk",
+          "date": "9 Jul 2025",
+          "price": 190,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Surya Fajar Sekuritas",
+      "total_ipos": 4,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.14750000000000002,
+      "avg_1w": 0.1225,
+      "avg_1m": 0.7575,
+      "avg_6m": 0.2425,
+      "avg_1y": 0.010000000000000009,
+      "stocks": [
+        {
+          "ticker": "NAYZ",
+          "name": "PT Hassana Boga Sejahtera Tbk",
+          "date": "6 Feb 2023",
+          "price": 100,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "TRON",
+          "name": "PT Teknologi Karya Digital Nusa Tbk",
+          "date": "8 Mar 2023",
+          "price": 180,
+          "d1": 0.31,
+          "is_ara": false
+        },
+        {
+          "ticker": "HAJJ",
+          "name": "PT Arsy Buana Travelindo Tbk",
+          "date": "5 Apr 2023",
+          "price": 140,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "VISI",
+          "name": "PT Satu Visi Putra Tbk",
+          "date": "27 Feb 2024",
+          "price": 120,
+          "d1": 0.28,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Indo Capital Sekuritas",
+      "total_ipos": 4,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": -0.0475,
+      "avg_1w": -0.08750000000000001,
+      "avg_1m": -0.2825,
+      "avg_6m": 0.022499999999999992,
+      "avg_1y": -0.49,
+      "stocks": [
+        {
+          "ticker": "FUTR",
+          "name": "PT Lini Imaji Kreasi Ekosistem Tbk",
+          "date": "27 Feb 2023",
+          "price": 100,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "MENN",
+          "name": "PT Menn Teknologi Indonesia Tbk",
+          "date": "18 Apr 2023",
+          "price": 78,
+          "d1": -0.09,
+          "is_ara": false
+        },
+        {
+          "ticker": "DOOH",
+          "name": "PT Era Media Sejahtera Tbk",
+          "date": "8 May 2023",
+          "price": 100,
+          "d1": 0.05,
+          "is_ara": false
+        },
+        {
+          "ticker": "PPRI",
+          "name": "PT Paperocks Indonesia Tbk",
+          "date": "8 Aug 2023",
+          "price": 140,
+          "d1": -0.15,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Victoria Sekuritas Indonesia",
+      "total_ipos": 3,
+      "ara_count": 3,
+      "ara_rate": 1.0,
+      "avg_1d": 0.31,
+      "avg_1w": 0.11,
+      "avg_1m": -0.10333333333333333,
+      "avg_6m": -0.2233333333333333,
+      "avg_1y": -0.3233333333333333,
+      "stocks": [
+        {
+          "ticker": "TYRE",
+          "name": "PT King Tire Indonesia Tbk",
+          "date": "8 May 2023",
+          "price": 138,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "RMKO",
+          "name": "PT Royaltama Mulia Kontraktorindo Tbk",
+          "date": "31 Jul 2023",
+          "price": 450,
+          "d1": 0.24,
+          "is_ara": true
+        },
+        {
+          "ticker": "SMGA",
+          "name": "PT Sumber Mineral Global Abadi Tbk",
+          "date": "30 Jan 2024",
+          "price": 105,
+          "d1": 0.34,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT RHB Sekuritas Indonesia",
+      "total_ipos": 3,
+      "ara_count": 2,
+      "ara_rate": 0.6666666666666666,
+      "avg_1d": 0.16333333333333333,
+      "avg_1w": -0.16666666666666666,
+      "avg_1m": -0.36666666666666664,
+      "avg_6m": -0.58,
+      "avg_1y": -0.45,
+      "stocks": [
+        {
+          "ticker": "CBRE",
+          "name": "PT Cakra Buana Resources Energi Tbk",
+          "date": "9 Jan 2023",
+          "price": 108,
+          "d1": 0.34,
+          "is_ara": true
+        },
+        {
+          "ticker": "MPIX",
+          "name": "PT Mitra Pedagang Indonesia Tbk",
+          "date": "7 Feb 2024",
+          "price": 268,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "KAQI",
+          "name": "PT Jantra Grupo Indonesia Tbk",
+          "date": "10 Mar 2025",
+          "price": 118,
+          "d1": -0.1,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Semesta Indovest Sekuritas",
+      "total_ipos": 3,
+      "ara_count": 2,
+      "ara_rate": 0.6666666666666666,
+      "avg_1d": 0.2833333333333333,
+      "avg_1w": 0.2333333333333333,
+      "avg_1m": 0.08666666666666667,
+      "avg_6m": 0.47333333333333333,
+      "avg_1y": 0.39666666666666667,
+      "stocks": [
+        {
+          "ticker": "BDKR",
+          "name": "PT Berdikari Pondasi Perkasa Tbk",
+          "date": "3 Mar 2023",
+          "price": 200,
+          "d1": 0.15,
+          "is_ara": false
+        },
+        {
+          "ticker": "TGUK",
+          "name": "PT Platinum Wahab Nusantara Tbk",
+          "date": "10 Jul 2023",
+          "price": 110,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "GOLF",
+          "name": "PT Intra Golflink Resorts Tbk",
+          "date": "8 Jul 2024",
+          "price": 200,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT CLSA Sekuritas Indonesia",
+      "total_ipos": 3,
+      "ara_count": 1,
+      "ara_rate": 0.3333333333333333,
+      "avg_1d": 0.09333333333333332,
+      "avg_1w": 0.14666666666666667,
+      "avg_1m": 0.45999999999999996,
+      "avg_6m": 1.505,
+      "avg_1y": 3.105,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "SUPA",
+          "name": "PT Super Bank Indonesia Tbk",
+          "date": "17 Dec 2025",
+          "price": 635,
+          "d1": 0.24,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT DBS Vickers Sekuritas Indonesia",
+      "total_ipos": 3,
+      "ara_count": 1,
+      "ara_rate": 0.3333333333333333,
+      "avg_1d": 0.14333333333333334,
+      "avg_1w": 0.8300000000000001,
+      "avg_1m": 2.6366666666666667,
+      "avg_6m": 3.4499999999999997,
+      "avg_1y": 2.7649999999999997,
+      "stocks": [
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "CDIA",
+          "name": "PT Chandra Daya Investasi Tbk",
+          "date": "9 Jul 2025",
+          "price": 190,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Reliance Sekuritas Indonesia Tbk",
+      "total_ipos": 3,
+      "ara_count": 1,
+      "ara_rate": 0.3333333333333333,
+      "avg_1d": 0.17333333333333334,
+      "avg_1w": 0.2833333333333333,
+      "avg_1m": 0.3,
+      "avg_6m": -0.17666666666666667,
+      "avg_1y": -0.013333333333333341,
+      "stocks": [
+        {
+          "ticker": "HUMI",
+          "name": "PT Humpuss Maritim Internasional Tbk",
+          "date": "9 Aug 2023",
+          "price": 100,
+          "d1": 0.02,
+          "is_ara": false
+        },
+        {
+          "ticker": "MSJA",
+          "name": "PT Multi Spunindo Jaya Tbk",
+          "date": "10 Jan 2024",
+          "price": 300,
+          "d1": 0.15,
+          "is_ara": false
+        },
+        {
+          "ticker": "YOII",
+          "name": "PT Asuransi Digital Bersama Tbk",
+          "date": "8 Jan 2025",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Elit Sukses Sekuritas",
+      "total_ipos": 3,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.06333333333333334,
+      "avg_1w": -0.05000000000000001,
+      "avg_1m": -0.2333333333333333,
+      "avg_6m": -0.22666666666666666,
+      "avg_1y": 0.17,
+      "stocks": [
+        {
+          "ticker": "RSCH",
+          "name": "PT Charlie Hospital Semarang Tbk",
+          "date": "28 Aug 2023",
+          "price": 115,
+          "d1": 0.14,
+          "is_ara": false
+        },
+        {
+          "ticker": "LOPI",
+          "name": "PT Logisticsplus International Tbk",
+          "date": "11 Oct 2023",
+          "price": 100,
+          "d1": -0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "GRPH",
+          "name": "PT Griptha Putra Persada Tbk",
+          "date": "18 Jan 2024",
+          "price": 103,
+          "d1": 0.15,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Waterfront Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 2,
+      "ara_rate": 1.0,
+      "avg_1d": 0.35,
+      "avg_1w": 1.46,
+      "avg_1m": 1.28,
+      "avg_6m": -0.5,
+      "avg_1y": -0.5,
+      "stocks": [
+        {
+          "ticker": "STRK",
+          "name": "PT Lovina Beach Brewery Tbk",
+          "date": "10 Oct 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "ATLA",
+          "name": "PT Atlantis Subsea Indonesia Tbk",
+          "date": "16 Apr 2024",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Pilarmas Investindo Sekuritas",
+      "total_ipos": 2,
+      "ara_count": 2,
+      "ara_rate": 1.0,
+      "avg_1d": 0.25,
+      "avg_1w": 1.2449999999999999,
+      "avg_1m": 0.165,
+      "avg_6m": -0.61,
+      "avg_1y": -0.7,
+      "stocks": [
+        {
+          "ticker": "CGAS",
+          "name": "PT Citra Nusantara Gemilang Tbk",
+          "date": "8 Jan 2024",
+          "price": 338,
+          "d1": 0.25,
+          "is_ara": true
+        },
+        {
+          "ticker": "PJHB",
+          "name": "PT Pelayaran Jaya Hidup Baru Tbk",
+          "date": "6 Nov 2025",
+          "price": 330,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT BCA Sekuritas",
+      "total_ipos": 2,
+      "ara_count": 2,
+      "ara_rate": 1.0,
+      "avg_1d": 0.3,
+      "avg_1w": 2.1550000000000002,
+      "avg_1m": 4.115,
+      "avg_6m": 4.2700000000000005,
+      "avg_1y": null,
+      "stocks": [
+        {
+          "ticker": "CDIA",
+          "name": "PT Chandra Daya Investasi Tbk",
+          "date": "9 Jul 2025",
+          "price": 190,
+          "d1": 0.35,
+          "is_ara": true
+        },
+        {
+          "ticker": "BLOG",
+          "name": "PT Trimitra Trans Persada Tbk",
+          "date": "10 Jul 2025",
+          "price": 250,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Danatama Makmur Sekuritas",
+      "total_ipos": 2,
+      "ara_count": 1,
+      "ara_rate": 0.5,
+      "avg_1d": 0.26,
+      "avg_1w": 0.29500000000000004,
+      "avg_1m": 1.445,
+      "avg_6m": -0.35,
+      "avg_1y": -0.5,
+      "stocks": [
+        {
+          "ticker": "HALO",
+          "name": "PT Haloni Jane Tbk",
+          "date": "8 Feb 2023",
+          "price": 100,
+          "d1": 0.17,
+          "is_ara": false
+        },
+        {
+          "ticker": "SAGE",
+          "name": "PT Saptausaha Gemilangindah Tbk",
+          "date": "8 Mar 2023",
+          "price": 100,
+          "d1": 0.35,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Credit Suisse Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.02,
+      "avg_1w": 0.075,
+      "avg_1m": -0.095,
+      "avg_6m": -0.009999999999999995,
+      "avg_1y": 0.06,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Danasakti Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.03,
+      "avg_1w": 0.009999999999999998,
+      "avg_1m": 0.02500000000000001,
+      "avg_6m": 0.355,
+      "avg_1y": 0.39,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        },
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Macquarie Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.08499999999999999,
+      "avg_1w": 0.135,
+      "avg_1m": 0.305,
+      "avg_6m": 0.61,
+      "avg_1y": 0.30500000000000005,
+      "stocks": [
+        {
+          "ticker": "HILL",
+          "name": "PT Hillcon Tbk",
+          "date": "1 Mar 2023",
+          "price": 1250,
+          "d1": 0.06,
+          "is_ara": false
+        },
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT UBS Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.14,
+      "avg_1w": 0.07500000000000001,
+      "avg_1m": 0.0,
+      "avg_6m": -0.07,
+      "avg_1y": -0.24,
+      "stocks": [
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        },
+        {
+          "ticker": "CNMA",
+          "name": "PT Nusantara Sejahtera Raya Tbk",
+          "date": "2 Aug 2023",
+          "price": 270,
+          "d1": 0.17,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Maybank Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.05500000000000001,
+      "avg_1w": 0.03,
+      "avg_1m": 0.345,
+      "avg_6m": 1.4649999999999999,
+      "avg_1y": 2.9749999999999996,
+      "stocks": [
+        {
+          "ticker": "AMMN",
+          "name": "PT Amman Mineral Internasional Tbk",
+          "date": "7 Jul 2023",
+          "price": 1695,
+          "d1": 0.04,
+          "is_ara": false
+        },
+        {
+          "ticker": "MSTI",
+          "name": "PT Mastersystem Infotama Tbk",
+          "date": "8 Nov 2023",
+          "price": 1355,
+          "d1": 0.07,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Korea Investment and Sekuritas Indonesia",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": -0.024999999999999994,
+      "avg_1w": -0.165,
+      "avg_1m": -0.08499999999999999,
+      "avg_6m": -0.25,
+      "avg_1y": -0.5,
+      "stocks": [
+        {
+          "ticker": "UDNG",
+          "name": "PT Agro Bahari Nusantara Tbk",
+          "date": "31 Oct 2023",
+          "price": 100,
+          "d1": 0.1,
+          "is_ara": false
+        },
+        {
+          "ticker": "PMUI",
+          "name": "PT Prima Multi Usaha Indonesia Tbk",
+          "date": "10 Jul 2025",
+          "price": 180,
+          "d1": -0.15,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT CIMB Niaga Sekuritas",
+      "total_ipos": 2,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.01,
+      "avg_1w": -0.09,
+      "avg_1m": -0.16,
+      "avg_6m": -0.195,
+      "avg_1y": -0.39,
+      "stocks": [
+        {
+          "ticker": "MDIY",
+          "name": "PT Daya Intiguna Yasa Tbk",
+          "date": "19 Dec 2024",
+          "price": 1650,
+          "d1": 0.02,
+          "is_ara": false
+        },
+        {
+          "ticker": "YUPI",
+          "name": "PT Yupi Indo Jelly Gum Tbk",
+          "date": "25 Mar 2025",
+          "price": 2390,
+          "d1": 0.0,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT CGS International Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 1,
+      "ara_rate": 1.0,
+      "avg_1d": 0.25,
+      "avg_1w": 2.03,
+      "avg_1m": 5.7,
+      "avg_6m": 3.7,
+      "avg_1y": 1.7,
+      "stocks": [
+        {
+          "ticker": "DAAZ",
+          "name": "PT Daaz Bara Lestari Tbk",
+          "date": "11 Nov 2024",
+          "price": 880,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT OSO Sekuritas",
+      "total_ipos": 1,
+      "ara_count": 1,
+      "ara_rate": 1.0,
+      "avg_1d": 0.25,
+      "avg_1w": 0.7,
+      "avg_1m": 0.77,
+      "avg_6m": 0.03,
+      "avg_1y": 0.12,
+      "stocks": [
+        {
+          "ticker": "OBAT",
+          "name": "PT Brigit Biofarmaka Teknologi Tbk",
+          "date": "13 Jan 2025",
+          "price": 350,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT TRIMEGAH SEKURITAS INDONESIA Tbk",
+      "total_ipos": 1,
+      "ara_count": 1,
+      "ara_rate": 1.0,
+      "avg_1d": 0.25,
+      "avg_1w": 2.03,
+      "avg_1m": 0.73,
+      "avg_6m": 0.44,
+      "avg_1y": null,
+      "stocks": [
+        {
+          "ticker": "PSAT",
+          "name": "PT Pancaran Samudera Transport Tbk",
+          "date": "8 Jul 2025",
+          "price": 900,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Sinarmas Sekuritas",
+      "total_ipos": 1,
+      "ara_count": 1,
+      "ara_rate": 1.0,
+      "avg_1d": 0.25,
+      "avg_1w": 0.26,
+      "avg_1m": 0.44,
+      "avg_6m": 2.3,
+      "avg_1y": null,
+      "stocks": [
+        {
+          "ticker": "EMAS",
+          "name": "PT Merdeka Gold Resources Tbk",
+          "date": "23 Sep 2025",
+          "price": 2880,
+          "d1": 0.25,
+          "is_ara": true
+        }
+      ]
+    },
+    {
+      "name": "PT Wanteg Sekuritas",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": -0.1,
+      "avg_1w": -0.36,
+      "avg_1m": -0.59,
+      "avg_6m": -0.78,
+      "avg_1y": -0.8,
+      "stocks": [
+        {
+          "ticker": "SOUL",
+          "name": "PT Mitra Tirta Buwana Tbk",
+          "date": "6 Jan 2023",
+          "price": 110,
+          "d1": -0.1,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT HSBC Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.0,
+      "avg_1w": -0.01,
+      "avg_1m": -0.09,
+      "avg_6m": 0.19,
+      "avg_1y": 0.4,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Bahana Sekuritas",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.0,
+      "avg_1w": -0.01,
+      "avg_1m": -0.09,
+      "avg_6m": 0.19,
+      "avg_1y": 0.4,
+      "stocks": [
+        {
+          "ticker": "PGEO",
+          "name": "PT Pertamina Geothermal Energy Tbk",
+          "date": "24 Feb 2023",
+          "price": 875,
+          "d1": 0.0,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Yulie Sekuritas Indonesia Tbk",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.06,
+      "avg_1w": 0.03,
+      "avg_1m": 0.14,
+      "avg_6m": 0.52,
+      "avg_1y": 0.38,
+      "stocks": [
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Phillip Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.06,
+      "avg_1w": 0.03,
+      "avg_1m": 0.14,
+      "avg_6m": 0.52,
+      "avg_1y": 0.38,
+      "stocks": [
+        {
+          "ticker": "NSSS",
+          "name": "PT Nusantara Sawit Sejahtera Tbk",
+          "date": "10 Mar 2023",
+          "price": 127,
+          "d1": 0.06,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT BNP Paribas Securities Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.04,
+      "avg_1w": 0.16,
+      "avg_1m": -0.1,
+      "avg_6m": -0.21,
+      "avg_1y": -0.28,
+      "stocks": [
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Citigroup Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.04,
+      "avg_1w": 0.16,
+      "avg_1m": -0.1,
+      "avg_6m": -0.21,
+      "avg_1y": -0.28,
+      "stocks": [
+        {
+          "ticker": "NCKL",
+          "name": "PT Trimegah Bangun Persada Tbk",
+          "date": "12 Apr 2023",
+          "price": 1250,
+          "d1": 0.04,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Aldiracita Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.11,
+      "avg_1w": 0.01,
+      "avg_1m": -0.01,
+      "avg_6m": -0.1,
+      "avg_1y": -0.32,
+      "stocks": [
+        {
+          "ticker": "MBMA",
+          "name": "PT Merdeka Battery Materials Tbk",
+          "date": "18 Apr 2023",
+          "price": 795,
+          "d1": 0.11,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT J.P. Morgan Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.17,
+      "avg_1w": 0.14,
+      "avg_1m": 0.01,
+      "avg_6m": -0.04,
+      "avg_1y": -0.16,
+      "stocks": [
+        {
+          "ticker": "CNMA",
+          "name": "PT Nusantara Sejahtera Raya Tbk",
+          "date": "2 Aug 2023",
+          "price": 270,
+          "d1": 0.17,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Binaartha Sekuritas",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.18,
+      "avg_1w": 0.16,
+      "avg_1m": 0.04,
+      "avg_6m": 0.36,
+      "avg_1y": 0.35,
+      "stocks": [
+        {
+          "ticker": "LIVE",
+          "name": "PT Homeco Victoria Makmur Tbk",
+          "date": "12 Feb 2024",
+          "price": 148,
+          "d1": 0.18,
+          "is_ara": false
+        }
+      ]
+    },
+    {
+      "name": "PT Profindo Sekuritas Indonesia",
+      "total_ipos": 1,
+      "ara_count": 0,
+      "ara_rate": 0.0,
+      "avg_1d": 0.07,
+      "avg_1w": 0.02,
+      "avg_1m": 0.0,
+      "avg_6m": 0.02,
+      "avg_1y": 1.92,
+      "stocks": [
+        {
+          "ticker": "PTMR",
+          "name": "PT Master Print Tbk",
+          "date": "8 Oct 2024",
+          "price": 128,
+          "d1": 0.07,
+          "is_ara": false
+        }
+      ]
+    }
+  ]
+}

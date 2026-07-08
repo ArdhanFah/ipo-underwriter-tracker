@@ -1,0 +1,20 @@
+# npm dependencies
+node_modules/
+
+# build outputs
+dist/
+dist_website/
+
+# Astro files
+.astro/
+
+# Python cache / test files
+__pycache__/
+*.pyc
+test_fetch.py
+scrape_idx.py
+
+# Local env files
+.env
+.env.*
+.DS_Store
