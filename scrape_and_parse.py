@@ -1,4 +1,3 @@
-import urllib.request
 import re
 from html.parser import HTMLParser
 import json
@@ -122,13 +121,20 @@ def scrape_and_process():
                 print("E-IPO fetch returned empty/failed. Retaining existing active E-IPOs.")
                 active_ipos = existing_active
                 
+            # Scrape IHSG data in fallback
+            ihsg_data = fetch_ihsg_data()
+            if not ihsg_data:
+                print("IHSG fetch returned empty/failed. Retaining existing IHSG data.")
+                ihsg_data = existing_data.get("ihsg", None)
+
             existing_data["active_ipos"] = active_ipos
+            existing_data["ihsg"] = ihsg_data
             existing_data["last_updated"] = os.popen("date -u +'%Y-%m-%dT%H:%M:%SZ'").read().strip()
             
             os.makedirs("public", exist_ok=True)
             with open("public/data.json", "w") as f:
                 json.dump(existing_data, f, indent=2)
-            print("Successfully updated active E-IPOs in existing public/data.json.")
+            print("Successfully updated active E-IPOs and IHSG in existing public/data.json.")
             return True
         except Exception as ex:
             print(f"Fallback failed: {ex}")
@@ -266,12 +272,24 @@ def scrape_and_process():
         print("E-IPO fetch returned empty/failed. Retaining existing active E-IPOs.")
         active_ipos = existing_active
 
+    # Scrape IHSG data
+    ihsg_data = fetch_ihsg_data()
+    if not ihsg_data:
+        print("IHSG fetch returned empty/failed. Retaining existing IHSG data.")
+        try:
+            with open("public/data.json", "r") as f:
+                ihsg_data = json.load(f).get("ihsg", None)
+        except Exception as ex:
+            print(f"Failed to load existing IHSG data: {ex}")
+            ihsg_data = None
+
     output_data = {
         "last_updated": os.popen("date -u +'%Y-%m-%dT%H:%M:%SZ'").read().strip(),
         "total_ipos": len(ipo_list),
         "ipos": ipo_list,
         "active_ipos": active_ipos,
-        "underwriters": underwriter_list
+        "underwriters": underwriter_list,
+        "ihsg": ihsg_data
     }
 
     # Ensure public folder exists
@@ -461,6 +479,61 @@ def fetch_active_ipos():
     except Exception as e:
         print(f"Error scraping E-IPOs: {e}")
         return []
+
+def fetch_ihsg_data():
+    print("Fetching IHSG (Jakarta Composite Index) data from Yahoo Finance...")
+    try:
+        scraper = cloudscraper.create_scraper()
+        # Querying 30 days of daily data for ^JKSE (IHSG)
+        url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EJKSE?interval=1d&range=30d"
+        response = scraper.get(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}, timeout=15)
+        if response.status_code == 200:
+            res_json = response.json()
+            chart = res_json.get("chart", {}).get("result", [])[0]
+            indicators = chart.get("indicators", {}).get("quote", [])[0]
+            close_prices = indicators.get("close", [])
+            timestamps = chart.get("timestamp", [])
+            
+            history = []
+            if timestamps and close_prices:
+                for t, p in zip(timestamps, close_prices):
+                    if p is not None:
+                        import datetime
+                        date_str = datetime.datetime.fromtimestamp(t).strftime('%Y-%m-%d')
+                        history.append({"date": date_str, "value": round(p, 2)})
+            
+            if not history:
+                return None
+                
+            # Latest value
+            latest_val = history[-1]["value"]
+            
+            # Daily change calculation
+            prev_val = history[-2]["value"] if len(history) > 1 else latest_val
+            change_points = round(latest_val - prev_val, 2)
+            change_percent = round((change_points / prev_val) * 100, 2) if prev_val else 0.0
+            
+            # Check meta for real-time market price updates if available
+            meta = chart.get("meta", {})
+            current_price = meta.get("regularMarketPrice")
+            previous_close = meta.get("previousClose")
+            if current_price is not None and previous_close is not None:
+                latest_val = round(current_price, 2)
+                change_points = round(current_price - previous_close, 2)
+                change_percent = round((change_points / previous_close) * 100, 2)
+                
+            return {
+                "latest_value": latest_val,
+                "change_points": change_points,
+                "change_percent": change_percent,
+                "history": history
+            }
+        else:
+            print(f"Failed to fetch IHSG: status code {response.status_code}")
+            return None
+    except Exception as e:
+        print(f"Error fetching IHSG data: {e}")
+        return None
 
 if __name__ == "__main__":
     scrape_and_process()

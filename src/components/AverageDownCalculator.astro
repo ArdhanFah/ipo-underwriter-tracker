@@ -1,0 +1,535 @@
+---
+// AverageDownCalculator.astro
+// Premium, large, and highly attractive Average Down Calculator with glassmorphism and clean typography.
+---
+
+<div class="calculator-card">
+  <!-- Glowing subtle backgrounds -->
+  <div class="glow-effect"></div>
+  
+  <div class="calc-header">
+    <div class="calc-title-row">
+      <div class="icon-wrapper">
+        <svg class="calc-icon" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="24" height="24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
+        </svg>
+      </div>
+      <h2>Kalkulator Average Down</h2>
+    </div>
+    <p>Simulasikan rata-rata harga saham Anda setelah pembelian beberapa kali dengan antarmuka instan.</p>
+  </div>
+
+  <div class="calc-body">
+    <!-- Left Column: Input Rows -->
+    <div class="calc-inputs-column">
+      <span class="column-title">Daftar Pembelian Anda</span>
+      
+      <div id="calculator-rows" class="rows-container">
+        <!-- Row 1 -->
+        <div class="calc-row">
+          <div class="input-group">
+            <label>Harga Beli (Rp)</label>
+            <input 
+              type="number" 
+              class="input-price" 
+              placeholder="1500" 
+              min="0"
+            />
+          </div>
+          <div class="input-group">
+            <label>Jumlah Lot</label>
+            <input 
+              type="number" 
+              class="input-lots" 
+              placeholder="10" 
+              min="0"
+            />
+          </div>
+          <button 
+            type="button" 
+            class="btn-remove" 
+            aria-label="Hapus baris"
+          >
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button 
+        type="button" 
+        id="btn-add-row" 
+        class="btn-add"
+      >
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        Tambah Transaksi Beli
+      </button>
+    </div>
+
+    <!-- Right Column: Results Summary -->
+    <div class="calc-results-column">
+      <span class="column-title">Ringkasan Hasil</span>
+      
+      <div class="results-container">
+        <!-- Highlighted Average Price Panel -->
+        <div class="avg-price-panel">
+          <span class="result-label">Harga Rata-Rata Baru</span>
+          <div id="res-avg-price" class="result-value-large">Rp 0</div>
+        </div>
+
+        <div class="result-grid">
+          <div class="grid-card">
+            <span class="result-label">Total Lot</span>
+            <span id="res-total-lots" class="result-value">0 Lot</span>
+          </div>
+          <div class="grid-card">
+            <span class="result-label">Total Lembar</span>
+            <span id="res-total-shares" class="result-value">0 Lembar</span>
+          </div>
+        </div>
+
+        <div class="capital-panel">
+          <div class="flex-row-space">
+            <span class="result-label">Total Modal Investasi</span>
+            <span id="res-total-capital" class="result-value-medium">Rp 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-note">
+        * Kalkulasi ini dihitung secara instan pada browser Anda dan belum mencakup pajak/fee transaksi sekuritas.
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .calculator-card {
+    position: relative;
+    width: 100%;
+    max-width: 940px;
+    background: linear-gradient(145deg, var(--bg-card) 0%, rgba(15, 23, 42, 0.01) 100%);
+    color: var(--fg-primary);
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid var(--border-light);
+    box-shadow: 
+      0 20px 40px -15px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    font-family: inherit;
+    transition: var(--transition-smooth);
+    margin: 1.5rem auto;
+    overflow: hidden;
+  }
+
+  html[data-theme="dark"] .calculator-card {
+    background: linear-gradient(145deg, var(--bg-card) 0%, rgba(24, 24, 27, 0.8) 100%);
+    border-color: var(--border-color);
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Subtle background radial glow */
+  .glow-effect {
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .calc-header {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2.25rem;
+  }
+
+  .calc-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--accent-green-light);
+    color: var(--accent-green);
+    border-radius: 10px;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+
+  .calc-icon {
+    flex-shrink: 0;
+  }
+
+  .calc-header h2 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: var(--fg-primary);
+  }
+
+  .calc-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  .calc-body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .calc-body {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .column-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 1.25rem;
+  }
+
+  .rows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.85rem;
+    background: rgba(15, 23, 42, 0.02);
+    border: 1px solid var(--border-light);
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    transition: var(--transition-smooth);
+  }
+
+  html[data-theme="dark"] .calc-row {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .input-group label {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .input-group input {
+    width: 100%;
+    background: var(--bg-canvas);
+    color: var(--fg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    outline: none;
+  }
+
+  .input-group input:focus {
+    border-color: var(--accent-green);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  }
+
+  .btn-remove {
+    background: transparent;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 10px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+  }
+
+  .btn-remove:hover {
+    color: var(--accent-red);
+    background: var(--accent-red-light);
+  }
+
+  .btn-remove.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .btn-add {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.85rem;
+    background: var(--bg-card);
+    color: var(--fg-primary);
+    border: 1.5px dashed var(--border-color);
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: var(--transition-smooth);
+  }
+
+  .btn-add:hover {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    background: var(--accent-green-light);
+    transform: translateY(-1px);
+  }
+
+  .calc-results-column {
+    background: rgba(15, 23, 42, 0.015);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 350px;
+  }
+
+  html[data-theme="dark"] .calc-results-column {
+    background: rgba(255, 255, 255, 0.01);
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .result-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .result-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Premium Highlighted Average Price Panel */
+  .avg-price-panel {
+    background: linear-gradient(135deg, var(--accent-green-light) 0%, rgba(16, 185, 129, 0.02) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .result-value-large {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent-green);
+    letter-spacing: -0.03em;
+    margin-top: 0.35rem;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+  }
+
+  .result-value {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--fg-primary);
+    margin-top: 0.25rem;
+  }
+
+  .result-value-medium {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--fg-primary);
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .grid-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 1rem;
+  }
+
+  html[data-theme="dark"] .grid-card {
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .capital-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
+  }
+
+  html[data-theme="dark"] .capital-panel {
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .flex-row-space {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .calc-note {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 2rem;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const rowsContainer = document.getElementById('calculator-rows');
+    const btnAddRow = document.getElementById('btn-add-row');
+    
+    // Result elements
+    const resAvgPrice = document.getElementById('res-avg-price');
+    const resTotalLots = document.getElementById('res-total-lots');
+    const resTotalShares = document.getElementById('res-total-shares');
+    const resTotalCapital = document.getElementById('res-total-capital');
+
+    function formatIDR(amount) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    function calculate() {
+      let totalLots = 0;
+      let totalCost = 0;
+
+      const rows = rowsContainer.querySelectorAll('.calc-row');
+      rows.forEach(row => {
+        const priceInput = row.querySelector('.input-price');
+        const lotsInput = row.querySelector('.input-lots');
+
+        const price = parseFloat(priceInput.value) || 0;
+        const lots = parseFloat(lotsInput.value) || 0;
+
+        if (price > 0 && lots > 0) {
+          totalLots += lots;
+          totalCost += price * lots * 100;
+        }
+      });
+
+      // Update values
+      if (totalLots > 0) {
+        const avgPrice = totalCost / (totalLots * 100);
+        resAvgPrice.textContent = `Rp ${Math.round(avgPrice).toLocaleString('id-ID')}`;
+        resTotalLots.textContent = `${totalLots.toLocaleString('id-ID')} Lot`;
+        resTotalShares.textContent = `${(totalLots * 100).toLocaleString('id-ID')} Lembar`;
+        resTotalCapital.textContent = formatIDR(totalCost);
+      } else {
+        // Fallback/Empty State
+        resAvgPrice.textContent = 'Rp 0';
+        resTotalLots.textContent = '0 Lot';
+        resTotalShares.textContent = '0 Lembar';
+        resTotalCapital.textContent = 'Rp 0';
+      }
+    }
+
+    function updateRemoveButtons() {
+      const rows = rowsContainer.querySelectorAll('.calc-row');
+      rows.forEach((row, index) => {
+        const removeBtn = row.querySelector('.btn-remove');
+        if (rows.length > 1) {
+          removeBtn.classList.remove('hidden');
+        } else {
+          removeBtn.classList.add('hidden');
+        }
+      });
+    }
+
+    // Attach input listeners to row
+    function attachListeners(row) {
+      const inputs = row.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('input', calculate);
+      });
+
+      const removeBtn = row.querySelector('.btn-remove');
+      removeBtn.addEventListener('click', () => {
+        if (rowsContainer.querySelectorAll('.calc-row').length > 1) {
+          row.remove();
+          calculate();
+          updateRemoveButtons();
+        }
+      });
+    }
+
+    // Add dynamic row
+    btnAddRow.addEventListener('click', () => {
+      const firstRow = rowsContainer.querySelector('.calc-row');
+      const newRow = firstRow.cloneNode(true);
+      
+      // Reset inputs
+      newRow.querySelectorAll('input').forEach(input => {
+        input.value = '';
+      });
+
+      rowsContainer.appendChild(newRow);
+      attachListeners(newRow);
+      updateRemoveButtons();
+    });
+
+    // Initialize first row listeners
+    const initialRow = rowsContainer.querySelector('.calc-row');
+    attachListeners(initialRow);
+    updateRemoveButtons();
+  });
+</script>
