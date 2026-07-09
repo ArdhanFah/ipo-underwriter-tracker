@@ -1,5 +1,6 @@
 ---
 import data from '../../public/data.json';
+import AverageDownCalculator from '../components/AverageDownCalculator.astro';
 
 // Broker code mapping for Indonesian underwriters
 const getBrokerCode = (name) => {
@@ -52,8 +53,6 @@ const formatPct = (val) => {
   const pct = val * 100;
   return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
 };
-
-const totalIPOs = data.total_ipos;
 
 const processedUnderwriters = data.underwriters.map(uw => {
   const code = getBrokerCode(uw.name);
@@ -132,6 +131,34 @@ const getWinRateColorClass = (rate) => {
 // Load active E-IPOs from data.json (scraped automatically)
 const scrapedActiveIpos = data.active_ipos || [];
 
+// Helper function to map company details to official BEI sectors offline
+const getBeiSector = (name, ticker) => {
+  const n = name.toUpperCase();
+  const t = ticker.toUpperCase();
+  
+  // Specific overrides for recent E-IPO tickers
+  if (t === "RANS") return "Barang Konsumen Non-Primer";
+  if (t === "PRDL") return "Kesehatan";
+  if (t === "EMMI") return "Kesehatan";
+  if (t === "BACH") return "Perindustrian";
+  if (t === "JECX") return "Kesehatan";
+  if (t === "JELI") return "Barang Konsumen Primer";
+  if (t === "WBSA") return "Transportasi & Logistik";
+  
+  if (n.includes("MEDIKA") || n.includes("HEALTH") || n.includes("PHARMA") || n.includes("LESTARI") || n.includes("KLINIK") || n.includes("DIAGNOSTIC") || n.includes("PRODIA") || n.includes("ESTETIKA") || n.includes("AESTHETIC") || n.includes("OBAT") || n.includes("LABORATORIUM")) return "Kesehatan";
+  if (n.includes("RETAIL") || n.includes("MART") || n.includes("BELANJA") || n.includes("FASHION") || n.includes("ENTERTAINMENT") || n.includes("HOTEL") || n.includes("RESTO") || n.includes("KULINER") || n.includes("WISATA") || n.includes("MEDIA") || n.includes("TV") || n.includes("FILM") || n.includes("RAAM") || n.includes("FURNITURE")) return "Barang Konsumen Non-Primer";
+  if (n.includes("PANGAN") || n.includes("BAKERY") || n.includes("FARM") || n.includes("AGRI") || n.includes("SAWIT") || n.includes("MINAHASA") || n.includes("JOBUBU") || n.includes("NIRAMAS") || n.includes("MAKANAN") || n.includes("MINUMAN") || n.includes("SUSU") || n.includes("BERAS") || n.includes("ROTI") || n.includes("PERKEBUNAN") || n.includes("CPO")) return "Barang Konsumen Primer";
+  if (n.includes("MINING") || n.includes("BATUBARA") || n.includes("OIL") || n.includes("GAS") || n.includes("TAMBANG") || n.includes("ENERGI") || n.includes("RESOURCE") || n.includes("POWER")) return "Energi";
+  if (n.includes("KIMIA") || n.includes("PLASTIK") || n.includes("KERTAS") || n.includes("WOOD") || n.includes("TIMBER") || n.includes("LOGAM") || n.includes("TIN") || n.includes("NICKEL") || n.includes("TEMBAGA") || n.includes("BAJA") || n.includes("SEMEN") || n.includes("BETON") || n.includes("MINERAL") || n.includes("BARANG BAKU")) return "Barang Baku";
+  if (n.includes("LOGISTIK") || n.includes("TRANSPORT") || n.includes("LOGISTICS") || n.includes("PELAYANAN") || n.includes("MARITIM") || n.includes("JASA UTAMA") || n.includes("DELIVERY") || n.includes("EXPRESS")) return "Transportasi & Logistik";
+  if (n.includes("INFRASTRUKTUR") || n.includes("CONSTRUCTION") || n.includes("KONTRAKTOR") || n.includes("TOWER") || n.includes("PEMBANGUNAN") || n.includes("JALAN TOL")) return "Infrastruktur";
+  if (n.includes("PRASIDA") || n.includes("LAND") || n.includes("PROPERTY") || n.includes("GRYA") || n.includes("GRAHA") || n.includes("DEVELOPMENT") || n.includes("ESTATE") || n.includes("REALTINDO") || n.includes("HUNIAN") || n.includes("APARTEMEN")) return "Properti & Real Estate";
+  if (n.includes("SEKURITAS") || n.includes("BANK") || n.includes("INVESTAMA") || n.includes("CAPITAL") || n.includes("ASURANSI") || n.includes("FINANCE") || n.includes("REASURANSI") || n.includes("MODAL") || n.includes("VENTURA")) return "Keuangan";
+  if (n.includes("INDUSTRI") || n.includes("FABRIKASI") || n.includes("MANUFAKTUR") || n.includes("MESIN")) return "Perindustrian";
+  
+  return "Keuangan";
+};
+
 // Historical IPOs mapped to have 'Closed' status
 const historicalIpos = data.ipos.map(ipo => {
   // Check if we have prospectus and info from the scraped E-IPO data for this closed ticker
@@ -140,7 +167,7 @@ const historicalIpos = data.ipos.map(ipo => {
   return {
     ...ipo,
     status: "Closed",
-    sector: ipo.sector || (eIpoMatch && eIpoMatch.sector !== "Other" ? eIpoMatch.sector : "Financials"),
+    sector: ipo.sector && ipo.sector !== "Financials" ? ipo.sector : getBeiSector(ipo.name, ipo.ticker),
     priceRange: `Rp ${ipo.price}`,
     raisedFund: ipo.raised_fund ? `Rp ${ipo.raised_fund} M` : '-',
     underwriters: ipo.underwriters || [],
@@ -152,6 +179,11 @@ const historicalIpos = data.ipos.map(ipo => {
 // Filter out active IPOs that are closed and already in historicalIpos to avoid duplicates
 const upcomingIpos = scrapedActiveIpos.filter(active => {
   return !historicalIpos.some(hist => hist.ticker === active.ticker);
+}).map(active => {
+  return {
+    ...active,
+    sector: active.sector && active.sector !== "Other" ? active.sector : getBeiSector(active.name, active.ticker)
+  };
 });
 
 const parseIpoDate = (dateStr) => {
@@ -191,7 +223,72 @@ closedIpos.forEach(ipo => {
 });
 
 const winRate1d = totalClosed > 0 ? (positive1dCount / totalClosed) : 0;
-const totalTrillions = totalRaisedFundSum / 1000;
+
+// Calculate IHSG sparkline SVG path and formatting
+const ihsg = data.ihsg || {
+  latest_value: 7250.12,
+  change_points: 45.23,
+  change_percent: 0.62,
+  history: [
+    { "date": "2026-06-01", "value": 7100.0 },
+    { "date": "2026-06-02", "value": 7120.0 },
+    { "date": "2026-06-03", "value": 7150.0 },
+    { "date": "2026-06-04", "value": 7130.0 },
+    { "date": "2026-06-05", "value": 7180.0 },
+    { "date": "2026-06-08", "value": 7200.0 },
+    { "date": "2026-06-09", "value": 7210.0 },
+    { "date": "2026-06-10", "value": 7190.0 },
+    { "date": "2026-06-11", "value": 7220.0 },
+    { "date": "2026-06-12", "value": 7250.12 }
+  ]
+};
+
+const formatNumberId = (val, decimals = 2) => {
+  if (val === null || val === undefined) return '-';
+  const fixed = val.toFixed(decimals);
+  const parts = fixed.split('.');
+  parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return parts.join(',');
+};
+
+const ihsgValueFormatted = formatNumberId(ihsg.latest_value, 2);
+const changePointsFormatted = (ihsg.change_points >= 0 ? '+' : '') + formatNumberId(ihsg.change_points, 2);
+const changePercentFormatted = (ihsg.change_percent >= 0 ? '+' : '') + formatNumberId(ihsg.change_percent, 2) + '%';
+const ihsgChangeFormatted = `${changePointsFormatted} (${changePercentFormatted})`;
+const ihsgChangeClass = ihsg.change_percent >= 0 ? 'positive' : 'negative';
+
+const ihsgHistory = ihsg.history || [];
+const avg30Days = ihsgHistory.length > 0 ? (ihsgHistory.reduce((sum, h) => sum + h.value, 0) / ihsgHistory.length) : ihsg.latest_value;
+const sentiment = ihsg.latest_value >= avg30Days ? 'BULLISH' : 'BEARISH';
+const sentimentClass = sentiment === 'BULLISH' ? 'positive' : 'negative';
+
+const formattedLastUpdated = data.last_updated 
+  ? new Date(data.last_updated).toLocaleString('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      dateStyle: 'medium',
+      timeStyle: 'short'
+    }) + ' WIB'
+  : '-';
+
+let ihsgSparklinePath = "";
+if (ihsgHistory.length > 1) {
+  const values = ihsgHistory.map(h => h.value);
+  const minVal = Math.min(...values);
+  const maxVal = Math.max(...values);
+  const valRange = maxVal - minVal || 1;
+  
+  const width = 160;
+  const height = 30;
+  const padding = 2;
+  
+  const points = ihsgHistory.map((h, i) => {
+    const x = (i / (ihsgHistory.length - 1)) * width;
+    const y = padding + (1 - (h.value - minVal) / valRange) * (height - 2 * padding);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  
+  ihsgSparklinePath = `M ${points.join(" L ")}`;
+}
 ---
 
 <!DOCTYPE html>
@@ -253,9 +350,10 @@ const totalTrillions = totalRaisedFundSum / 1000;
       font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       /* Asymmetrical crimson ambient aura at top right */
       background: 
-        radial-gradient(circle at 80% 20%, rgba(225, 29, 72, 0.09) 0%, rgba(255, 255, 255, 0) 55%),
-        radial-gradient(circle at 20% 80%, rgba(15, 23, 42, 0.03) 0%, rgba(255, 255, 255, 0) 45%),
-        var(--bg-canvas);
+        radial-gradient(circle at 85% 15%, rgba(225, 29, 72, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(5, 150, 105, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+        linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
       background-attachment: fixed;
       color: var(--fg-primary);
       line-height: 1.5;
@@ -371,25 +469,28 @@ const totalTrillions = totalRaisedFundSum / 1000;
     .app-layout {
       max-width: 1200px;
       margin: 0 auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       border-radius: 24px;
       box-shadow: 
-        0 15px 35px -5px rgba(15, 23, 42, 0.04),
-        0 5px 15px -3px rgba(15, 23, 42, 0.02),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.02);
+        0 20px 40px -15px rgba(15, 23, 42, 0.05),
+        0 1px 3px rgba(15, 23, 42, 0.02),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
       min-height: 85vh;
       overflow: hidden;
       display: grid;
       grid-template-columns: 360px 1fr;
       position: relative;
-      transition: background-color 0.4s ease, border-color 0.4s ease;
+      transition: background-color 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease;
     }
 
     html[data-theme="dark"] .app-layout {
       background: var(--bg-card);
       border-color: var(--border-color);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       box-shadow: 
         0 20px 45px -10px rgba(0, 0, 0, 0.4),
         inset 0 1px 0 rgba(255, 255, 255, 0.05),
@@ -831,17 +932,19 @@ const totalTrillions = totalRaisedFundSum / 1000;
       bottom: -40px;
       width: 260px;
       height: 260px;
-      opacity: 0.15;
+      opacity: 0.12;
       object-fit: contain;
       pointer-events: none;
       z-index: 0;
-      filter: none;
+      filter: grayscale(100%);
+      mix-blend-mode: multiply;
       transition: var(--transition-smooth);
     }
 
     html[data-theme="dark"] .detail-card-bg-logo {
-      opacity: 0.08; /* Slightly dimmer in dark mode */
-      filter: brightness(0.9);
+      opacity: 0.06; /* Slightly dimmer in dark mode */
+      filter: grayscale(100%) invert(1) brightness(1.5);
+      mix-blend-mode: screen;
     }
 
     .detail-card-header, .detail-metrics-grid, .mini-chart-section {
@@ -1052,7 +1155,7 @@ const totalTrillions = totalRaisedFundSum / 1000;
     .s-table th {
       background: transparent;
       border-bottom: 2px solid var(--border-color);
-      padding: 0.85rem 0;
+      padding: 0.85rem 0.75rem;
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -1061,10 +1164,20 @@ const totalTrillions = totalRaisedFundSum / 1000;
     }
 
     .s-table td {
-      padding: 1rem 0;
+      padding: 1rem 0.75rem;
       border-bottom: 1px solid var(--border-light);
       font-size: 0.95rem;
       vertical-align: middle;
+    }
+
+    .s-table th:first-child,
+    .s-table td:first-child {
+      padding-left: 1.5rem;
+    }
+
+    .s-table th:last-child,
+    .s-table td:last-child {
+      padding-right: 1.5rem;
     }
 
     .s-table tr:last-child td {
@@ -1604,6 +1717,77 @@ const totalTrillions = totalRaisedFundSum / 1000;
       font-weight: 500;
     }
 
+    /* IHSG Card Specific Styles */
+    .ihsg-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ihsg-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 0.35rem;
+    }
+
+    .sentiment-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .sentiment-badge.positive {
+      background: var(--accent-green-light);
+      color: var(--accent-green);
+    }
+
+    .sentiment-badge.negative {
+      background: var(--accent-red-light);
+      color: var(--accent-red);
+    }
+
+    .ihsg-info {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .ihsg-change-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .ihsg-change-badge.positive {
+      background: var(--accent-green-light);
+      color: var(--accent-green);
+    }
+
+    .ihsg-change-badge.negative {
+      background: var(--accent-red-light);
+      color: var(--accent-red);
+    }
+
+    .ihsg-chart-wrapper {
+      margin-top: auto;
+      height: 32px;
+      width: 100%;
+    }
+
+    .ihsg-sparkline {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
     /* Filters & Search Row */
     .ipo-filters-container {
       display: flex;
@@ -1688,7 +1872,7 @@ const totalTrillions = totalRaisedFundSum / 1000;
     .ipo-table-wrapper {
       border: 1px solid var(--border-light);
       border-radius: 16px;
-      overflow: hidden;
+      overflow-x: auto;
       background: var(--bg-card);
       box-shadow: var(--shadow-sm);
     }
@@ -1829,6 +2013,7 @@ const totalTrillions = totalRaisedFundSum / 1000;
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="underwriters">Underwriters</button>
       <button class="nav-tab" data-tab="ipos">IPO Explorer</button>
+      <button class="nav-tab" data-tab="calculator">Kalkulator Avg Down</button>
     </div>
 
     <div class="nav-actions">
@@ -2065,10 +2250,38 @@ const totalTrillions = totalRaisedFundSum / 1000;
           <span class="ipo-stat-val text-green" id="stat-win-rate">{(winRate1d * 100).toFixed(0)}%</span>
           <span class="ipo-stat-sub">Rasio IPO penutupan hari pertama positif</span>
         </div>
-        <div class="ipo-stat-card">
-          <span class="ipo-stat-label">Total Dana Dihimpun</span>
-          <span class="ipo-stat-val text-red" id="stat-total-funds">Rp {totalTrillions.toFixed(2)} T</span>
-          <span class="ipo-stat-sub">Akumulasi kapitalisasi dana IPO</span>
+        <div class="ipo-stat-card ihsg-card">
+          <div class="ihsg-header-row">
+            <span class="ipo-stat-label">IHSG (Indeks Gabungan)</span>
+            <span class={`sentiment-badge ${sentimentClass}`} title="Sentimen pasar berdasarkan perbandingan indeks saat ini dengan rata-rata 30 hari terakhir.">
+              {sentiment}
+            </span>
+          </div>
+          <div class="ihsg-info">
+            <span class="ipo-stat-val" id="stat-ihsg-val">{ihsgValueFormatted}</span>
+            <span class={`ihsg-change-badge ${ihsgChangeClass}`} id="stat-ihsg-badge">
+              {ihsgChangeFormatted}
+            </span>
+          </div>
+          <div class="ihsg-chart-wrapper">
+            {ihsgSparklinePath ? (
+              <svg class="ihsg-sparkline" width="100%" height="32" viewBox="0 0 160 32" preserveAspectRatio="none">
+                <path
+                  d={ihsgSparklinePath}
+                  fill="none"
+                  stroke={ihsg.change_percent >= 0 ? "var(--accent-green)" : "var(--accent-red)"}
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            ) : (
+              <span style="font-size: 0.7rem; color: var(--text-muted);">Tren data tidak tersedia</span>
+            )}
+          </div>
+          <span class="ipo-stat-sub" style="margin-top: 0.35rem; font-size: 0.65rem; display: block;">
+            EOD Update: {formattedLastUpdated}
+          </span>
         </div>
       </div>
 
@@ -2129,6 +2342,11 @@ const totalTrillions = totalRaisedFundSum / 1000;
           </svg>
         </button>
       </div>
+    </div>
+
+    <!-- Average Down Calculator Pane -->
+    <div class="calculator-pane" id="calculator-pane" style="display: none; grid-column: span 2; flex-direction: column; padding: 2.25rem; overflow-y: auto; align-items: center; justify-content: center; min-height: 85vh;">
+      <AverageDownCalculator />
     </div>
   </div>
 
@@ -2209,6 +2427,7 @@ const totalTrillions = totalRaisedFundSum / 1000;
       const viewUnderwriters = document.querySelector('.list-pane');
       const viewDetail = document.getElementById('detail-pane');
       const viewIpo = document.getElementById('ipo-pane');
+      const viewCalculator = document.getElementById('calculator-pane');
 
       // Close IPO Detail Modal
       const btnCloseIpoModal = document.getElementById('btn-close-ipo-modal');
@@ -2234,11 +2453,18 @@ const totalTrillions = totalRaisedFundSum / 1000;
             viewUnderwriters.style.display = '';
             viewDetail.style.display = '';
             viewIpo.style.display = 'none';
-          } else {
+            viewCalculator.style.display = 'none';
+          } else if (targetTab === 'ipos') {
             viewUnderwriters.style.display = 'none';
             viewDetail.style.display = 'none';
             viewIpo.style.display = 'flex';
+            viewCalculator.style.display = 'none';
             renderIpoTable();
+          } else if (targetTab === 'calculator') {
+            viewUnderwriters.style.display = 'none';
+            viewDetail.style.display = 'none';
+            viewIpo.style.display = 'none';
+            viewCalculator.style.display = 'flex';
           }
         });
       });
@@ -2741,7 +2967,7 @@ const totalTrillions = totalRaisedFundSum / 1000;
         // Render Dynamic Mini Bar Chart (5 Last IPOs)
         const miniChart = document.getElementById('det-mini-chart');
         miniChart.innerHTML = '';
-        const recentStocks = uw.stocks.slice(0, 5); // Take last 5 stocks
+        const recentStocks = uw.stocks.slice(-5); // Take the 5 most recent stocks
         
         recentStocks.forEach(stock => {
           const wrapper = document.createElement('div');
@@ -2768,11 +2994,11 @@ const totalTrillions = totalRaisedFundSum / 1000;
           miniChart.appendChild(wrapper);
         });
 
-        // Populate stocks table
+        // Populate stocks table (Reversed so that the newest IPOs appear at the top)
         const tbody = document.getElementById('det-table-body');
         tbody.innerHTML = '';
 
-        uw.stocks.forEach(stock => {
+        uw.stocks.slice().reverse().forEach(stock => {
           const tr = document.createElement('tr');
           const logoLetter = stock.ticker.substring(0, 1);
           
@@ -2874,7 +3100,8 @@ const totalTrillions = totalRaisedFundSum / 1000;
         "[INFO] Ditemukan 114 IPO terdaftar di database.",
         "[INFO] Mengambil data historis Hari Pertama (Day 1) penutupan...",
         "[INFO] Mengambil histori penutupan mingguan (W1) & bulanan (M1)...",
-        "[PARSER] Menganalisis total dana dihimpun di pasar modal...",
+        "[INFO] Mengunduh data indeks IHSG terbaru dari Yahoo Finance...",
+        "[SUCCESS] Indeks IHSG (^JKSE) berhasil diperbarui.",
         "[PARSER] Menyusun rekam jejak underwriting KGI Sekuritas (HD)...",
         "[PARSER] Menyusun rekam jejak underwriting Indo Premier (PD)...",
         "[PARSER] Menyusun rekam jejak underwriting Mandiri Sekuritas (CC)...",
