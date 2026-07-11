@@ -1518,6 +1518,32 @@ if (ihsgHistory.length > 1) {
     @media (max-width: 640px) {
       .top-nav {
         margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        justify-content: space-between;
+      }
+      .calculator-pane {
+        padding: 1rem !important;
+      }
+      .nav-brand {
+        order: 1;
+      }
+      .nav-actions {
+        order: 2;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.25rem;
+      }
+      .nav-tab {
+        flex: 1;
+        text-align: center;
+        padding: 0.45rem 0.25rem;
+        font-size: 0.7rem;
+        white-space: nowrap;
       }
       .nav-brand-title {
         font-size: 0.8rem;
@@ -1538,12 +1564,20 @@ if (ihsgHistory.length > 1) {
         font-size: 1.3rem;
       }
       .detail-metrics-grid {
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
-        padding-top: 1.5rem;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        padding-top: 1.25rem;
       }
       .detail-metric-value {
-        font-size: 1.5rem;
+        font-size: 1.15rem;
+      }
+      .detail-metric-label {
+        font-size: 0.62rem;
+        margin-bottom: 0.2rem;
+        letter-spacing: 0.02em;
+      }
+      .detail-metric-subtext {
+        font-size: 0.6rem;
       }
       .mini-chart-container {
         height: 80px;
@@ -1559,27 +1593,27 @@ if (ihsgHistory.length > 1) {
         font-size: 0.65rem;
       }
       .s-table th, .s-table td {
-        font-size: 0.8rem;
-        padding: 0.8rem 0.2rem;
+        font-size: 0.75rem;
+        padding: 0.6rem 0.15rem;
       }
       .symbol-col {
         gap: 0.5rem;
       }
       .symbol-logo {
-        width: 28px;
-        height: 28px;
+        width: 22px;
+        height: 22px;
       }
       .symbol-text strong {
-        font-size: 0.85rem;
+        font-size: 0.75rem;
       }
       .symbol-name {
-        max-width: 110px;
-        font-size: 0.7rem;
+        max-width: 75px;
+        font-size: 0.6rem;
       }
       .perf-badge {
-        min-width: 60px;
-        font-size: 0.72rem;
-        padding: 0.3rem 0.5rem;
+        min-width: 48px;
+        font-size: 0.65rem;
+        padding: 0.25rem 0.35rem;
       }
       .app-footer {
         flex-direction: column;
@@ -2013,7 +2047,7 @@ if (ihsgHistory.length > 1) {
     <div class="nav-tabs">
       <button class="nav-tab active" data-tab="underwriters">Underwriters</button>
       <button class="nav-tab" data-tab="ipos">IPO Explorer</button>
-      <button class="nav-tab" data-tab="calculator">Kalkulator Avg Down</button>
+      <button class="nav-tab" data-tab="calculator">Kalkulator Avg</button>
     </div>
 
     <div class="nav-actions">
