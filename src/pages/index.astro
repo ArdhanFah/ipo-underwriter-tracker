@@ -1517,11 +1517,12 @@ if (ihsgHistory.length > 1) {
     /* Mobile Breakpoints & Spacing Tuning (< 640px) */
     @media (max-width: 640px) {
       .top-nav {
-        margin-bottom: 1rem;
+        margin: 0 auto 1rem auto;
         flex-wrap: wrap;
         gap: 0.75rem;
-        padding: 0.5rem 0.75rem;
+        padding: 0.5rem 0;
         justify-content: space-between;
+        width: 100%;
       }
       .calculator-pane {
         padding: 1rem !important;
@@ -1711,7 +1712,7 @@ if (ihsgHistory.length > 1) {
 
     .nav-tab {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       padding: 0.45rem 1.15rem;
       font-family: inherit;
       font-size: 0.8rem;
@@ -1720,6 +1721,11 @@ if (ihsgHistory.length > 1) {
       border-radius: 99px;
       cursor: pointer;
       transition: var(--transition-smooth);
+      outline: none;
+    }
+
+    .nav-tab:focus {
+      outline: none;
     }
 
     .nav-tab:hover {
@@ -1730,6 +1736,7 @@ if (ihsgHistory.length > 1) {
       background: var(--bg-card);
       color: var(--fg-primary);
       box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
     }
 
     /* IPO Explorer Pane Layout */
@@ -2074,7 +2081,7 @@ if (ihsgHistory.length > 1) {
       border-color: rgba(185, 28, 28, 0.25);
     }
 
-    /* Mobile Adaptability for IPO Explorer */
+    /* Mobile Adaptability for IPO Explorer & Detail Pane */
     @media (max-width: 960px) {
       .ipo-stats-grid {
         grid-template-columns: 1fr;
@@ -2091,6 +2098,18 @@ if (ihsgHistory.length > 1) {
       .ipo-master-table th:nth-child(2),
       .ipo-master-table td:nth-child(2) {
         display: none; /* Hide sector on mobile */
+      }
+      .detail-pane {
+        display: none !important;
+      }
+      .detail-pane.mobile-open {
+        display: flex !important;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--bg-card);
+        z-index: 1000;
+        padding: 1.5rem;
+        overflow-y: auto;
       }
     }
   </style>
